@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>车辆状态实时监测 · Meta2d.js 组态 Demo</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- 数据中断提示：页面顶部的一条状态条。出现时画布下移并重新适配窗口，不遮挡任何内容 -->
+    <div class="offline" id="offline" hidden>
+      <span class="offline-dot"></span>
+      <strong>没有收到 CAN 信号</strong>
+      <small>请确认模拟器已启动：<code>npm run simulate</code>（ws://<span id="offline-ws"></span>）· <span id="offline-retry">正在连接…</span></small>
+    </div>
+
+    <!-- 组态画布：整个页面就是这一张 1920×1080 的"图纸"，自动缩放铺满窗口 -->
+    <le5le-meta2d id="meta2d"></le5le-meta2d>
+
+    <!-- 右下角小工具条 -->
+    <div class="tools">
+      <button id="btn-edit" title="进入组态编辑模式：可以拖动、缩放、增删图元">编辑模式</button>
+      <button id="btn-fit" title="恢复自动适配窗口">适配窗口</button>
+      <button id="btn-export" title="把当前图纸导出为 JSON">导出组态 JSON</button>
+    </div>
+
+    <script>
+      // 把运行期错误收集到 window.__errors，方便在控制台之外排查
+      window.__errors = [];
+      window.addEventListener('error', (e) => window.__errors.push('error: ' + (e.message || e.error)));
+      window.addEventListener('unhandledrejection', (e) => {
+        const r = e.reason;
+        window.__errors.push('unhandled: ' + (r && (r.stack || r.message) ? r.stack || r.message : String(r)));
+      });
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

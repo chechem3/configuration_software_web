@@ -1,0 +1,10 @@
+{
+  "name": "can-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "扮演工控机：生成车辆 CAN 信号并以 WebSocket 广播",
+  "type": "module",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

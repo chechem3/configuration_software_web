@@ -1,0 +1,22 @@
+{
+  "name": "can-telemetry-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CAN 信号模拟器（WebSocket 广播）+ Meta2d.js 组态页面实时显示 demo",
+  "type": "module",
+  "workspaces": [
+    "simulator",
+    "web"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "simulate": "node simulator/index.mjs",
+    "dev": "npm run dev --workspace web",
+    "build": "npm run build --workspace web",
+    "start": "npm run start --workspace web",
+    "demo": "node scripts/demo.mjs"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

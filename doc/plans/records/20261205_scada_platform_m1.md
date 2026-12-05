@@ -27,6 +27,12 @@ mr:                   # gsw-ship 开完 MR/PR 后填链接
 
 > 看一下方案是不是可以改成使用现成的web框架，比如说 VUE，而不是从头搓JavaScript，
 
+补充原话（同日，评估完算力消耗后）：
+
+> 一定需要能配置的，因为要尽可能的实时显示，所以是不是最好统一使用 UDP 的，而不是 TCP
+
+> 是沿用 websocket 但是最好要使用 UDP 的 websocket，主要担心工控机会万一处理拥塞报文会有点卡
+
 背景：2026-12-03 的调研（[20261203_opensource_web_scada.md](20261203_opensource_web_scada.md)，research，Done）
 选定 Meta2d.js 并做了 CAN 遥测 demo（模拟器 50 Hz WebSocket + 四个实时页面），"自定义数据流 → 实时显示"链路已验证。
 调研结论指出的短板：Meta2d.js 只有内置基础编辑（拖动/缩放/增删），没有属性面板和图元库，页面靠代码生成；
@@ -42,6 +48,8 @@ mr:                   # gsw-ship 开完 MR/PR 后填链接
 - 手机上的显示效果——手机端只查看，编辑只在电脑上做
 - 数据继续用 demo 模拟器（真实 CAN 暂不接）
 - 用现成的 web 框架（比如 Vue），不从头手写 JavaScript
+- 推送频率必须可配置；为了尽量实时，先提出统一用 UDP，后确定沿用 WebSocket，希望底层用 UDP，
+  担心工控机处理拥塞报文会卡
 
 方案备选（本计划里选定的写进 Decision）：
 
@@ -49,6 +57,11 @@ mr:                   # gsw-ship 开完 MR/PR 后填链接
 - Vue 的使用范围：Vue 做全部界面，画布与数据链路保持纯 TypeScript（选）／整个 web 端重写成 Vue 组件／只给新面板用 Vue、现有工具条继续手写
 - 界面组件库：Naive UI（选）／Element Plus／不用组件库
 - 图纸存储：工控机侧文件（选）／浏览器 localStorage（不跨设备）／独立后端服务（多一个进程）
+- 推送频率：服务端上限 + 每个客户端可申请更低频率（选）／只有服务端一个全局频率（现在的 `--hz` 启动参数）
+- 浏览器到工控机的传输：WebSocket over TCP（选，这个人确认沿用 WebSocket）／基于 UDP 的 WebSocket
+  （RFC 9220，走 QUIC，浏览器和服务器都还没有可用实现）／WebTransport（HTTP/3，浏览器里唯一有
+  "丢包就丢旧帧"语义的标准方式）／UDP 组播（浏览器用不了，只适合原生程序）
+- 拥塞时保护工控机：积压就丢帧 + 卡死超时断开（选）／不加保护（现状）
 
 ## Decision
 
@@ -56,7 +69,7 @@ mr:                   # gsw-ship 开完 MR/PR 后填链接
    - **可视化编辑器**：编辑模式下出现图元库面板（左）、属性面板（右）、工具条（保存/撤销/重做/删除/适配）。
      图元可从库添加进画布；选中图元后在属性面板改位置尺寸、样式、数据点绑定、触发器、点击事件。
    - **图纸管理**：页面列表（内置页 + 用户图纸）、新建（空白或复制现有页起步）、保存到工控机、打开、
-     重命名、删除；数据源地址与数据点在编辑器里可配置（可一键填入 demo 的 27 个信号）。
+     重命名、删除；数据源地址、推送频率与数据点在编辑器里可配置（可一键填入 demo 的 27 个信号）。
    - **手机端（只查看，不能编辑）**：手机浏览器自动打开「手机版图纸」（竖屏可读的驾驶舱精简版，
      代码生成的内置页）；单指点按页签可切换；运行模式下由宿主层补双指缩放/平移。
      **电脑之外的设备没有任何编辑入口**：不渲染编辑按钮、运行时的 `setEditing` 直接拒绝、
@@ -89,9 +102,37 @@ mr:                   # gsw-ship 开完 MR/PR 后填链接
    本期的 Vite 6.4.6 不满足，也不值得为它升级 Vite。）
 8. **验证方式**：构建命令 + 浏览器冒烟清单，暂不引 vitest。新增依赖四个：
    `vue`、`@vitejs/plugin-vue`、`vue-tsc`、`naive-ui`。
+9. **推送频率可配置**（这个人 2026-12-05 确认"一定需要能配置"）：
+   - 分两层：服务端上限沿用现有 `--hz` 启动参数（5–200 Hz，默认 50）；客户端用地址参数申请更低的频率
+     （如 `?hz=20`），工控机对每个连接"丢帧取最新"，电脑和手机各取所需。
+   - 频率跟着信号自身的更新周期走：信号 20 ms 才更新一次，推得比 50 Hz 再快也没有新信息；
+     推得越快客户端越费 CPU（实测驾驶舱页 50 Hz 占本机一个核心的 59%，20 Hz 44%，10 Hz 22%）。
+   - 可选（待确认）：浏览器端的批处理间隔 `patchQueueDelay` 现在固定 16 ms，也做成可配置。调小更跟手，
+     但客户端更费 CPU，具体代价没测。
+   - 分层方式是建议答案，标待确认。
+10. **沿用 WebSocket，在工控机一侧加"积压就丢帧"的保护**（沿用 WebSocket 这个人 2026-12-05 已确认；
+    保护措施是建议答案，待确认）：
+   - 浏览器里拿不到"基于 UDP 的 WebSocket"：WebSocket 只在 TCP 上跑。走 QUIC 的版本标准已有
+     （RFC 9220），但据 websocket.org 的说法，2026 年初浏览器和主流服务器都还没有可用实现
+     （没找到更权威的确认）；而且它仍是可靠有序的流，丢包时照样要等重传。
+   - 担心的"拥塞时工控机会卡"实测过：客户端卡死时服务端 CPU 始终很低（试验把发送速率调到真实的
+     六十多倍，也只占本机一个核心的 0.6%–4%）。会出问题的是内存——不设保护时积压无限增长
+     （35 秒里进程内存 61 MB → 137 MB；按真实 50 Hz 折算，每个卡死的客户端每分钟约 0.8 MB），
+     加了保护后积压稳定在 16 KB、内存不涨。
+   - 保护做法：每条连接发送前检查积压字节数（`ws.bufferedAmount`），超过阈值（初定 16 KB）就丢掉
+     这一帧、只留最新的；一条连接持续卡死超过 30 秒就断开，让它重新连接（浏览器端的自动重连已有）。
+     几行代码，不改协议，工控机一侧就得到了"用 UDP"想要的那个好处：不替卡住的客户端攒旧数据。
+   - 没有丢包时 WebSocket 与 UDP 没有可测出的差别（本机回环往返：两者中位都是 0.05–0.07 ms，
+     99 分位 0.2–0.26 ms；`ws` 库已关闭 Nagle 算法）。实时的瓶颈不在传输：时间主要花在浏览器的
+     批处理间隔（最长 16 ms）、等待屏幕刷新（60 Hz 屏最长 16.7 ms）和显示本身。
+   - 保护解决不了的一点：客户端走 Wi-Fi 丢包时，客户端那一端要等重传，可能卡一下。客户端如果走 Wi-Fi
+     且现场实测有这个问题，再加 WebTransport（HTTP/3 over QUIC；Chrome/Edge 97 起、Firefox 114 起、
+     Safari 26.4 起支持）作为第二条通道。代价：工控机上要有 HTTP/3 服务（Node 官方二进制不带 QUIC，
+     要自行编译或换 Go/Rust/C++ 实现）和 TLS 证书；引擎没有 WebTransport 数据源，数据点绑定要在
+     页面里自己写。UDP 组播留给不是浏览器的程序（如果以后有）。
 
-第 3 条里"哪些迁、哪些不动"的范围，以及第 2、4、6、7 条，是按建议答案先写的取舍，标**待确认**，
-gsw-approve 评审时定案。
+第 3 条里"哪些迁、哪些不动"的范围，第 9 条的分层方式和可选项，第 10 条的保护措施，以及第 2、4、6、7 条，
+是按建议答案先写的取舍，标**待确认**，gsw-approve 评审时定案。
 
 ## Detailed design
 
@@ -109,7 +150,8 @@ gsw-approve 评审时定案。
 | 界面组件库 | Naive UI | 2.45.3（新增） | 编辑器面板的现成控件：数字输入、下拉、颜色选择器、开关、滑块、页签、折叠、树、表格 | 自带深色主题，可以直接改成现有配色；按需引入，不用加别的插件、不用引样式表。备选 Element Plus 2.14.9：更流行，但样式要么整包带上（366 KB），要么逐个组件手工引，要么加自动导入插件 |
 | 共享状态 | Vue 自带的 reactive() | 随 Vue | 界面与运行时共用的少量状态 | 一个文件够用。备选 Pinia 4.1.0：本期没有跨页面的复杂状态 |
 | 路由 | 不用 | — | — | 只有一页画布，沿用 `?view=` `?ws=` 地址参数；vue-router 5.6.1 要求 Vite ≥7.3 |
-| 图纸存储 | simulator 内 HTTP API + JSON 文件 | —（用现有依赖 ws） | 图纸跨设备共享 | simulator 已有 http server，加只读写文件的接口成本最低。备选 localStorage（不跨设备）、独立后端（多一个进程） |
+| 数据推送传输 | WebSocket | ws 8.23.1（现有依赖） | 工控机 → 浏览器的实时数据通道 | 这个人确认沿用；引擎内置支持，数据点绑定不用写页面代码；没有丢包时与 UDP 无差别（本机回环实测）；拥塞时靠服务端的积压丢帧保护（见 Decision 10） |
+| 图纸存储 | simulator 内 HTTP API + JSON 文件 | — | 图纸跨设备共享 | simulator 已有 http server，加只读写文件的接口成本最低。备选 localStorage（不跨设备）、独立后端（多一个进程） |
 | 移动端 | 浏览器触屏 + 宿主层手势 | — | 手机查看 | 引擎 Run 模式没有触屏手势，宿主用 `meta2d.scale()` / `translateCanvas()` 补（API 已核实存在） |
 | 测试 | 构建命令 + 浏览器冒烟清单 | — | 验收 | 一期不引 vitest；信封校验逻辑变多后再考虑 |
 
@@ -125,6 +167,7 @@ gsw-approve 评审时定案。
 - **Meta2d.js** 是乐吾乐开源的组态引擎——页面是一张"图纸"，图纸里摆"图元"，
   图元通过"数据点绑定"自动吃 WebSocket 数据，不需要页面代码；**Vite** 是前端打包工具；
   **TypeScript** 是带类型的 JavaScript；**ws** 是 Node 的 WebSocket 库（模拟器广播信号用的就是它）。
+- **积压（backlog）**：已经交给连接、但还没发到网络上的数据。网络卡住时它会越积越多。
 
 本机实测（2026-12-05。仓库只读核对；构建试验在系统临时目录的一个最小工程里做，没有改仓库）：
 
@@ -143,8 +186,23 @@ gsw-approve 评审时定案。
 - **运行**（无头 Edge 打开打包产物）：画布在 Vue 壳下正常渲染，`fitView` 的缩放与居中正确
   （scale = 1.796 = 808/450）；运行模式下 `setValue` 更新正常；进入编辑模式后懒加载的面板
   两种组件库都能弹出，都是深色主题、主色能改成现有的青色。
+- **算力**（同日第二轮，i7-13650HX + RTX 4070 Laptop，无头 Edge 走真实显卡）：
+  - 服务端：模拟器 50 Hz 下 0 / 1 / 16 个客户端各占一个核心的 0.8% / 1.7% / 2.9%，
+    每帧报文约 270 字节，进程内存约 60 MB。
+  - 客户端：浏览器全部进程合计，驾驶舱页 50 Hz 59%、20 Hz 44%、10 Hz 22%；
+    轮速 51%、趋势曲线 43%、G-G 图 42%（50 Hz）；空白页 9%。页面主线程只占 3%–4%，
+    其余是引擎的工作线程和画布合成。
+  - 换算到 1.5 GHz 的 ARMv7 是估算（服务端约占一个核心的 5%–20%），要在真机上用 `top` 验证。
+- **传输延迟**（同日，本机回环、Node 对 Node、回声法各 15000 条）：WebSocket 与 UDP 的往返
+  中位数都是 0.05–0.07 ms，99 分位 0.2–0.26 ms，最大 1–3 ms。没有经过交换机和 Wi-Fi。
+- **拥塞试验**（同日，本机回环）：客户端连上 5 秒后停止读取，服务端把发送速率调到约 3000 帧/秒
+  （真实的六十多倍，为了让现象在 40 秒内出现）。不设保护：积压涨到 32 MB，进程内存 61 MB → 137 MB，
+  CPU 占一个核心的 0.6%–4%。积压超过 16 KB 就丢帧：积压稳定在 16 KB，内存 57–61 MB 不涨，
+  CPU 0.3%–0.9%。
 - **没测的**：真实浏览器窗口和手机上的观感；壳层覆盖在画布上时鼠标事件能否落到画布
-  （页签点击、编辑模式拖拽）；50 Hz 数据下 Vue 界面的刷新开销。留到实现阶段用冒烟清单验证（见 A8）。
+  （页签点击、编辑模式拖拽）；Vue 界面在 50 Hz 数据下的刷新开销（现有原生界面实测主线程 3%–4%）；
+  有线和 Wi-Fi 局域网上的延迟与丢包，丢包时客户端一端的表现；调小 `patchQueueDelay` 的 CPU 代价；
+  真实 50 Hz 下积压增长的快慢（只有加速试验和外推）。
 
 引擎侧核实（读 `@meta2d/core` 2.0.1 源码）：
 
@@ -156,8 +214,22 @@ gsw-approve 评审时定案。
   getData / open` 均在 `src/meta2d.d.ts` 里核实。
 - 触屏手势只在 Edit 模式处理（`handleTouchstart/move/end` 开头的模式判断）；Run 模式不阻止默认行为，
   单指点按会走浏览器合成的鼠标事件。
+- 引擎内置的数据通道只有 WebSocket、MQTT、HTTP、SSE（`workers/utility/communications/`），
+  没有 UDP 或 WebTransport；公开接口里只有 `setValue` 能从页面代码往图元写值。
 - le5le 官方的 Vue 示例 `meta2d-vue-lib-demo`：Vue 3 + vue-router 4 + vuex 4 + meta2d-vue 1.0.1
   （较早的一套，Vite 还是 2.x），没有用界面组件库。官方 `extend.md` 没有 Vue 集成章节，接法以引擎源码为准。
+
+传输侧核实（读 `ws` 8.23.1 源码、查兼容性数据）：
+
+- `ws` 在接管每条连接时调用 `socket.setNoDelay()`（`lib/websocket.js` 的 `setSocket`），
+  Nagle 算法是关着的，小报文不会被攒着发。
+- `ws.bufferedAmount` = 已排队但还没写进内核的字节数（`_writableState.length` + 发送器里未发出的字节），
+  可以用它判断一条连接是否发不出去。
+- 浏览器没有 UDP 接口。最接近 UDP 语义的是 WebTransport：MDN 兼容性数据记为 Chrome 97、
+  Edge 97、Firefox 114、Safari 26.4 起支持。
+- 走 QUIC 的 WebSocket（RFC 9220）是一条可靠有序的流；浏览器和服务器的实现情况只查到 websocket.org
+  的一篇指南（称 2026 年初没有可用的产品级实现），没有更权威的确认。
+- Node v22.22.3 里没有 `node:quic`（官方二进制不带 QUIC）。
 
 ### Architecture
 
@@ -334,10 +406,14 @@ web/
     drawings/            新增（纯 TS）：envelope.ts、client.ts、builtin.ts、drafts.ts
     runtime/             新增（纯 TS）：canvas.ts、telemetry.ts、link.ts、touch.ts、device.ts——原 main.ts 的画布与数据链路逻辑搬到这里
     views/               改动：新增 mobileCockpit.ts；既有四页不动
-    pens.ts signals.ts theme.ts public/pens/   不动
+    pens.ts              改动：数据源地址带上推送频率参数 hz
+    signals.ts theme.ts public/pens/   不动
     style.css            改动：补壳层布局（#app 铺满不拦截事件、编辑模式让出面板宽度）
 simulator/
+  index.mjs              改动：连接级推送频率（地址参数 + 丢帧取最新的降采样）+ 积压丢帧 + 卡死超时断开
   drawings.mjs           新增：/drawings HTTP API
+scripts/
+  stalled-client.mjs     新增：连上后停止读取的测试客户端（验收 A12 用）
 drawings/                新增：图纸 JSON 存放处（运行数据，不进 git）
 ```
 
@@ -354,8 +430,8 @@ drawings/                新增：图纸 JSON 存放处（运行数据，不进 
 | web/drawings | 信封类型与校验、HTTP client、内置页注册表、localStorage 草稿 | `list / get / put / remove`、`builtin`、`loadDraft / saveDraft / clearDraft`、`validateEnvelope` | simulator 的 HTTP API、浏览器 localStorage |
 | web/store | 响应式状态 `ui`、`link` | 两个 reactive 对象 | Vue |
 | web/runtime | 纯 TS：canvas（持有 meta2d 实例、开图纸、模式切换、适配、导航事件）、telemetry（历史曲线、页头页脚数值）、link（断线判定、重连）、touch（运行模式双指手势）、device（窄屏与可编辑判定） | `boot()`、`openDrawing(id)`、`setEditing(on)`、`fit()`、导出的 `meta2d` | @meta2d/core、store、views、drawings/builtin |
-| web/views + pens.ts + signals.ts + theme.ts（现有） | 内置桌面四页的图纸；新增手机版图纸 `mobileCockpit.ts` | 图纸函数 `() => Pen[]` | pens、theme、signals |
-| simulator（index.mjs + drawings.mjs） | 信号广播（现有）+ `/drawings` API：信封校验、JSON 文件读写 | HTTP JSON API、`ws://…/can` | drawings/ 目录 |
+| web/views + pens.ts + signals.ts + theme.ts（现有） | 内置桌面四页的图纸；新增手机版图纸 `mobileCockpit.ts`；数据源定义带上推送频率参数 | 图纸函数 `() => Pen[]`、`datasource()` | pens、theme、signals |
+| simulator（index.mjs + drawings.mjs） | 信号广播（现有，加连接级降采样、积压丢帧、卡死超时）+ `/drawings` API：信封校验、JSON 文件读写 | HTTP JSON API、`ws://…/can?hz=<n>`、`/status` 里的每连接积压字节数 | drawings/ 目录 |
 | 画布元素 `<le5le-meta2d>` | 承载引擎（4 个 Worker 渲染），`index.html` 里的静态元素 | `open / setMode / setValue / addPens / undo / redo / getData / scale / translateCanvas` | @meta2d/core |
 
 `web/public/pens/`（11 个自定义图元，引擎的 Worker 直接加载）不属于任何模块的依赖，保持原样。
@@ -371,6 +447,12 @@ drawings/                新增：图纸 JSON 存放处（运行数据，不进 
 - **HTTP API**：`GET /drawings` → 信封列表（不含 data）；`GET /drawings/<id>` → 信封；
   `PUT /drawings/<id>` body=信封 → 校验过 200、缺 data.pens 400、覆盖内置页 403；
   `DELETE /drawings/<id>` → 200。文件名即 id。
+- **推送频率参数**（新增）：连接地址 `ws://<ip>:8765/can?hz=<n>`。不写 = 服务端默认频率；
+  `n` 大于服务端上限或不是正整数 → 按上限或默认处理，照常连接。每个连接只保留"最新的一帧"：
+  到了该连接的发送间隔就发最新的一帧，中间的帧直接丢弃，不排队。
+- **拥塞保护**（新增）：每条连接发送前检查 `ws.bufferedAmount`，超过 16 KB 就丢掉这一帧；
+  积压持续 30 秒没有清零就关闭这条连接（浏览器端 3s → 6s → 10s 的自动重连已有）。
+  `/status` 增加每条连接的积压字节数和进程内存，用来在现场确认保护是否生效。
 - **localStorage 草稿**：键 `draft:<图纸id>`，进入编辑时写入、保存成功即清；
   存的是信封原文，刷新页面后提示恢复。
 - **`store.ts` 的两个响应式对象**（新增，只在内存里）：
@@ -399,6 +481,8 @@ drawings/                新增：图纸 JSON 存放处（运行数据，不进 
 | A8 | 回归：四个内置页显示、停/启模拟器验证断线重连、导出组态 JSON；再点画布上的页签、在编辑模式拖拽图元 | 与现状行为一致（基线见调研文档 6.2/6.3 节）；页签点击和拖拽照常可用（壳层覆盖在画布上，鼠标事件要落到画布） |
 | A9 | 电脑上打开首页，不进编辑模式，看 DevTools Network；再点"编辑模式" | 之前没有请求 editor chunk；点击后请求；编辑器 chunk（JS+CSS）合计 ≤ 1.0 MB（试验 604 KB） |
 | A10 | 控制台执行 `window.__c = document.querySelector('le5le-meta2d')`；反复进出编辑模式 10 次、停/启模拟器让断线横幅出现又消失；再执行 `__c === document.querySelector('le5le-meta2d')` | `true`；页面仍有实时数据，控制台无报错（画布元素没有被重建） |
+| A11 | `npm run simulate -- --hz 100` 后，一台电脑打开 `http://<ip>:8080/?hz=20`，另一台不带参数；再试 `?hz=0`、`?hz=abc`、`?hz=9999` | 前两台页头频率分别约 20 Hz 和约 100 Hz；非法值按默认或上限处理，照常出数据、不崩 |
+| A12 | `node scripts/stalled-client.mjs`（连上后停止读取的客户端）连 2 分钟，期间每 10 秒看一次 `curl -s http://localhost:8765/status`；另开一个正常浏览器确认不受影响 | 该连接的积压不超过约 16 KB，服务端内存增长 < 5 MB，正常客户端照常出数据；积压 30 秒后该连接被断开。对照（预期 FAIL）：在现在的模拟器上做同样的试验，积压和内存持续增长 |
 
 ## Steps
 
@@ -410,8 +494,10 @@ drawings/                新增：图纸 JSON 存放处（运行数据，不进 
 4. web 加 `editor/`（懒加载）：图元库、属性面板、图层列表、保存与草稿。
 5. web 加手机端：`runtime/device.ts`、`runtime/touch.ts`、`views/mobileCockpit.ts`、`ui/PhoneHint.vue`；
    不可编辑的设备没有编辑入口。
-6. 数据源配置进属性面板（地址 + 数据点，一键填入 demo 的 27 个信号）。
-7. 用编辑器从零搭一张演示页（A7），整体回归（A1、A8、A9、A10），更新 README。
+6. 模拟器加连接级推送频率（地址参数 + 降采样）和积压丢帧、卡死超时（附 `scripts/stalled-client.mjs`），
+   页面把 `hz` 参数带进数据源地址（A11、A12）。
+7. 数据源配置进属性面板（地址 + 数据点 + 推送频率，一键填入 demo 的 27 个信号）。
+8. 用编辑器从零搭一张演示页（A7），整体回归（A1、A8–A12），更新 README。
 
 ## Result
 

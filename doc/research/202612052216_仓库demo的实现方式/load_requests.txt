@@ -1,0 +1,62 @@
+无头浏览器打开 http://127.0.0.1:8080/ 时的 HTTP 请求（2026-12-05T14:48:46.258Z）
+按响应完成的先后排列；共 59 个请求、1382382 字节，首个到末个相隔 408 ms
+
+ 1    718 ms     1916 B  /
+ 2    735 ms   419773 B  /assets/index-BbqdQ2TR.js
+ 3    737 ms     1669 B  /assets/index-BBkFbjF7.css
+ 4    819 ms   145995 B  /assets/index-Dgz3S8AU.js
+ 5    820 ms     1054 B  /pens/index.js
+ 6    822 ms    77599 B  /assets/index-g9zYnuDB.js
+ 7    824 ms    85643 B  /assets/index-BGq2dIzf.js
+ 8    831 ms     1488 B  /pens/backdrop.js
+ 9    833 ms      562 B  /pens/panel.js
+10    834 ms   446051 B  /assets/index-BTH9U5iR.js
+11    835 ms     7446 B  /pens/arcGauge.js
+12    836 ms     2321 B  /pens/pedalBars.js
+13    837 ms     9547 B  /pens/carTop.js
+14    838 ms     7270 B  /pens/ggDiagram.js
+15    839 ms     7076 B  /pens/traceChart.js
+16    843 ms     3351 B  /pens/rpmStrip.js
+17    843 ms     2312 B  /pens/heatBar.js
+18    845 ms     3309 B  /pens/widgets.js
+19    856 ms     3937 B  /pens/draw.js
+20    857 ms     1261 B  /pens/theme.js
+21    862 ms     1054 B  /pens/index.js
+22    870 ms     1488 B  /pens/backdrop.js
+23    871 ms      562 B  /pens/panel.js
+24    872 ms     7446 B  /pens/arcGauge.js
+25    873 ms     2321 B  /pens/pedalBars.js
+26    874 ms     7270 B  /pens/ggDiagram.js
+27    874 ms     9547 B  /pens/carTop.js
+28    879 ms     7076 B  /pens/traceChart.js
+29    880 ms     3351 B  /pens/rpmStrip.js
+30    880 ms     2312 B  /pens/heatBar.js
+31    881 ms     3309 B  /pens/widgets.js
+32    882 ms     3937 B  /pens/draw.js
+33    896 ms     1261 B  /pens/theme.js
+34   1009 ms     1054 B  /pens/index.js
+35   1011 ms     1054 B  /pens/index.js
+36   1015 ms     1488 B  /pens/backdrop.js
+37   1016 ms      562 B  /pens/panel.js
+38   1017 ms     2321 B  /pens/pedalBars.js
+39   1017 ms     7446 B  /pens/arcGauge.js
+40   1019 ms     9547 B  /pens/carTop.js
+41   1020 ms     7270 B  /pens/ggDiagram.js
+42   1022 ms     7076 B  /pens/traceChart.js
+43   1023 ms     3351 B  /pens/rpmStrip.js
+44   1024 ms     2312 B  /pens/heatBar.js
+45   1026 ms     3309 B  /pens/widgets.js
+46   1031 ms     3937 B  /pens/draw.js
+47   1031 ms     1261 B  /pens/theme.js
+48   1117 ms     1488 B  /pens/backdrop.js
+49   1118 ms      562 B  /pens/panel.js
+50   1119 ms     7446 B  /pens/arcGauge.js
+51   1120 ms     2321 B  /pens/pedalBars.js
+52   1121 ms     7270 B  /pens/ggDiagram.js
+53   1122 ms     7076 B  /pens/traceChart.js
+54   1122 ms     9547 B  /pens/carTop.js
+55   1123 ms     3351 B  /pens/rpmStrip.js
+56   1124 ms     2312 B  /pens/heatBar.js
+57   1125 ms     3309 B  /pens/widgets.js
+58   1125 ms     3937 B  /pens/draw.js
+59   1126 ms     1261 B  /pens/theme.js

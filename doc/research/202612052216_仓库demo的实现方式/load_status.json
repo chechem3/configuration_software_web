@@ -1,0 +1,43 @@
+{
+  "service": "CAN 信号模拟器",
+  "endpoint": {
+    "http": "http://<本机IP>:8765/",
+    "websocket": "ws://<本机IP>:8765/can"
+  },
+  "uptime_s": 6,
+  "target_hz": 50,
+  "measured_hz": 50,
+  "clients": 1,
+  "phase": "全油门加速",
+  "phase_index": 1,
+  "cycle_s": 98,
+  "frame": {
+    "seq": 312,
+    "t": 6.23,
+    "phase": "全油门加速",
+    "v": 38,
+    "rpm": 3796,
+    "gear": 1,
+    "thr": 100,
+    "brk": 0,
+    "steer": 0.1,
+    "ax": 0.3,
+    "ay": 0,
+    "yaw": 0,
+    "wFL": 38.1,
+    "wFR": 37.9,
+    "wRL": 38.1,
+    "wRR": 38,
+    "sFL": 0,
+    "sFR": 0,
+    "sRL": 0,
+    "sRR": 0,
+    "tbFL": 32,
+    "tbFR": 32,
+    "tbRL": 32,
+    "tbRR": 32,
+    "abs": 0,
+    "esp": 0,
+    "tc": 0
+  }
+}

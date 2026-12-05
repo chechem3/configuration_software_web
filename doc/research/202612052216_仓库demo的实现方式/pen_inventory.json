@@ -1,0 +1,1477 @@
+{
+  "pageSize": [
+    1920,
+    1080
+  ],
+  "dataPoints": [
+    {
+      "key": "seq",
+      "name": "帧序号",
+      "type": "float"
+    },
+    {
+      "key": "t",
+      "name": "模拟时间",
+      "type": "float"
+    },
+    {
+      "key": "v",
+      "name": "车速",
+      "type": "float"
+    },
+    {
+      "key": "rpm",
+      "name": "发动机转速",
+      "type": "float"
+    },
+    {
+      "key": "gear",
+      "name": "档位",
+      "type": "float"
+    },
+    {
+      "key": "thr",
+      "name": "油门踏板",
+      "type": "float"
+    },
+    {
+      "key": "brk",
+      "name": "刹车踏板",
+      "type": "float"
+    },
+    {
+      "key": "steer",
+      "name": "方向盘转角",
+      "type": "float"
+    },
+    {
+      "key": "ax",
+      "name": "纵向加速度",
+      "type": "float"
+    },
+    {
+      "key": "ay",
+      "name": "横向加速度",
+      "type": "float"
+    },
+    {
+      "key": "yaw",
+      "name": "横摆角速度",
+      "type": "float"
+    },
+    {
+      "key": "wFL",
+      "name": "左前轮速",
+      "type": "float"
+    },
+    {
+      "key": "wFR",
+      "name": "右前轮速",
+      "type": "float"
+    },
+    {
+      "key": "wRL",
+      "name": "左后轮速",
+      "type": "float"
+    },
+    {
+      "key": "wRR",
+      "name": "右后轮速",
+      "type": "float"
+    },
+    {
+      "key": "sFL",
+      "name": "左前滑移率",
+      "type": "float"
+    },
+    {
+      "key": "sFR",
+      "name": "右前滑移率",
+      "type": "float"
+    },
+    {
+      "key": "sRL",
+      "name": "左后滑移率",
+      "type": "float"
+    },
+    {
+      "key": "sRR",
+      "name": "右后滑移率",
+      "type": "float"
+    },
+    {
+      "key": "tbFL",
+      "name": "左前刹车盘温度",
+      "type": "float"
+    },
+    {
+      "key": "tbFR",
+      "name": "右前刹车盘温度",
+      "type": "float"
+    },
+    {
+      "key": "tbRL",
+      "name": "左后刹车盘温度",
+      "type": "float"
+    },
+    {
+      "key": "tbRR",
+      "name": "右后刹车盘温度",
+      "type": "float"
+    },
+    {
+      "key": "abs",
+      "name": "ABS 工作",
+      "type": "float"
+    },
+    {
+      "key": "esp",
+      "name": "ESP 工作",
+      "type": "float"
+    },
+    {
+      "key": "tc",
+      "name": "牵引力控制工作",
+      "type": "float"
+    },
+    {
+      "key": "phase",
+      "name": "当前工况",
+      "type": "string"
+    }
+  ],
+  "historyKeys": [
+    "v",
+    "wFL",
+    "wFR",
+    "wRL",
+    "wRR",
+    "ax",
+    "ay",
+    "thr",
+    "brk",
+    "steer"
+  ],
+  "views": [
+    {
+      "view": "cockpit",
+      "label": "驾驶舱",
+      "total": 87,
+      "dup": 0,
+      "byType": {
+        "backdrop": 1,
+        "rectangle": 61,
+        "circle": 8,
+        "glassPanel": 6,
+        "arcGauge": 2,
+        "pedalBars": 1,
+        "carTop": 1,
+        "statTile": 4,
+        "ggDiagram": 1,
+        "rpmStrip": 1,
+        "traceChart": 1
+      },
+      "bound": [
+        {
+          "id": "hdr-phase",
+          "type": "rectangle",
+          "bindings": [
+            "text←phase"
+          ]
+        },
+        {
+          "id": "sig:seq",
+          "type": "rectangle",
+          "bindings": [
+            "value←seq"
+          ]
+        },
+        {
+          "id": "sig:t",
+          "type": "rectangle",
+          "bindings": [
+            "value←t"
+          ]
+        },
+        {
+          "id": "sig:v",
+          "type": "rectangle",
+          "bindings": [
+            "value←v"
+          ]
+        },
+        {
+          "id": "sig:rpm",
+          "type": "rectangle",
+          "bindings": [
+            "value←rpm"
+          ]
+        },
+        {
+          "id": "sig:gear",
+          "type": "rectangle",
+          "bindings": [
+            "value←gear"
+          ]
+        },
+        {
+          "id": "sig:thr",
+          "type": "rectangle",
+          "bindings": [
+            "value←thr"
+          ]
+        },
+        {
+          "id": "sig:brk",
+          "type": "rectangle",
+          "bindings": [
+            "value←brk"
+          ]
+        },
+        {
+          "id": "sig:steer",
+          "type": "rectangle",
+          "bindings": [
+            "value←steer"
+          ]
+        },
+        {
+          "id": "sig:ax",
+          "type": "rectangle",
+          "bindings": [
+            "value←ax"
+          ]
+        },
+        {
+          "id": "sig:ay",
+          "type": "rectangle",
+          "bindings": [
+            "value←ay"
+          ]
+        },
+        {
+          "id": "sig:yaw",
+          "type": "rectangle",
+          "bindings": [
+            "value←yaw"
+          ]
+        },
+        {
+          "id": "sig:wFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←wFL"
+          ]
+        },
+        {
+          "id": "sig:wFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←wFR"
+          ]
+        },
+        {
+          "id": "sig:wRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←wRL"
+          ]
+        },
+        {
+          "id": "sig:wRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←wRR"
+          ]
+        },
+        {
+          "id": "sig:sFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←sFL"
+          ]
+        },
+        {
+          "id": "sig:sFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←sFR"
+          ]
+        },
+        {
+          "id": "sig:sRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←sRL"
+          ]
+        },
+        {
+          "id": "sig:sRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←sRR"
+          ]
+        },
+        {
+          "id": "sig:tbFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbFL"
+          ]
+        },
+        {
+          "id": "sig:tbFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbFR"
+          ]
+        },
+        {
+          "id": "sig:tbRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbRL"
+          ]
+        },
+        {
+          "id": "sig:tbRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbRR"
+          ]
+        },
+        {
+          "id": "sig:abs",
+          "type": "rectangle",
+          "bindings": [
+            "value←abs"
+          ]
+        },
+        {
+          "id": "sig:esp",
+          "type": "rectangle",
+          "bindings": [
+            "value←esp"
+          ]
+        },
+        {
+          "id": "sig:tc",
+          "type": "rectangle",
+          "bindings": [
+            "value←tc"
+          ]
+        },
+        {
+          "id": "sig:phase",
+          "type": "rectangle",
+          "bindings": [
+            "value←phase"
+          ]
+        },
+        {
+          "id": "g-speed",
+          "type": "arcGauge",
+          "bindings": [
+            "value←v"
+          ]
+        },
+        {
+          "id": "pedals",
+          "type": "pedalBars",
+          "bindings": [
+            "thr←thr",
+            "brk←brk"
+          ]
+        },
+        {
+          "id": "g-steer",
+          "type": "arcGauge",
+          "bindings": [
+            "value←steer"
+          ]
+        },
+        {
+          "id": "car",
+          "type": "carTop",
+          "bindings": [
+            "steer←steer",
+            "brk←brk",
+            "abs←abs",
+            "esp←esp",
+            "tc←tc",
+            "wFL←wFL",
+            "sFL←sFL",
+            "tbFL←tbFL",
+            "wFR←wFR",
+            "sFR←sFR",
+            "tbFR←tbFR",
+            "wRL←wRL",
+            "sRL←sRL",
+            "tbRL←tbRL",
+            "wRR←wRR",
+            "sRR←sRR",
+            "tbRR←tbRR"
+          ]
+        },
+        {
+          "id": "t-ax",
+          "type": "statTile",
+          "bindings": [
+            "value←ax"
+          ]
+        },
+        {
+          "id": "t-ay",
+          "type": "statTile",
+          "bindings": [
+            "value←ay"
+          ]
+        },
+        {
+          "id": "t-yaw",
+          "type": "statTile",
+          "bindings": [
+            "value←yaw"
+          ]
+        },
+        {
+          "id": "t-steer",
+          "type": "statTile",
+          "bindings": [
+            "value←steer"
+          ]
+        },
+        {
+          "id": "gg",
+          "type": "ggDiagram",
+          "bindings": [
+            "ax←ax",
+            "ay←ay"
+          ]
+        },
+        {
+          "id": "lamp-abs",
+          "type": "circle",
+          "bindings": [
+            "lampOn←abs"
+          ]
+        },
+        {
+          "id": "lamp-esp",
+          "type": "circle",
+          "bindings": [
+            "lampOn←esp"
+          ]
+        },
+        {
+          "id": "lamp-tc",
+          "type": "circle",
+          "bindings": [
+            "lampOn←tc"
+          ]
+        },
+        {
+          "id": "rpm",
+          "type": "rpmStrip",
+          "bindings": [
+            "rpm←rpm",
+            "gear←gear",
+            "t←t"
+          ]
+        }
+      ],
+      "boundPoints": [
+        "abs",
+        "ax",
+        "ay",
+        "brk",
+        "esp",
+        "gear",
+        "phase",
+        "rpm",
+        "sFL",
+        "sFR",
+        "sRL",
+        "sRR",
+        "seq",
+        "steer",
+        "t",
+        "tbFL",
+        "tbFR",
+        "tbRL",
+        "tbRR",
+        "tc",
+        "thr",
+        "v",
+        "wFL",
+        "wFR",
+        "wRL",
+        "wRR",
+        "yaw"
+      ],
+      "triggered": [
+        {
+          "id": "lamp-abs",
+          "count": 1
+        },
+        {
+          "id": "lamp-esp",
+          "count": 1
+        },
+        {
+          "id": "lamp-tc",
+          "count": 1
+        }
+      ],
+      "withEvents": [
+        {
+          "id": "nav:cockpit",
+          "emit": [
+            "nav:cockpit"
+          ]
+        },
+        {
+          "id": "nav:wheels",
+          "emit": [
+            "nav:wheels"
+          ]
+        },
+        {
+          "id": "nav:trends",
+          "emit": [
+            "nav:trends"
+          ]
+        },
+        {
+          "id": "nav:gg",
+          "emit": [
+            "nav:gg"
+          ]
+        }
+      ],
+      "locked": 27
+    },
+    {
+      "view": "wheels",
+      "label": "轮速",
+      "total": 75,
+      "dup": 0,
+      "byType": {
+        "backdrop": 1,
+        "rectangle": 49,
+        "circle": 5,
+        "glassPanel": 6,
+        "arcGauge": 4,
+        "heatBar": 4,
+        "traceChart": 1,
+        "hBar": 5
+      },
+      "bound": [
+        {
+          "id": "hdr-phase",
+          "type": "rectangle",
+          "bindings": [
+            "text←phase"
+          ]
+        },
+        {
+          "id": "sig:seq",
+          "type": "rectangle",
+          "bindings": [
+            "value←seq"
+          ]
+        },
+        {
+          "id": "sig:t",
+          "type": "rectangle",
+          "bindings": [
+            "value←t"
+          ]
+        },
+        {
+          "id": "sig:v",
+          "type": "rectangle",
+          "bindings": [
+            "value←v"
+          ]
+        },
+        {
+          "id": "sig:rpm",
+          "type": "rectangle",
+          "bindings": [
+            "value←rpm"
+          ]
+        },
+        {
+          "id": "sig:gear",
+          "type": "rectangle",
+          "bindings": [
+            "value←gear"
+          ]
+        },
+        {
+          "id": "sig:thr",
+          "type": "rectangle",
+          "bindings": [
+            "value←thr"
+          ]
+        },
+        {
+          "id": "sig:brk",
+          "type": "rectangle",
+          "bindings": [
+            "value←brk"
+          ]
+        },
+        {
+          "id": "sig:steer",
+          "type": "rectangle",
+          "bindings": [
+            "value←steer"
+          ]
+        },
+        {
+          "id": "sig:ax",
+          "type": "rectangle",
+          "bindings": [
+            "value←ax"
+          ]
+        },
+        {
+          "id": "sig:ay",
+          "type": "rectangle",
+          "bindings": [
+            "value←ay"
+          ]
+        },
+        {
+          "id": "sig:yaw",
+          "type": "rectangle",
+          "bindings": [
+            "value←yaw"
+          ]
+        },
+        {
+          "id": "sig:wFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←wFL"
+          ]
+        },
+        {
+          "id": "sig:wFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←wFR"
+          ]
+        },
+        {
+          "id": "sig:wRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←wRL"
+          ]
+        },
+        {
+          "id": "sig:wRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←wRR"
+          ]
+        },
+        {
+          "id": "sig:sFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←sFL"
+          ]
+        },
+        {
+          "id": "sig:sFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←sFR"
+          ]
+        },
+        {
+          "id": "sig:sRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←sRL"
+          ]
+        },
+        {
+          "id": "sig:sRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←sRR"
+          ]
+        },
+        {
+          "id": "sig:tbFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbFL"
+          ]
+        },
+        {
+          "id": "sig:tbFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbFR"
+          ]
+        },
+        {
+          "id": "sig:tbRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbRL"
+          ]
+        },
+        {
+          "id": "sig:tbRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbRR"
+          ]
+        },
+        {
+          "id": "sig:abs",
+          "type": "rectangle",
+          "bindings": [
+            "value←abs"
+          ]
+        },
+        {
+          "id": "sig:esp",
+          "type": "rectangle",
+          "bindings": [
+            "value←esp"
+          ]
+        },
+        {
+          "id": "sig:tc",
+          "type": "rectangle",
+          "bindings": [
+            "value←tc"
+          ]
+        },
+        {
+          "id": "sig:phase",
+          "type": "rectangle",
+          "bindings": [
+            "value←phase"
+          ]
+        },
+        {
+          "id": "g-FL",
+          "type": "arcGauge",
+          "bindings": [
+            "value←wFL"
+          ]
+        },
+        {
+          "id": "tb-FL",
+          "type": "heatBar",
+          "bindings": [
+            "value←tbFL"
+          ]
+        },
+        {
+          "id": "g-FR",
+          "type": "arcGauge",
+          "bindings": [
+            "value←wFR"
+          ]
+        },
+        {
+          "id": "tb-FR",
+          "type": "heatBar",
+          "bindings": [
+            "value←tbFR"
+          ]
+        },
+        {
+          "id": "g-RL",
+          "type": "arcGauge",
+          "bindings": [
+            "value←wRL"
+          ]
+        },
+        {
+          "id": "tb-RL",
+          "type": "heatBar",
+          "bindings": [
+            "value←tbRL"
+          ]
+        },
+        {
+          "id": "g-RR",
+          "type": "arcGauge",
+          "bindings": [
+            "value←wRR"
+          ]
+        },
+        {
+          "id": "tb-RR",
+          "type": "heatBar",
+          "bindings": [
+            "value←tbRR"
+          ]
+        },
+        {
+          "id": "cmp-FL",
+          "type": "hBar",
+          "bindings": [
+            "value←wFL"
+          ]
+        },
+        {
+          "id": "cmp-FR",
+          "type": "hBar",
+          "bindings": [
+            "value←wFR"
+          ]
+        },
+        {
+          "id": "cmp-RL",
+          "type": "hBar",
+          "bindings": [
+            "value←wRL"
+          ]
+        },
+        {
+          "id": "cmp-RR",
+          "type": "hBar",
+          "bindings": [
+            "value←wRR"
+          ]
+        },
+        {
+          "id": "cmp-V",
+          "type": "hBar",
+          "bindings": [
+            "value←v"
+          ]
+        }
+      ],
+      "boundPoints": [
+        "abs",
+        "ax",
+        "ay",
+        "brk",
+        "esp",
+        "gear",
+        "phase",
+        "rpm",
+        "sFL",
+        "sFR",
+        "sRL",
+        "sRR",
+        "seq",
+        "steer",
+        "t",
+        "tbFL",
+        "tbFR",
+        "tbRL",
+        "tbRR",
+        "tc",
+        "thr",
+        "v",
+        "wFL",
+        "wFR",
+        "wRL",
+        "wRR",
+        "yaw"
+      ],
+      "triggered": [],
+      "withEvents": [
+        {
+          "id": "nav:cockpit",
+          "emit": [
+            "nav:cockpit"
+          ]
+        },
+        {
+          "id": "nav:wheels",
+          "emit": [
+            "nav:wheels"
+          ]
+        },
+        {
+          "id": "nav:trends",
+          "emit": [
+            "nav:trends"
+          ]
+        },
+        {
+          "id": "nav:gg",
+          "emit": [
+            "nav:gg"
+          ]
+        }
+      ],
+      "locked": 27
+    },
+    {
+      "view": "trends",
+      "label": "趋势曲线",
+      "total": 61,
+      "dup": 0,
+      "byType": {
+        "backdrop": 1,
+        "rectangle": 49,
+        "circle": 5,
+        "glassPanel": 3,
+        "traceChart": 3
+      },
+      "bound": [
+        {
+          "id": "hdr-phase",
+          "type": "rectangle",
+          "bindings": [
+            "text←phase"
+          ]
+        },
+        {
+          "id": "sig:seq",
+          "type": "rectangle",
+          "bindings": [
+            "value←seq"
+          ]
+        },
+        {
+          "id": "sig:t",
+          "type": "rectangle",
+          "bindings": [
+            "value←t"
+          ]
+        },
+        {
+          "id": "sig:v",
+          "type": "rectangle",
+          "bindings": [
+            "value←v"
+          ]
+        },
+        {
+          "id": "sig:rpm",
+          "type": "rectangle",
+          "bindings": [
+            "value←rpm"
+          ]
+        },
+        {
+          "id": "sig:gear",
+          "type": "rectangle",
+          "bindings": [
+            "value←gear"
+          ]
+        },
+        {
+          "id": "sig:thr",
+          "type": "rectangle",
+          "bindings": [
+            "value←thr"
+          ]
+        },
+        {
+          "id": "sig:brk",
+          "type": "rectangle",
+          "bindings": [
+            "value←brk"
+          ]
+        },
+        {
+          "id": "sig:steer",
+          "type": "rectangle",
+          "bindings": [
+            "value←steer"
+          ]
+        },
+        {
+          "id": "sig:ax",
+          "type": "rectangle",
+          "bindings": [
+            "value←ax"
+          ]
+        },
+        {
+          "id": "sig:ay",
+          "type": "rectangle",
+          "bindings": [
+            "value←ay"
+          ]
+        },
+        {
+          "id": "sig:yaw",
+          "type": "rectangle",
+          "bindings": [
+            "value←yaw"
+          ]
+        },
+        {
+          "id": "sig:wFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←wFL"
+          ]
+        },
+        {
+          "id": "sig:wFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←wFR"
+          ]
+        },
+        {
+          "id": "sig:wRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←wRL"
+          ]
+        },
+        {
+          "id": "sig:wRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←wRR"
+          ]
+        },
+        {
+          "id": "sig:sFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←sFL"
+          ]
+        },
+        {
+          "id": "sig:sFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←sFR"
+          ]
+        },
+        {
+          "id": "sig:sRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←sRL"
+          ]
+        },
+        {
+          "id": "sig:sRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←sRR"
+          ]
+        },
+        {
+          "id": "sig:tbFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbFL"
+          ]
+        },
+        {
+          "id": "sig:tbFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbFR"
+          ]
+        },
+        {
+          "id": "sig:tbRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbRL"
+          ]
+        },
+        {
+          "id": "sig:tbRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbRR"
+          ]
+        },
+        {
+          "id": "sig:abs",
+          "type": "rectangle",
+          "bindings": [
+            "value←abs"
+          ]
+        },
+        {
+          "id": "sig:esp",
+          "type": "rectangle",
+          "bindings": [
+            "value←esp"
+          ]
+        },
+        {
+          "id": "sig:tc",
+          "type": "rectangle",
+          "bindings": [
+            "value←tc"
+          ]
+        },
+        {
+          "id": "sig:phase",
+          "type": "rectangle",
+          "bindings": [
+            "value←phase"
+          ]
+        }
+      ],
+      "boundPoints": [
+        "abs",
+        "ax",
+        "ay",
+        "brk",
+        "esp",
+        "gear",
+        "phase",
+        "rpm",
+        "sFL",
+        "sFR",
+        "sRL",
+        "sRR",
+        "seq",
+        "steer",
+        "t",
+        "tbFL",
+        "tbFR",
+        "tbRL",
+        "tbRR",
+        "tc",
+        "thr",
+        "v",
+        "wFL",
+        "wFR",
+        "wRL",
+        "wRR",
+        "yaw"
+      ],
+      "triggered": [],
+      "withEvents": [
+        {
+          "id": "nav:cockpit",
+          "emit": [
+            "nav:cockpit"
+          ]
+        },
+        {
+          "id": "nav:wheels",
+          "emit": [
+            "nav:wheels"
+          ]
+        },
+        {
+          "id": "nav:trends",
+          "emit": [
+            "nav:trends"
+          ]
+        },
+        {
+          "id": "nav:gg",
+          "emit": [
+            "nav:gg"
+          ]
+        }
+      ],
+      "locked": 27
+    },
+    {
+      "view": "gg",
+      "label": "G-G 图",
+      "total": 84,
+      "dup": 0,
+      "byType": {
+        "backdrop": 1,
+        "rectangle": 65,
+        "circle": 5,
+        "glassPanel": 3,
+        "ggDiagram": 1,
+        "statTile": 8,
+        "traceChart": 1
+      },
+      "bound": [
+        {
+          "id": "hdr-phase",
+          "type": "rectangle",
+          "bindings": [
+            "text←phase"
+          ]
+        },
+        {
+          "id": "sig:seq",
+          "type": "rectangle",
+          "bindings": [
+            "value←seq"
+          ]
+        },
+        {
+          "id": "sig:t",
+          "type": "rectangle",
+          "bindings": [
+            "value←t"
+          ]
+        },
+        {
+          "id": "sig:v",
+          "type": "rectangle",
+          "bindings": [
+            "value←v"
+          ]
+        },
+        {
+          "id": "sig:rpm",
+          "type": "rectangle",
+          "bindings": [
+            "value←rpm"
+          ]
+        },
+        {
+          "id": "sig:gear",
+          "type": "rectangle",
+          "bindings": [
+            "value←gear"
+          ]
+        },
+        {
+          "id": "sig:thr",
+          "type": "rectangle",
+          "bindings": [
+            "value←thr"
+          ]
+        },
+        {
+          "id": "sig:brk",
+          "type": "rectangle",
+          "bindings": [
+            "value←brk"
+          ]
+        },
+        {
+          "id": "sig:steer",
+          "type": "rectangle",
+          "bindings": [
+            "value←steer"
+          ]
+        },
+        {
+          "id": "sig:ax",
+          "type": "rectangle",
+          "bindings": [
+            "value←ax"
+          ]
+        },
+        {
+          "id": "sig:ay",
+          "type": "rectangle",
+          "bindings": [
+            "value←ay"
+          ]
+        },
+        {
+          "id": "sig:yaw",
+          "type": "rectangle",
+          "bindings": [
+            "value←yaw"
+          ]
+        },
+        {
+          "id": "sig:wFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←wFL"
+          ]
+        },
+        {
+          "id": "sig:wFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←wFR"
+          ]
+        },
+        {
+          "id": "sig:wRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←wRL"
+          ]
+        },
+        {
+          "id": "sig:wRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←wRR"
+          ]
+        },
+        {
+          "id": "sig:sFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←sFL"
+          ]
+        },
+        {
+          "id": "sig:sFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←sFR"
+          ]
+        },
+        {
+          "id": "sig:sRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←sRL"
+          ]
+        },
+        {
+          "id": "sig:sRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←sRR"
+          ]
+        },
+        {
+          "id": "sig:tbFL",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbFL"
+          ]
+        },
+        {
+          "id": "sig:tbFR",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbFR"
+          ]
+        },
+        {
+          "id": "sig:tbRL",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbRL"
+          ]
+        },
+        {
+          "id": "sig:tbRR",
+          "type": "rectangle",
+          "bindings": [
+            "value←tbRR"
+          ]
+        },
+        {
+          "id": "sig:abs",
+          "type": "rectangle",
+          "bindings": [
+            "value←abs"
+          ]
+        },
+        {
+          "id": "sig:esp",
+          "type": "rectangle",
+          "bindings": [
+            "value←esp"
+          ]
+        },
+        {
+          "id": "sig:tc",
+          "type": "rectangle",
+          "bindings": [
+            "value←tc"
+          ]
+        },
+        {
+          "id": "sig:phase",
+          "type": "rectangle",
+          "bindings": [
+            "value←phase"
+          ]
+        },
+        {
+          "id": "gg-main",
+          "type": "ggDiagram",
+          "bindings": [
+            "ax←ax",
+            "ay←ay"
+          ]
+        },
+        {
+          "id": "s-ax",
+          "type": "statTile",
+          "bindings": [
+            "value←ax"
+          ]
+        },
+        {
+          "id": "s-ay",
+          "type": "statTile",
+          "bindings": [
+            "value←ay"
+          ]
+        }
+      ],
+      "boundPoints": [
+        "abs",
+        "ax",
+        "ay",
+        "brk",
+        "esp",
+        "gear",
+        "phase",
+        "rpm",
+        "sFL",
+        "sFR",
+        "sRL",
+        "sRR",
+        "seq",
+        "steer",
+        "t",
+        "tbFL",
+        "tbFR",
+        "tbRL",
+        "tbRR",
+        "tc",
+        "thr",
+        "v",
+        "wFL",
+        "wFR",
+        "wRL",
+        "wRR",
+        "yaw"
+      ],
+      "triggered": [],
+      "withEvents": [
+        {
+          "id": "nav:cockpit",
+          "emit": [
+            "nav:cockpit"
+          ]
+        },
+        {
+          "id": "nav:wheels",
+          "emit": [
+            "nav:wheels"
+          ]
+        },
+        {
+          "id": "nav:trends",
+          "emit": [
+            "nav:trends"
+          ]
+        },
+        {
+          "id": "nav:gg",
+          "emit": [
+            "nav:gg"
+          ]
+        }
+      ],
+      "locked": 27
+    }
+  ]
+}

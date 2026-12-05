@@ -1,0 +1,22 @@
+
+> can-telemetry-demo@0.1.0 build
+> npm run build --workspace web
+
+
+> can-telemetry-web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 115 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.92 kB │ gzip:   1.15 kB
+dist/assets/index-g9zYnuDB.js    77.60 kB
+dist/assets/index-BGq2dIzf.js    85.64 kB
+dist/assets/index-Dgz3S8AU.js   146.00 kB
+dist/assets/index-BTH9U5iR.js   446.05 kB
+dist/assets/index-BBkFbjF7.css    1.67 kB │ gzip:   0.86 kB
+dist/assets/export-CMhNxFYn.js   12.77 kB │ gzip:   4.66 kB
+dist/assets/index-BbqdQ2TR.js   419.77 kB │ gzip: 130.20 kB
+✓ built in 2.66s

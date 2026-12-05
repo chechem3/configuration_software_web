@@ -1,0 +1,18 @@
+
+> can-telemetry-demo@0.1.0 demo
+> node scripts/demo.mjs --no-build
+
+[simulator] CAN 信号模拟器已启动：50 Hz，驾驶循环 98 s
+[simulator]   本机   ws://localhost:8765/can
+[simulator]   局域网 ws://192.168.31.51:8765/can    状态页 http://192.168.31.51:8765/
+[simulator]   局域网 ws://172.23.192.1:8765/can    状态页 http://172.23.192.1:8765/
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m8080[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.31.51:[1m8080[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://172.23.192.1:[1m8080[22m/[39m
+
+[demo] 已就绪，在浏览器里打开（局域网内其他设备也可以）：
+[demo]   http://localhost:8080/
+[demo]   http://192.168.31.51:8080/
+[demo]   http://172.23.192.1:8080/
+[demo] 按 Ctrl+C 结束。
+

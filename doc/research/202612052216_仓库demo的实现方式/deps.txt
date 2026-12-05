@@ -1,0 +1,9 @@
+# npm ls --depth=0（2026-12-05 22:16，Node v22.22.3）
+can-telemetry-demo@0.1.0 D:\Programs\202612051657_web_based_configure_sw
+├─┬ can-simulator@0.1.0 -> .\simulator
+│ └── ws@8.23.1
+└─┬ can-telemetry-web@0.1.0 -> .\web
+  ├── @meta2d/core@2.0.1
+  ├── typescript@5.9.3
+  └── vite@6.4.6
+

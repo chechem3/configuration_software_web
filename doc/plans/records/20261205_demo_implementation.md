@@ -1,7 +1,7 @@
 ---
 title: 仓库 demo 的实现方式调研
 summary: 梳理当前仓库里 CAN 遥测 demo 是怎么实现的——软件架构、基于现有前端做编辑器的可行性、工程化与工程配置、进程间通信、手机端适配、运行方式、目录结构
-status: Idea           # Idea / Draft / Locked / Done
+status: Done           # Idea / Draft / Locked / Done
 class:                # S / M / L（成稿时填）
 type: research
 language: zh
@@ -40,3 +40,8 @@ commit `98a8988` 的 demo（`a8b18c4` 加入的模拟器 + Meta2d.js 组态页�
 ## Steps
 
 ## Result
+
+2026-12-05 完成。产出：`doc/research/202612052216_仓库demo的实现方式.md`，按补充的七个问题组织
+（架构、做编辑器的可行性、工程化、进程间通信、手机端、运行方式、目录结构）。附件在同名目录：每页图元清单、
+模拟器实跑输出、构建与一键启动输出、依赖版本、分析脚本副本。代码一行未改，调查前后 `git status` 一致。
+结论指向的可做功能（编辑器、推送频率可配置等）已在另一份计划 `scada_platform_m1` 里。

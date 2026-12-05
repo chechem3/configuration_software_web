@@ -1,0 +1,35 @@
+$ node simulator/index.mjs   （在仓库根目录，默认 8765 端口、50 Hz）
+--- 模拟器启动时打印 ---
+[simulator] CAN 信号模拟器已启动：50 Hz，驾驶循环 98 s
+[simulator]   本机   ws://localhost:8765/can
+[simulator]   局域网 ws://192.168.31.51:8765/can    状态页 http://192.168.31.51:8765/
+[simulator]   局域网 ws://172.23.192.1:8765/can    状态页 http://172.23.192.1:8765/
+--- GET /status（节选） ---
+{
+ "service": "CAN 信号模拟器",
+ "endpoint": {
+  "http": "http://<本机IP>:8765/",
+  "websocket": "ws://<本机IP>:8765/can"
+ },
+ "uptime_s": 0,
+ "target_hz": 50,
+ "measured_hz": 0,
+ "clients": 0,
+ "phase": "怠速",
+ "phase_index": 0,
+ "cycle_s": 98
+}
+--- GET /（状态页）--- 200 text/html; charset=utf-8，1826 字符，<title>CAN 信号模拟器</title>
+--- WebSocket ws://127.0.0.1:8765/can：一个订阅端，逐秒统计 ---
+第 1 秒：50 条，平均 238 字节/条
+第 2 秒：51 条，平均 239 字节/条
+第 3 秒：49 条，平均 246 字节/条
+第 4 秒：51 条，平均 272 字节/条
+第 5 秒：50 条，平均 270 字节/条
+第 6 秒：51 条，平均 268 字节/条
+第 7 秒：51 条，平均 268 字节/条
+第 8 秒：50 条，平均 268 字节/条
+8 秒共 403 条，平均 49.9 条/秒
+--- 第一条报文原文 ---
+{"seq":12,"t":0.23,"phase":"怠速","v":0,"rpm":848,"gear":0,"thr":0,"brk":0,"steer":0,"ax":0,"ay":0,"yaw":0,"wFL":0,"wFR":0,"wRL":0,"wRR":0,"sFL":0,"sFR":0,"sRL":0,"sRR":0,"tbFL":32,"tbFR":32,"tbRL":32,"tbRR":32,"abs":0,"esp":0,"tc":0}
+--- 订阅端连着时再读 /status：clients=1，measured_hz=50 ---

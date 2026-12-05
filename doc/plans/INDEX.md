@@ -3,3 +3,4 @@
 | slug | 标题 | 类型 | 状态 | 下一步 |
 |---|---|---|---|---|
 | opensource_web_scada | [开源 Web 组态框架调研](records/20261203_opensource_web_scada.md) | research | Done | 要落地就用 gsw-plan |
+| scada_platform_m1 | [组态软件平台化一期：可视化编辑器、图纸管理与移动端适配](records/20261205_scada_platform_m1.md) | | Draft | 用 gsw-approve 评审锁定 |

@@ -1,0 +1,19 @@
+dist/serial_probe.cjs:6
+    throw mod = 0, e;
+    ^
+
+Error: No native build was found for platform=win32 arch=x64 runtime=node abi=127 uv=1 libc=glibc node=22.22.3
+    loaded from: C:\Users\bmwsh\AppData\Local\Temp\tmp.mxCVSA4Tu1\pack
+
+    at load.resolve.load.path (dist/serial_probe.cjs:2056:13)
+    at load (dist/serial_probe.cjs:2024:34)
+    at ../../node_modules/@serialport/bindings-cpp/dist/serialport-bindings.js (dist/serial_probe.cjs:2198:53)
+    at __require (dist/serial_probe.cjs:4:52)
+    at ../../node_modules/@serialport/bindings-cpp/dist/load-bindings.js (dist/serial_probe.cjs:2209:33)
+    at __require (dist/serial_probe.cjs:4:52)
+    at ../../node_modules/@serialport/bindings-cpp/dist/darwin.js (dist/serial_probe.cjs:2497:27)
+    at __require (dist/serial_probe.cjs:4:52)
+    at ../../node_modules/@serialport/bindings-cpp/dist/index.js (dist/serial_probe.cjs:3192:20)
+    at __require (dist/serial_probe.cjs:4:52)
+
+Node.js v22.22.3

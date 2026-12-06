@@ -1,0 +1,102 @@
+## npm (registry.npmjs.org)
+package | latest | released | license | weekly downloads | repository
+serialport | 13.0.0 | 2024-12-24 | MIT | 617541 | git://github.com/serialport/node-serialport
+usb | 3.3.1 | 2026-11-18 | MIT | 447620 | https://github.com/node-usb/node-usb
+node-hid | 3.4.0 | 2026-07-18 | (MIT OR X11) | 173201 | git://github.com/node-hid/node-hid
+node-can | 0.0.3-alpha.2 | 2019-09-08 | MIT | 38 | https://github.com/angelodlfrtr/node-can
+socketcan | 4.3.2 | 2026-10-03 | MIT | 17622 | git://github.com/sebi2k1/node-can
+modbus-serial | 8.0.25 | 2026-03-20 | ISC | 49946 | https://github.com/yaacov/node-modbus-serial
+jsmodbus | 5.0.0 | 2026-09-14 | MIT | 36574 | https://github.com/Cloud-Automation/node-modbus
+mqtt | 5.17.0 | 2026-11-30 | MIT | 5261388 | git://github.com/mqttjs/MQTT.js
+node-opcua | 2.191.0 | 2026-12-05 | MIT | 120244 | git://github.com/node-opcua/node-opcua
+papaparse | 5.7.1 | 2026-11-11 | MIT | 27941632 | https://github.com/mholt/PapaParse
+csv-parse | 7.0.3 | 2026-09-25 | MIT | 30688795 | https://github.com/adaltas/node-csv
+exceljs | 4.4.0 | 2023-10-19 | MIT | 31414345 | https://github.com/exceljs/exceljs
+xlsx | 0.18.5 | 2022-03-24 | Apache-2.0 | 14834370 | git://github.com/SheetJS/sheetjs
+parquetjs | 0.11.2 | 2019-10-03 | MIT | 218164 | git://github.com/ironSource/parquetjs
+hyparquet | 1.34.1 | 2026-12-03 | MIT | 4046844 | https://github.com/hyparam/hyparquet
+duckdb | 1.4.4 | 2026-01-30 | MIT | 450588 | https://github.com/duckdb/duckdb-node
+electron | 45.6.1 | 2026-12-03 | MIT | 14032629 | https://github.com/electron/electron
+@tauri-apps/cli | 2.13.0 | 2026-11-28 | Apache-2.0 OR MIT | 5150752 | https://github.com/tauri-apps/tauri
+nw | 0.121.0 | 2026-11-29 | MIT | 7328 | git://github.com/nwjs/npm-installer
+@neutralinojs/neu | 11.8.0 | 2026-10-06 | MIT | 7588 | https://github.com/neutralinojs/neutralinojs-cli
+pkg | 5.8.1 | 2023-03-08 | MIT | 436379 | https://github.com/vercel/pkg
+postject | 1.0.0-alpha.6 | 2023-05-19 | MIT | 8826582 | https://github.com/nodejs/postject
+nexe | 5.0.0-beta.4 | 2025-03-08 | MIT | 7223 | git://github.com/nexe/nexe
+esbuild | 0.28.2 | 2026-08-08 | MIT | 460183322 | https://github.com/evanw/esbuild
+
+## PyPI
+package | latest | released | license | weekly downloads | requires_python | files in latest release | wheels for armv7? (latest)
+pyserial | 3.5 | 2020-11-23 | BSD | 4260565 |  | 2 files (has pure-python wheel) | -
+   pyserial 3.5: 1 wheels, 1 distinct platform tags; armv7 tags: none
+pyusb | 1.3.1 | 2025-01-08 | null | 1116933 | >=3.9.0 | 2 files (has pure-python wheel) | -
+   pyusb 1.3.1: 1 wheels, 1 distinct platform tags; armv7 tags: none
+hidapi | 0.15.0 | 2025-12-09 | null | 373078 |  | 81 files (80 wheels) | -
+   hidapi 0.15.0: 80 wheels, 80 distinct platform tags; armv7 tags: none
+python-can | 4.6.1 | 2025-08-12 | LGPL-3.0-only | 740391 | >=3.9 | 2 files (has pure-python wheel) | -
+   python-can 4.6.1: 1 wheels, 1 distinct platform tags; armv7 tags: none
+pyserial-asyncio | 0.6 | 2021-09-30 | BSD | 212575 |  | 2 files (has pure-python wheel) | -
+pymodbus | 3.16.3 | 2026-12-04 | BSD-3-Clause | 568229 | >=3.10.0 | 2 files (has pure-python wheel) | -
+paho-mqtt | 2.2.0 | 2026-11-04 | EPL-2.0 OR BSD-3-Clause | 2948016 | >=3.9 | 2 files (has pure-python wheel) | -
+asyncua | 2.1.0 | 2026-10-06 | GNU Lesser General Public License v3 or later | 309830 | >=3.10 | 2 files (has pure-python wheel) | -
+pyftdi | 0.57.2 | 2026-06-02 | BSD-3-Clause | 187764 | >=3.9 | 1 files (has pure-python wheel) | -
+   pyftdi 0.57.2: 1 wheels, 1 distinct platform tags; armv7 tags: none
+pywinusb | 0.4.2 | 2016-12-12 | BSD | 2815 |  | 1 files | -
+pandas | 3.1.2 | 2026-11-30 | BSD-3-Clause | 180165558 | >=3.11 | 58 files (57 wheels) | -
+   pandas 3.1.2: 57 wheels, 57 distinct platform tags; armv7 tags: none
+numpy | 2.5.5 | 2026-11-15 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | 281817277 | >=3.12 | 66 files (65 wheels) | -
+   numpy 2.5.5: 65 wheels, 65 distinct platform tags; armv7 tags: none
+polars | 2.2.0 | 2026-11-24 | Copyright (c) 2025 Ritchie Vink
+        Copyright (c) 2024 ( | 19952845 | >=3.11 | 2 files (has pure-python wheel) | -
+pyarrow | 26.0.1 | 2026-11-03 | Apache-2.0 | 95504577 | >=3.11 | 50 files (49 wheels) | -
+openpyxl | 3.1.5 | 2024-06-28 | MIT | 94872436 | >=3.8 | 2 files (has pure-python wheel) | -
+xlsxwriter | 3.3.5 | 2026-11-29 | BSD-2-Clause | 48000531 | >=3.8 | 2 files (has pure-python wheel) | -
+h5py | 3.16.0 | 2026-03-06 | BSD-3-Clause | 8844235 | >=3.10 | 48 files (47 wheels) | -
+scipy | 1.18.1 | 2026-08-21 | Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Develope | 110979767 | >=3.12 | 61 files (60 wheels) | -
+pyinstaller | 6.22.3 | 2026-09-12 | GPLv2-or-later with a special exception which allows to use  | 2696799 | <3.16,>=3.8 | 12 files (11 wheels) | -
+   pyinstaller 6.22.3: 11 wheels, 11 distinct platform tags; armv7 tags: none
+nuitka | 4.4.1 | 2026-12-01 | GNU Affero General Public License v3 | 196620 |  | 1 files | -
+   nuitka 4.4.1: 0 wheels, 0 distinct platform tags; armv7 tags: none
+cx_Freeze | 8.7.4 | 2026-10-27 | PSF-2.0 | n/a | <3.16,>=3.10 | 2 files (has pure-python wheel) | -
+py2exe | 0.14.2.0 | 2026-06-21 | MIT/X11 OR (MPL 2.0) | 2161 | <3.15,>=3.10 | 10 files (10 wheels) | -
+briefcase | 0.4.7 | 2026-10-27 | BSD-3-Clause | 8791 | >=3.11 | 2 files (has pure-python wheel) | -
+PySide6 | 6.12.1 | 2026-12-01 | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only | n/a | <3.16,>=3.10 | 5 files (5 wheels) | -
+   PySide6 6.12.1: 5 wheels, 5 distinct platform tags; armv7 tags: none
+PyQt6 | 6.12.1 | 2026-11-14 | GPL-3.0-only | n/a | >=3.10 | 6 files (5 wheels) | -
+wxPython | 4.3.2 | 2026-10-13 | LGPL-2.0-or-later WITH WxWindows-exception-3.1 | n/a | >=3.10 | 30 files (29 wheels) | -
+nicegui | 4.1.0 | 2026-11-24 | MIT | 324883 | <4,>=3.11 | 2 files (has pure-python wheel) | -
+streamlit | 1.68.0 | 2026-12-01 | Apache-2.0 | 5381977 | >=3.11 | 2 files (has pure-python wheel) | -
+flet | 1.1.4 | 2026-11-26 | Apache-2.0 | 87493 | >=3.10 | 2 files (has pure-python wheel) | -
+pywebio | 1.8.4 | 2025-04-04 | MIT | 1967 | >=3.5.2 | 1 files | -
+dash | 4.5.2 | 2026-11-27 | MIT | 1966639 | >=3.10 | 2 files (has pure-python wheel) | -
+gradio | 6.33.0 | 2026-12-01 | Apache-2.0 | 1446916 | >=3.10 | 2 files (has pure-python wheel) | -
+reflex | 0.11.0 | 2026-11-12 | Apache-2.0 | 90909 | <4.0,>=3.11 | 2 files (has pure-python wheel) | -
+
+## GitHub repositories
+repo | archived | pushed_at | license | stars
+vercel/pkg | true | 2024-01-03T01:38:16Z | MIT | 24289
+serialport/node-serialport | false | 2026-01-17T04:34:43Z | MIT | 5998
+node-usb/node-usb | false | 2026-12-05T14:01:11Z | MIT | 1655
+node-hid/node-hid | false | 2026-07-20T09:31:33Z | BSD-3-Clause | 1584
+pyinstaller/pyinstaller | false | 2026-12-05T23:25:10Z | NOASSERTION | 13177
+Nuitka/Nuitka | false | 2026-12-05T18:40:29Z | AGPL-3.0 | 15274
+electron/electron | false | 2026-12-06T03:41:11Z | MIT | 124338
+sebi2k1/node-can | false | 2026-12-03T15:11:26Z | MIT | 249
+hardbyte/python-can | false | 2026-12-05T16:27:11Z | LGPL-3.0 | 1630
+
+## Node.js dist (nodejs.org/dist/index.json)
+v27 | latest v27.0.0-alpha.0.2.0 | date 2026-11-25 | lts no | npm 12.2.3 | has linux-armv7l false | has win-x64-zip true
+v26 | latest v26.14.0 | date 2026-11-30 | lts Lithium | npm 11.21.3 | has linux-armv7l false | has win-x64-zip true
+v25 | latest v25.9.0 | date 2026-03-31 | lts no | npm 11.12.1 | has linux-armv7l false | has win-x64-zip true
+v24 | latest v24.23.0 | date 2026-11-30 | lts Krypton | npm 11.21.3 | has linux-armv7l false | has win-x64-zip true
+v23 | latest v23.11.1 | date 2025-05-14 | lts no | npm 10.9.2 | has linux-armv7l true | has win-x64-zip true
+v22 | latest v22.23.5 | date 2026-11-11 | lts Jod | npm 10.9.9 | has linux-armv7l true | has win-x64-zip true
+v21 | latest v21.7.3 | date 2024-04-10 | lts no | npm 10.5.0 | has linux-armv7l true | has win-x64-zip true
+files of v22.22.3:
+   18fbe1bfdd42045af15f02256ae3e59490d1b9ff93dfc27a223acc2c92740250  node-v22.22.3-linux-armv7l.tar.gz
+   556e3a339c960d1e3cef3d7244ffaf88e1fa0df757f6fd545c59587603fdd8f1  node-v22.22.3-linux-armv7l.tar.xz
+   00be129a09e8872cd52d3bb8bba12412c5733d2224123a482a2dca4a6fbf2586  node-v22.22.3-win-arm64.zip
+   6c8d54f635feff4df76c2ca80f45332eb2ff57d25226edce36592e51a177ee33  node-v22.22.3-win-x64.zip
+   7ba4260f69e16ba9626d077cb1124f3fb01f60421af2a6c7396aeb4e2d0d8dae  node-v22.22.3-win-x86.zip
+   780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b  win-x64/node.exe
+exit=0

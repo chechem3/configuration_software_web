@@ -1,0 +1,9 @@
+| 产物 | 大小 (MiB) | 文件数 |
+|---|---|---|
+| Node SEA · cli.js（只用内置模块） | 83.1 | 1 |
+| Node SEA · TypeScript + commander + papaparse | 83.2 | 1 |
+| PyInstaller --onedir · cli.py | 23.5 | 55 |
+| PyInstaller --onefile · cli.py | 9.3 | 1 |
+| PyInstaller --onefile · ports.py（含 pyserial） | 9.5 | 1 |
+| Nuitka --onefile · cli.py | 7.1 | 1 |
+| Nuitka --standalone · cli.py | 24.9 | 17 |

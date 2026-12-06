@@ -1,0 +1,63 @@
+{
+  "usb": "3.3.1",
+  "node": "v22.22.3",
+  "count": 8,
+  "devices": [
+    {
+      "vid": 6785,
+      "pid": 8249,
+      "bus": "PCIROOT(0)#PCI(1400)#USBROOT(0)",
+      "address": 20,
+      "product": "USB Keyboard"
+    },
+    {
+      "vid": 11231,
+      "pid": 649,
+      "bus": "PCIROOT(0)#PCI(1400)#USBROOT(0)",
+      "address": 24,
+      "product": "1080P USB Camera"
+    },
+    {
+      "vid": 12332,
+      "pid": 5393,
+      "bus": "PCIROOT(0)#PCI(1400)#USBROOT(0)",
+      "address": 22,
+      "product": "All-in-One Inkjet Printer"
+    },
+    {
+      "vid": 12538,
+      "pid": 5184,
+      "bus": "PCIROOT(0)#PCI(1400)#USBROOT(0)",
+      "address": 21,
+      "product": "Inphic PG1 GamingMouse"
+    },
+    {
+      "vid": 13755,
+      "pid": 49154,
+      "bus": "PCIROOT(0)#PCI(1400)#USBROOT(0)",
+      "address": 3,
+      "product": "HECATE GS05 Pro"
+    },
+    {
+      "vid": 13623,
+      "pid": 1397,
+      "bus": "PCIROOT(0)#PCI(1400)#USBROOT(0)",
+      "address": 25,
+      "product": "GameSir-G7 Pro"
+    },
+    {
+      "vid": 22918,
+      "pid": 37122,
+      "bus": "PCIROOT(0)#PCI(1400)#USBROOT(0)",
+      "address": 5,
+      "product": "BisonCam,NB Pro"
+    },
+    {
+      "vid": 2965,
+      "pid": 6032,
+      "bus": "PCIROOT(0)#PCI(1400)#USBROOT(0)",
+      "address": 8,
+      "product": "AX88179A"
+    }
+  ]
+}

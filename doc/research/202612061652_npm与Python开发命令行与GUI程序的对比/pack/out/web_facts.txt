@@ -1,0 +1,83 @@
+# web facts, fetched 2026-12-06 17:10 +0800
+
+## Node.js release schedule (nodejs/Release, schedule.json on main; fetched through cdn.jsdelivr.net)
+source: https://github.com/nodejs/Release/blob/main/schedule.json
+v20 {"start":"2023-04-18","lts":"2023-10-24","maintenance":"2024-10-22","end":"2026-04-30","codename":"Iron"}
+v22 {"start":"2024-04-24","lts":"2024-10-29","maintenance":"2025-10-21","end":"2027-04-30","codename":"Jod"}
+v23 {"start":"2024-10-16","maintenance":"2025-04-01","end":"2025-06-01"}
+v24 {"start":"2025-05-06","lts":"2025-10-28","maintenance":"2026-10-20","end":"2028-04-30","codename":"Krypton"}
+v26 {"start":"2026-05-05","lts":"2026-10-28","maintenance":"2027-10-20","end":"2029-04-30","codename":"Lithium"}
+
+## Node.js published builds per release line (nodejs.org/dist/index.json)
+source: https://nodejs.org/dist/index.json
+v27 | latest v27.0.0-alpha.0.2.0 | date 2026-11-25 | lts no | npm 12.2.3 | arm builds: linux-arm64, osx-arm64-tar, win-arm64-7z, win-arm64-zip
+v26 | latest v26.14.0 | date 2026-11-30 | lts Lithium | npm 11.21.3 | arm builds: linux-arm64, osx-arm64-tar, win-arm64-7z, win-arm64-zip
+v25 | latest v25.9.0 | date 2026-03-31 | lts no | npm 11.12.1 | arm builds: linux-arm64, osx-arm64-tar, win-arm64-7z, win-arm64-zip
+v24 | latest v24.23.0 | date 2026-11-30 | lts Krypton | npm 11.21.3 | arm builds: linux-arm64, osx-arm64-tar, win-arm64-7z, win-arm64-zip
+v23 | latest v23.11.1 | date 2025-05-14 | lts no | npm 10.9.2 | arm builds: linux-arm64, linux-armv7l, osx-arm64-tar, win-arm64-7z, win-arm64-zip
+v22 | latest v22.23.5 | date 2026-11-11 | lts Jod | npm 10.9.9 | arm builds: linux-arm64, linux-armv7l, osx-arm64-tar, win-arm64-7z, win-arm64-zip
+first v24 release v24.0.0 (2025-05-06) has linux-armv7l: false
+
+## nodejs/node BUILDING.md platform list (GitHub contents API)
+--- v22 ---
+source: https://github.com/nodejs/node/blob/v22.x/BUILDING.md
+blob sha f5c2608eea0a61af4e2b21906e06d46f288df6db
+85: * **Experimental**: May not compile or test suite may not pass. The core team
+86:   does not create releases for these platforms. Test failures on experimental
+100: **For production applications, run Node.js on supported platforms only.**
+112: | GNU/Linux        | armv7            | kernel >= 4.18[^1], glibc >= 2.28 | Tier 1                                          | e.g. Ubuntu 20.04, Debian 11         |
+178: | linux-armv7l            | Cross-compiled on RHEL 8 x64 with [custom GCC toolchain](https://github.com/rvagg/rpi-newer-crosstools)[^7] |
+--- v24 ---
+source: https://github.com/nodejs/node/blob/v24.x/BUILDING.md
+blob sha b730b9206ca9226a96a606909ec1dbe758af1a4a
+85: * **Experimental**: May not compile or test suite may not pass. The core team
+86:   does not create releases for these platforms. Test failures on experimental
+100: **For production applications, run Node.js on supported platforms only (Tier 1 or 2).**
+112: | GNU/Linux        | armv7            | kernel >= 4.18[^1], glibc >= 2.28 | Experimental | Downgraded as of Node.js 24          |
+--- v26 ---
+source: https://github.com/nodejs/node/blob/v26.x/BUILDING.md
+blob sha 1383c57e5d2d7779853a4eeb7156dfb1646ee25e
+86: * **Experimental**: May not compile or test suite may not pass. The core team
+87:   does not create releases for these platforms. Test failures on experimental
+107: **For production applications, run Node.js on supported platforms only (Tier 1 or 2).**
+119: | GNU/Linux        | armv7            | kernel >= 4.18[^1], glibc >= 2.28 | Experimental | Downgraded as of Node.js 24                                |
+
+## nodejs/unofficial-builds README (GitHub contents API, main)
+source: https://github.com/nodejs/unofficial-builds/blob/main/README.md
+5: _**This project is experimental: its output is not guaranteed to remain consistent and its existence is not guaranteed into the future.** This project is in need of a community of maintainers to keep it viable. If you would like to join, please submit pull requests to improve the work here._
+38: * **linux-armv6l**: Linux ARMv6 binaries, cross-compiled on Ubuntu 22.04 with a [custom GCC 12 toolchain](https://github.com/rvagg/rpi-newer-crosstools). Binaries are optimized for `armv6zk` which is suitable for Raspberry Pi devices (1, 1+ and Zero in particular).
+65: | linux-armv6l | v16 - v23 | v24+: cross-compiler failure ([#179]) |
+
+## Electron v45.6.1 release assets (GitHub releases API)
+source: https://github.com/electron/electron/releases/tag/v45.6.1
+published 2026-12-03T10:02:44Z
+electron-v45.6.1-linux-arm64.zip  125222318 bytes
+electron-v45.6.1-linux-x64.zip  124250018 bytes
+electron-v45.6.1-win32-arm64.zip  156351254 bytes
+electron-v45.6.1-win32-x64.zip  158652403 bytes
+linux-armv7l asset present: false
+
+## python-build-standalone latest release (GitHub releases API)
+source: https://github.com/astral-sh/python-build-standalone/releases/latest
+tag 20261201 published 2026-12-01T17:37:37Z
+armv7 (gnueabihf) install_only builds for Python: 3.11, 3.12, 3.13, 3.14, 3.15, 3.16
+freethreaded install_only builds: 80 assets; Python minor versions: 3.13, 3.14, 3.15, 3.16; includes armv7 gnueabihf: true; includes x86_64 Windows: true
+cpython-3.15.2+20261201-armv7-unknown-linux-gnueabihf-install_only.tar.gz  58134843 bytes
+cpython-3.15.2+20261201-x86_64-pc-windows-msvc-install_only.tar.gz  53905055 bytes
+
+## Repository status (GitHub REST API, unauthenticated)
+sources: https://api.github.com/repos/<owner>/<repo>   and   .../license
+vercel/pkg | archived=true | pushed_at 2024-01-03T01:38:16Z | license(spdx) MIT
+nodejs/node | archived=false | pushed_at 2026-12-06T08:11:15Z | license(spdx) NOASSERTION
+python/cpython | archived=false | pushed_at 2026-12-05T20:02:10Z | license(spdx) NOASSERTION
+Nuitka/Nuitka | archived=false | pushed_at 2026-12-05T18:40:29Z | license(spdx) AGPL-3.0
+
+## nodejs/node LICENSE, first lines (GitHub contents API)
+source: https://github.com/nodejs/node/blob/main/LICENSE
+Node.js is licensed for use as follows:
+
+"""
+Copyright Node.js contributors. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+exit=0

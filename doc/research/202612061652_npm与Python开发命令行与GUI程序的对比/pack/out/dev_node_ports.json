@@ -1,0 +1,14 @@
+{
+  "serialport": "13.0.0",
+  "node": "v22.22.3",
+  "ports": [
+    {
+      "path": "COM3",
+      "manufacturer": "<redacted>",
+      "serialNumber": "<redacted>",
+      "pnpId": "<redacted>",
+      "vendorId": "2BDF",
+      "productId": "0289"
+    }
+  ]
+}

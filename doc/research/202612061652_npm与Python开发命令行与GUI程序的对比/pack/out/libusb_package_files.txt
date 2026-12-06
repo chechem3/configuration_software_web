@@ -1,0 +1,29 @@
+# files shipped by the PyPI package libusb 1.0.30.post2 (from its RECORD; wheel tag py3-none-any), 2026-12-06
+# source: the venv used in this study after 'uv pip install libusb'; command: cut -d, -f1 <libusb-*.dist-info/RECORD
+libusb/__about__.py
+libusb/__config__.py
+libusb/__init__.py
+libusb/_dll.py
+libusb/_libusb.py
+libusb/_platform/__init__.py
+libusb/_platform/linux/__init__.py
+libusb/_platform/linux/aarch64/libusb-1.0.so
+libusb/_platform/linux/armhf/libusb-1.0.so
+libusb/_platform/linux/armle/libusb-1.0.so
+libusb/_platform/linux/mips64le/libusb-1.0.so
+libusb/_platform/linux/mipsle/libusb-1.0.so
+libusb/_platform/linux/ppc64le/libusb-1.0.so
+libusb/_platform/linux/riscv64/libusb-1.0.so
+libusb/_platform/linux/s390x/libusb-1.0.so
+libusb/_platform/linux/x86/libusb-1.0.so
+libusb/_platform/linux/x86_64/libusb-1.0.so
+libusb/_platform/macos/__init__.py
+libusb/_platform/macos/arm64/libusb-1.0.dylib
+libusb/_platform/macos/x86/.keep
+libusb/_platform/macos/x86_64/libusb-1.0.dylib
+libusb/_platform/windows/__init__.py
+libusb/_platform/windows/arm64/libusb-1.0.dll
+libusb/_platform/windows/x86/libusb-1.0.dll
+libusb/_platform/windows/x86_64/libusb-1.0.dll
+libusb/libusb.cfg
+libusb/py.typed

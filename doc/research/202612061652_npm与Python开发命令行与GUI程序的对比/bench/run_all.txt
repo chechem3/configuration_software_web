@@ -1,0 +1,21 @@
+| 实现 | 工作负载 | 处理耗时 中位数 (ms) | 峰值常驻内存 (MB) | 进程总耗时 (ms) |
+|---|---|---|---|---|
+| Node 22 · csv 模块不存在，readline 流 + 手工切分 | csv | 1733 | 85 | 1785 |
+| Node 22 · 自写分块读取（4 MiB 缓冲 + 手工切行） | csv | 1633 | 58 | 1680 |
+| Node 22 · papaparse 流式 step 回调 | csv | 2601 | 86 | 2657 |
+| Python 3.15 · 标准库 csv.reader | csv | 5097 | 16 | 5174 |
+| Python 3.15 · pandas read_csv + groupby | csv | 557 | 172 | 1307 |
+| Python 3.15 · polars scan_csv + group_by | csv | 105 | 393 | 618 |
+| Node 22 · Buffer.readInt32LE / readFloatLE 循环 | bin | 392 | 58 | 445 |
+| Python 3.15 · 标准库 struct.iter_unpack | bin | 2410 | 24 | 2497 |
+| Python 3.15 · numpy fromfile + bincount | bin | 427 | 561 | 643 |
+| Node 22 · JSON.parse 整文件 + 循环 | json | 572 | 267 | 653 |
+| Python 3.15 · json.load 整文件 + 循环 | json | 1024 | 487 | 1257 |
+| Node 22 · worker_threads ×8（二进制） | bin-par | 167 | 197 | 219 |
+| Python 3.15 · multiprocessing.Pool ×8（二进制） | bin-par | 890 | 20 | 987 |
+| Python 3.15 · ThreadPoolExecutor ×8（二进制） | bin-threads | 2375 | 78 | 2488 |
+
+Python 3.15 · multiprocessing.Pool ×8（二进制）: 主进程峰值 20 MB，子进程峰值合计 226 MB（最大单个 28 MB），进程启动方式 spawn
+
+rounds=3  problems=0  (problems counts missing results, non-zero exits and checksum mismatches)
+exit=0

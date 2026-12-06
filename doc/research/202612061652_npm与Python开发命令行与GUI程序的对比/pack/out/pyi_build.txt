@@ -1,0 +1,20 @@
+python 3.15.2   PyInstaller 6.22.3
+onedir: exit 0, build 11192 ms, output 24648228 bytes in 55 files
+onefile: exit 0, build 8119 ms, output 9785218 bytes in 1 files
+ports: exit 0, build 8474 ms, output 9975185 bytes in 1 files
+5654 WARNING: Ignoring /System/Library/Frameworks/IOKit.framework/IOKit imported from C:\Users\bmwsh\AppData\Local\Temp\tmp.mxCVSA4Tu1\bench\.venv\Lib\site-packages\serial\tools\list_ports_osx.py - on
+5654 WARNING: Ignoring /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation imported from C:\Users\bmwsh\AppData\Local\Temp\tmp.mxCVSA4Tu1\bench\.venv\Lib\site-packages\serial\tools\list
+
+== files in the one-directory build (top 12 by size) ==
+   7867904  cli/_internal/libcrypto-3-x64.dll
+   7283200  cli/_internal/python315.dll
+   2155714  cli/cli.exe
+   1578496  cli/_internal/libssl-3-x64.dll
+   1425082  cli/_internal/base_library.zip
+   1122768  cli/_internal/ucrtbase.dll
+    739840  cli/_internal/unicodedata.pyd
+    496128  cli/_internal/_zstd.pyd
+    311808  cli/_internal/_decimal.pyd
+    186368  cli/_internal/_ssl.pyd
+    176488  cli/_internal/VCRUNTIME140.dll
+    157184  cli/_internal/_lzma.pyd

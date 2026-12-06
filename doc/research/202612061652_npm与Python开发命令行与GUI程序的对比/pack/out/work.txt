@@ -1,0 +1,10 @@
+| 运行形式 | 255 MB CSV 全程 (ms，2 次取小) | 输出 |
+|---|---|---|
+| node cli.js | 2931 | 5000000 行, 32 组, 运行时 v22.22.3 |
+| python cli.py | 3858 | 5000000 行, 32 组, 运行时 3.15.2 |
+| Node SEA · sumcsv.exe | 2938 | 5000000 行, 32 组, 运行时 v22.22.3 |
+| PyInstaller onefile · cli.exe | 4846 | 5000000 行, 32 组, 运行时 3.15.2 |
+| Nuitka onefile · cli.exe | 4140 | 5000000 行, 32 组, 运行时 3.15.2 |
+| Nuitka standalone · cli.exe | 4026 | 5000000 行, 32 组, 运行时 3.15.2 |
+
+real-work forms: 6, mismatches=0

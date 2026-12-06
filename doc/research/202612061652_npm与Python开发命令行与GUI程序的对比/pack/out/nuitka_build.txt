@@ -1,0 +1,8 @@
+python 3.15.2   Nuitka 4.4.1;Update status: up to date with stable release '4.4.1' (cached, 49 seconds old).;Commercial: None;)
+onefile: exit 0, build 80463 ms, output 7450624 bytes in 1 files
+Nuitka: Generating source code for C backend compiler.
+Nuitka-Scons: Backend C compiler: cl (cl 14.5).
+Nuitka-Scons: Onefile C compiler: cl (cl 14.5).
+standalone: exit 0, build 22226 ms, output 26123480 bytes in 17 files
+Nuitka: Generating source code for C backend compiler.
+Nuitka-Scons: Backend C compiler: cl (cl 14.5).

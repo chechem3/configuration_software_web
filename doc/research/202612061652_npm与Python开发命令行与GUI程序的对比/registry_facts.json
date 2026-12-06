@@ -1,0 +1,627 @@
+{
+  "fetched_at": "2026-12-06T08:14:34.426Z",
+  "npm": [
+    {
+      "name": "serialport",
+      "latest": "13.0.0",
+      "published": "2024-12-24",
+      "license": "MIT",
+      "downloads": 617541,
+      "repo": "git://github.com/serialport/node-serialport"
+    },
+    {
+      "name": "usb",
+      "latest": "3.3.1",
+      "published": "2026-11-18",
+      "license": "MIT",
+      "downloads": 447620,
+      "repo": "https://github.com/node-usb/node-usb"
+    },
+    {
+      "name": "node-hid",
+      "latest": "3.4.0",
+      "published": "2026-07-18",
+      "license": "(MIT OR X11)",
+      "downloads": 173201,
+      "repo": "git://github.com/node-hid/node-hid"
+    },
+    {
+      "name": "node-can",
+      "latest": "0.0.3-alpha.2",
+      "published": "2019-09-08",
+      "license": "MIT",
+      "downloads": 38,
+      "repo": "https://github.com/angelodlfrtr/node-can"
+    },
+    {
+      "name": "socketcan",
+      "latest": "4.3.2",
+      "published": "2026-10-03",
+      "license": "MIT",
+      "downloads": 17622,
+      "repo": "git://github.com/sebi2k1/node-can"
+    },
+    {
+      "name": "modbus-serial",
+      "latest": "8.0.25",
+      "published": "2026-03-20",
+      "license": "ISC",
+      "downloads": 49946,
+      "repo": "https://github.com/yaacov/node-modbus-serial"
+    },
+    {
+      "name": "jsmodbus",
+      "latest": "5.0.0",
+      "published": "2026-09-14",
+      "license": "MIT",
+      "downloads": 36574,
+      "repo": "https://github.com/Cloud-Automation/node-modbus"
+    },
+    {
+      "name": "mqtt",
+      "latest": "5.17.0",
+      "published": "2026-11-30",
+      "license": "MIT",
+      "downloads": 5261388,
+      "repo": "git://github.com/mqttjs/MQTT.js"
+    },
+    {
+      "name": "node-opcua",
+      "latest": "2.191.0",
+      "published": "2026-12-05",
+      "license": "MIT",
+      "downloads": 120244,
+      "repo": "git://github.com/node-opcua/node-opcua"
+    },
+    {
+      "name": "papaparse",
+      "latest": "5.7.1",
+      "published": "2026-11-11",
+      "license": "MIT",
+      "downloads": 27941632,
+      "repo": "https://github.com/mholt/PapaParse"
+    },
+    {
+      "name": "csv-parse",
+      "latest": "7.0.3",
+      "published": "2026-09-25",
+      "license": "MIT",
+      "downloads": 30688795,
+      "repo": "https://github.com/adaltas/node-csv"
+    },
+    {
+      "name": "exceljs",
+      "latest": "4.4.0",
+      "published": "2023-10-19",
+      "license": "MIT",
+      "downloads": 31414345,
+      "repo": "https://github.com/exceljs/exceljs"
+    },
+    {
+      "name": "xlsx",
+      "latest": "0.18.5",
+      "published": "2022-03-24",
+      "license": "Apache-2.0",
+      "downloads": 14834370,
+      "repo": "git://github.com/SheetJS/sheetjs"
+    },
+    {
+      "name": "parquetjs",
+      "latest": "0.11.2",
+      "published": "2019-10-03",
+      "license": "MIT",
+      "downloads": 218164,
+      "repo": "git://github.com/ironSource/parquetjs"
+    },
+    {
+      "name": "hyparquet",
+      "latest": "1.34.1",
+      "published": "2026-12-03",
+      "license": "MIT",
+      "downloads": 4046844,
+      "repo": "https://github.com/hyparam/hyparquet"
+    },
+    {
+      "name": "duckdb",
+      "latest": "1.4.4",
+      "published": "2026-01-30",
+      "license": "MIT",
+      "downloads": 450588,
+      "repo": "https://github.com/duckdb/duckdb-node"
+    },
+    {
+      "name": "electron",
+      "latest": "45.6.1",
+      "published": "2026-12-03",
+      "license": "MIT",
+      "downloads": 14032629,
+      "repo": "https://github.com/electron/electron"
+    },
+    {
+      "name": "@tauri-apps/cli",
+      "latest": "2.13.0",
+      "published": "2026-11-28",
+      "license": "Apache-2.0 OR MIT",
+      "downloads": 5150752,
+      "repo": "https://github.com/tauri-apps/tauri"
+    },
+    {
+      "name": "nw",
+      "latest": "0.121.0",
+      "published": "2026-11-29",
+      "license": "MIT",
+      "downloads": 7328,
+      "repo": "git://github.com/nwjs/npm-installer"
+    },
+    {
+      "name": "@neutralinojs/neu",
+      "latest": "11.8.0",
+      "published": "2026-10-06",
+      "license": "MIT",
+      "downloads": 7588,
+      "repo": "https://github.com/neutralinojs/neutralinojs-cli"
+    },
+    {
+      "name": "pkg",
+      "latest": "5.8.1",
+      "published": "2023-03-08",
+      "license": "MIT",
+      "downloads": 436379,
+      "repo": "https://github.com/vercel/pkg"
+    },
+    {
+      "name": "postject",
+      "latest": "1.0.0-alpha.6",
+      "published": "2023-05-19",
+      "license": "MIT",
+      "downloads": 8826582,
+      "repo": "https://github.com/nodejs/postject"
+    },
+    {
+      "name": "nexe",
+      "latest": "5.0.0-beta.4",
+      "published": "2025-03-08",
+      "license": "MIT",
+      "downloads": 7223,
+      "repo": "git://github.com/nexe/nexe"
+    },
+    {
+      "name": "esbuild",
+      "latest": "0.28.2",
+      "published": "2026-08-08",
+      "license": "MIT",
+      "downloads": 460183322,
+      "repo": "https://github.com/evanw/esbuild"
+    }
+  ],
+  "pypi": [
+    {
+      "name": "pyserial",
+      "version": "3.5",
+      "released": "2020-11-23",
+      "license": "BSD",
+      "weekly": 4260565,
+      "requires_python": "",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "pyusb",
+      "version": "1.3.1",
+      "released": "2025-01-08",
+      "license": "null",
+      "weekly": 1116933,
+      "requires_python": ">=3.9.0",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "hidapi",
+      "version": "0.15.0",
+      "released": "2025-12-09",
+      "license": "null",
+      "weekly": 373078,
+      "requires_python": null,
+      "files": 81,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "python-can",
+      "version": "4.6.1",
+      "released": "2025-08-12",
+      "license": "LGPL-3.0-only",
+      "weekly": 740391,
+      "requires_python": ">=3.9",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "pyserial-asyncio",
+      "version": "0.6",
+      "released": "2021-09-30",
+      "license": "BSD",
+      "weekly": 212575,
+      "requires_python": "",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "pymodbus",
+      "version": "3.16.3",
+      "released": "2026-12-04",
+      "license": "BSD-3-Clause",
+      "weekly": 568229,
+      "requires_python": ">=3.10.0",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "paho-mqtt",
+      "version": "2.2.0",
+      "released": "2026-11-04",
+      "license": "EPL-2.0 OR BSD-3-Clause",
+      "weekly": 2948016,
+      "requires_python": ">=3.9",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "asyncua",
+      "version": "2.1.0",
+      "released": "2026-10-06",
+      "license": "GNU Lesser General Public License v3 or later",
+      "weekly": 309830,
+      "requires_python": ">=3.10",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "pyftdi",
+      "version": "0.57.2",
+      "released": "2026-06-02",
+      "license": "BSD-3-Clause",
+      "weekly": 187764,
+      "requires_python": ">=3.9",
+      "files": 1,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "pywinusb",
+      "version": "0.4.2",
+      "released": "2016-12-12",
+      "license": "BSD",
+      "weekly": 2815,
+      "requires_python": null,
+      "files": 1,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.2",
+      "released": "2026-11-30",
+      "license": "BSD-3-Clause",
+      "weekly": 180165558,
+      "requires_python": ">=3.11",
+      "files": 58,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "released": "2026-11-15",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "weekly": 281817277,
+      "requires_python": ">=3.12",
+      "files": 66,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "polars",
+      "version": "2.2.0",
+      "released": "2026-11-24",
+      "license": "Copyright (c) 2025 Ritchie Vink\n        Copyright (c) 2024 (",
+      "weekly": 19952845,
+      "requires_python": ">=3.11",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "pyarrow",
+      "version": "26.0.1",
+      "released": "2026-11-03",
+      "license": "Apache-2.0",
+      "weekly": 95504577,
+      "requires_python": ">=3.11",
+      "files": 50,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "released": "2024-06-28",
+      "license": "MIT",
+      "weekly": 94872436,
+      "requires_python": ">=3.8",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "xlsxwriter",
+      "version": "3.3.5",
+      "released": "2026-11-29",
+      "license": "BSD-2-Clause",
+      "weekly": 48000531,
+      "requires_python": ">=3.8",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "h5py",
+      "version": "3.16.0",
+      "released": "2026-03-06",
+      "license": "BSD-3-Clause",
+      "weekly": 8844235,
+      "requires_python": ">=3.10",
+      "files": 48,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "released": "2026-08-21",
+      "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Develope",
+      "weekly": 110979767,
+      "requires_python": ">=3.12",
+      "files": 61,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "released": "2026-09-12",
+      "license": "GPLv2-or-later with a special exception which allows to use ",
+      "weekly": 2696799,
+      "requires_python": "<3.16,>=3.8",
+      "files": 12,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "nuitka",
+      "version": "4.4.1",
+      "released": "2026-12-01",
+      "license": "GNU Affero General Public License v3",
+      "weekly": 196620,
+      "requires_python": null,
+      "files": 1,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "cx_Freeze",
+      "version": "8.7.4",
+      "released": "2026-10-27",
+      "license": "PSF-2.0",
+      "weekly": "n/a",
+      "requires_python": "<3.16,>=3.10",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "py2exe",
+      "version": "0.14.2.0",
+      "released": "2026-06-21",
+      "license": "MIT/X11 OR (MPL 2.0)",
+      "weekly": 2161,
+      "requires_python": "<3.15,>=3.10",
+      "files": 10,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "briefcase",
+      "version": "0.4.7",
+      "released": "2026-10-27",
+      "license": "BSD-3-Clause",
+      "weekly": 8791,
+      "requires_python": ">=3.11",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "PySide6",
+      "version": "6.12.1",
+      "released": "2026-12-01",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "weekly": "n/a",
+      "requires_python": "<3.16,>=3.10",
+      "files": 5,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "PyQt6",
+      "version": "6.12.1",
+      "released": "2026-11-14",
+      "license": "GPL-3.0-only",
+      "weekly": "n/a",
+      "requires_python": ">=3.10",
+      "files": 6,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "wxPython",
+      "version": "4.3.2",
+      "released": "2026-10-13",
+      "license": "LGPL-2.0-or-later WITH WxWindows-exception-3.1",
+      "weekly": "n/a",
+      "requires_python": ">=3.10",
+      "files": 30,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "nicegui",
+      "version": "4.1.0",
+      "released": "2026-11-24",
+      "license": "MIT",
+      "weekly": 324883,
+      "requires_python": "<4,>=3.11",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "streamlit",
+      "version": "1.68.0",
+      "released": "2026-12-01",
+      "license": "Apache-2.0",
+      "weekly": 5381977,
+      "requires_python": ">=3.11",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "flet",
+      "version": "1.1.4",
+      "released": "2026-11-26",
+      "license": "Apache-2.0",
+      "weekly": 87493,
+      "requires_python": ">=3.10",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "pywebio",
+      "version": "1.8.4",
+      "released": "2025-04-04",
+      "license": "MIT",
+      "weekly": 1967,
+      "requires_python": ">=3.5.2",
+      "files": 1,
+      "pure": false,
+      "armv7": []
+    },
+    {
+      "name": "dash",
+      "version": "4.5.2",
+      "released": "2026-11-27",
+      "license": "MIT",
+      "weekly": 1966639,
+      "requires_python": ">=3.10",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "gradio",
+      "version": "6.33.0",
+      "released": "2026-12-01",
+      "license": "Apache-2.0",
+      "weekly": 1446916,
+      "requires_python": ">=3.10",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    },
+    {
+      "name": "reflex",
+      "version": "0.11.0",
+      "released": "2026-11-12",
+      "license": "Apache-2.0",
+      "weekly": 90909,
+      "requires_python": "<4.0,>=3.11",
+      "files": 2,
+      "pure": true,
+      "armv7": []
+    }
+  ],
+  "github": [
+    {
+      "repo": "vercel/pkg",
+      "archived": true,
+      "pushed_at": "2024-01-03T01:38:16Z",
+      "license": "MIT",
+      "stars": 24289
+    },
+    {
+      "repo": "serialport/node-serialport",
+      "archived": false,
+      "pushed_at": "2026-01-17T04:34:43Z",
+      "license": "MIT",
+      "stars": 5998
+    },
+    {
+      "repo": "node-usb/node-usb",
+      "archived": false,
+      "pushed_at": "2026-12-05T14:01:11Z",
+      "license": "MIT",
+      "stars": 1655
+    },
+    {
+      "repo": "node-hid/node-hid",
+      "archived": false,
+      "pushed_at": "2026-07-20T09:31:33Z",
+      "license": "BSD-3-Clause",
+      "stars": 1584
+    },
+    {
+      "repo": "pyinstaller/pyinstaller",
+      "archived": false,
+      "pushed_at": "2026-12-05T23:25:10Z",
+      "license": "NOASSERTION",
+      "stars": 13177
+    },
+    {
+      "repo": "Nuitka/Nuitka",
+      "archived": false,
+      "pushed_at": "2026-12-05T18:40:29Z",
+      "license": "AGPL-3.0",
+      "stars": 15274
+    },
+    {
+      "repo": "electron/electron",
+      "archived": false,
+      "pushed_at": "2026-12-06T03:41:11Z",
+      "license": "MIT",
+      "stars": 124338
+    },
+    {
+      "repo": "sebi2k1/node-can",
+      "archived": false,
+      "pushed_at": "2026-12-03T15:11:26Z",
+      "license": "MIT",
+      "stars": 249
+    },
+    {
+      "repo": "hardbyte/python-can",
+      "archived": false,
+      "pushed_at": "2026-12-05T16:27:11Z",
+      "license": "LGPL-3.0",
+      "stars": 1630
+    }
+  ]
+}

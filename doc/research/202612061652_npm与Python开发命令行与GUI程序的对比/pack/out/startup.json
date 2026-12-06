@@ -1,0 +1,106 @@
+[
+  {
+    "label": "node -e \"0\"（空程序）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe",
+    "args": [
+      "-e",
+      "0"
+    ],
+    "medianMs": 42,
+    "minMs": 38.3,
+    "runs": 15
+  },
+  {
+    "label": "python -c \"\"（空程序）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+    "args": [
+      "-c",
+      ""
+    ],
+    "medianMs": 51.4,
+    "minMs": 46.9,
+    "runs": 15
+  },
+  {
+    "label": "node cli.js 空 CSV（1 行表头）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe",
+    "args": [
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\node\\cli.js",
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\empty.csv"
+    ],
+    "medianMs": 49.5,
+    "minMs": 47.5,
+    "runs": 15
+  },
+  {
+    "label": "python cli.py 空 CSV（1 行表头）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+    "args": [
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\python\\cli.py",
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\empty.csv"
+    ],
+    "medianMs": 93,
+    "minMs": 81.9,
+    "runs": 15
+  },
+  {
+    "label": "Node SEA · sumcsv.exe 空 CSV（1 行表头）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\node\\sumcsv.exe",
+    "args": [
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\empty.csv"
+    ],
+    "medianMs": 52.9,
+    "minMs": 49,
+    "runs": 15
+  },
+  {
+    "label": "Node SEA · sumcsv2.exe 空 CSV（1 行表头）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\node\\sumcsv2.exe",
+    "args": [
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\empty.csv"
+    ],
+    "medianMs": 57.8,
+    "minMs": 53.7,
+    "runs": 15
+  },
+  {
+    "label": "PyInstaller onedir · cli.exe 空 CSV（1 行表头）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\python\\dist-onedir\\cli\\cli.exe",
+    "args": [
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\empty.csv"
+    ],
+    "medianMs": 79.5,
+    "minMs": 73.6,
+    "runs": 15
+  },
+  {
+    "label": "PyInstaller onefile · cli.exe 空 CSV（1 行表头）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\python\\dist-onefile\\cli.exe",
+    "args": [
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\empty.csv"
+    ],
+    "medianMs": 888.6,
+    "minMs": 862.7,
+    "runs": 15
+  },
+  {
+    "label": "Nuitka onefile · cli.exe 空 CSV（1 行表头）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\python\\dist-nuitka\\cli.exe",
+    "args": [
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\empty.csv"
+    ],
+    "medianMs": 448.3,
+    "minMs": 403.3,
+    "runs": 15
+  },
+  {
+    "label": "Nuitka standalone · cli.exe 空 CSV（1 行表头）",
+    "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\python\\dist-nuitka-std\\cli.dist\\cli.exe",
+    "args": [
+      "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\pack\\empty.csv"
+    ],
+    "medianMs": 50.6,
+    "minMs": 46.7,
+    "runs": 15
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "main": "dist/sumcsv2.cjs",
+  "output": "sea-prep-ts.blob",
+  "useCodeCache": true,
+  "disableExperimentalSEAWarning": true
+}

@@ -1,0 +1,97 @@
+{
+  "hidapi": "0.15.0",
+  "python": "3.15.2",
+  "count": 20,
+  "devices": [
+    {
+      "vid": "30fa",
+      "pid": "1440",
+      "usagePage": 65281,
+      "usage": 1
+    },
+    {
+      "vid": "1a81",
+      "pid": "2039",
+      "usagePage": 12,
+      "usage": 1
+    },
+    {
+      "vid": "2808",
+      "pid": "0101",
+      "usagePage": 13,
+      "usage": 5
+    },
+    {
+      "vid": "30fa",
+      "pid": "1440",
+      "usagePage": 1,
+      "usage": 128
+    },
+    {
+      "vid": "2808",
+      "pid": "0101",
+      "usagePage": 13,
+      "usage": 14
+    },
+    {
+      "vid": "2808",
+      "pid": "0101",
+      "usagePage": 65280,
+      "usage": 1
+    },
+    {
+      "vid": "1a81",
+      "pid": "2039",
+      "usagePage": 1,
+      "usage": 6
+    },
+    {
+      "vid": "1a81",
+      "pid": "2039",
+      "usagePage": 1,
+      "usage": 6
+    },
+    {
+      "vid": "8087",
+      "pid": "0a1e",
+      "usagePage": 1,
+      "usage": 12
+    },
+    {
+      "vid": "30fa",
+      "pid": "1440",
+      "usagePage": 1,
+      "usage": 2
+    },
+    {
+      "vid": "2bdf",
+      "pid": "0289",
+      "usagePage": 129,
+      "usage": 130
+    },
+    {
+      "vid": "30fa",
+      "pid": "1440",
+      "usagePage": 1,
+      "usage": 6
+    },
+    {
+      "vid": "3537",
+      "pid": "0575",
+      "usagePage": 12,
+      "usage": 1
+    },
+    {
+      "vid": "3537",
+      "pid": "0575",
+      "usagePage": 65330,
+      "usage": 116
+    },
+    {
+      "vid": "3537",
+      "pid": "0575",
+      "usagePage": 65520,
+      "usage": 64
+    }
+  ]
+}

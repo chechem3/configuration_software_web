@@ -1,0 +1,305 @@
+### [S1] https://nodejs.org/docs/latest-v22.x/api/single-executable-applications.html
+accessed 2026-12-06; local text: sea_v22.txt
+206:Stability: 1.1 - Active development
+208:This feature allows the distribution of a Node.js application conveniently to a
+215:The single executable application feature currently only supports running a
+216:single embedded script using the CommonJS module system.
+229:node --experimental-sea-config sea-config.json copy
+242:signtool remove /s hello.exe copy
+250:--sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 - The
+258:--sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 copy
+261:--sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 copy
+264:--sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 copy
+267:--sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 \
+273:A certificate needs to be present for this to work. However, the unsigned
+305:the blob must be the same as the one to which the blob will be injected.
+306:Note: When generating cross-platform SEAs (e.g., generating a SEA
+308:must be set to false to avoid generating incompatible executables.
+374:Note: import() does not work when useCodeCache is true.
+473:only be found in the file system will throw an error.
+
+### [S1b] https://nodejs.org/docs/latest-v22.x/api/single-executable-applications.html
+accessed 2026-12-06; local text: sea_v22.txt
+86:require(id) in the injected main script is not file based
+188:require(id) in the injected main script is not file based
+209:system that does not have Node.js installed.
+305:the blob must be the same as the one to which the blob will be injected.
+468:require(id) in the injected main script is not file based#
+471:properties that non-injected require() has except require.main. It
+472:can only be used to load built-in modules. Attempting to load a module that can
+475:application into a standalone JavaScript file to inject into the executable.
+
+### [S2] https://nodejs.org/api/single-executable-applications.html
+accessed 2026-12-06; local text: sea.txt
+234:Added built-in single executable application generation via the CLI flag --build-sea.
+248:single embedded script using the CommonJS or the ECMAScript Modules module system.
+350:Added in: v26.9.0
+443:Native addons (.node files) cannot be loaded directly from the VFS because
+444:process.dlopen() requires files on the real file system. To use native
+
+### [S3] https://nodejs.org/en/about/previous-releases
+accessed 2026-12-06; local text: node_releases.txt
+24:Historically (up to Node.js 26), odd-numbered releases (9, 11, etc.) become unsupported after six months, and even-numbered releases (10, 12, etc.) move to Active LTS status and are ready for general use.
+25:Starting with Node.js 27, the release cycle will be annual and every major version will move to LTS status after its six-month Current phase (and six additional months of Alpha phase).
+27:Production applications should only use Active LTS or Maintenance LTS releases.
+80:v26.14.0Latest LTSv27.0.0-alpha.0.2.0Latest Alpha
+
+### [S8] https://nodejs.org/api/typescript.html
+accessed 2026-12-06; local text: node_typescript.txt
+184:Type stripping is now stable.
+188:Type stripping is enabled by default.
+213:Added in: v22.6.0
+217:Type stripping is now stable.
+218:By default Node.js will execute TypeScript files that contain only
+221:and no type checking is performed.
+
+### [S9] https://nodejs.org/api/n-api.html
+accessed 2026-12-06; local text: napi.txt
+661:Interface (ABI) stable across versions of Node.js. It is intended to insulate
+682:Node-API is a C API that ensures ABI stability across Node.js versions
+
+### [S10] https://nodejs.org/api/worker_threads.html
+accessed 2026-12-06; local text: worker_threads.txt
+328:Workers (threads) are useful for performing CPU-intensive JavaScript operations.
+
+### [S11] https://devguide.python.org/versions/
+accessed 2026-12-06; local text: devguide.txt (table cells joined with spaces)
+3.15 PEP 790 bugfix 2026-10-09 2031-10 Hugo van Kemenade 3.14 PEP 745 bugfix 2025-10-07 2030-10 Hugo van Kemenade 3.13 PEP 719 security 2024-10-07 2029-10 Thomas Wouters 3.12 PEP 693 security 2023-10-02 2028-10 Thomas Wouters 3.11 PEP 664 security 2022-10-24 2027-10 Pablo Galindo Salgado Unsupported versions¶ Branch Schedule Status First release End of life Release manager 3.10 
+
+### [S12] https://www.python.org/downloads/windows/
+accessed 2026-12-06; local text: python_downloads_win.txt
+89:Latest Python 3 Release - Python 3.15.2
+96:Download Windows embeddable package (64-bit)
+97:Download Windows embeddable package (32-bit)
+98:Download Windows embeddable package (ARM64)
+100:Python 3.15.2 - Oct. 25, 2026
+105:Download Windows embeddable package (64-bit)
+106:Download Windows embeddable package (32-bit)
+
+### [S13] https://docs.python.org/3/whatsnew/3.15.html
+accessed 2026-12-06; local text: whatsnew315.txt
+18:PEP 803: Stable ABI for free-threaded builds
+171:UTF-8 as the default encoding,
+194:PEP 686: Python now uses UTF-8 as the default encoding
+220:The official Windows 64-bit binaries now use the tail-calling interpreter
+221:The official macOS binaries now install free-threading support by default
+503:PEP 803: Stable ABI for free-threaded builds¶
+628:Python now uses UTF-8 as the default encoding, independent of the system’s
+2388:tail-calling interpreter.
+
+### [S14] https://docs.python.org/3.14/whatsnew/3.14.html
+accessed 2026-12-06; local text: whatsnew314.txt
+137:Free-threaded Python is officially supported
+232:PEP 779: Free-threaded Python is officially supported
+473:is now roughly 5-10%, depending on the platform and C compiler used.
+2785:Free-threaded Python is officially supported¶
+2786:The free-threaded build of Python is now supported and no longer experimental.
+2788:free-threaded Python is officially supported but still optional.
+2797:with free-threading as the default or sole build of Python is still undecided,
+3132:Free-threaded Python is officially supported
+
+### [S15] https://docs.python.org/3/library/threading.html
+accessed 2026-12-06; local text: threading.txt
+100:CPython implementation detail: In CPython, due to the Global Interpreter Lock, only one thread
+105:multiprocessing or concurrent.futures.ProcessPoolExecutor.
+106:However, threading is still an appropriate model if you want to run
+113:CPU-bound tasks, as only one thread can execute Python bytecode at a time.
+116:As of Python 3.13, free-threaded builds
+117:can disable the GIL, enabling true parallel execution of threads, but this
+118:feature is not available by default (see PEP 703).
+
+### [S16] https://docs.python.org/3/library/typing.html
+accessed 2026-12-06; local text: typing.txt
+67:The Python runtime does not enforce function and variable type annotations.
+68:They can be used by third party tools such as type checkers,
+
+### [S17] https://docs.python.org/3/library/tkinter.html
+accessed 2026-12-06; local text: tkinter.txt
+1:tkinter — Python interface to Tcl/Tk — Python 3.15.2 documentation
+62:The tkinter package (“Tk interface”) is the standard Python interface to
+63:the Tcl/Tk GUI toolkit. Both Tk and tkinter are available on most Unix
+71:Tcl/Tk 8.5.12 is the minimum supported version; the official Python binary
+72:release bundles Tcl/Tk 9.0.
+
+### [S17b] https://docs.python.org/3.13/library/tkinter.html
+accessed 2026-12-06; local text: tkinter313.txt
+1:tkinter — Python interface to Tcl/Tk — Python 3.13.18 documentation
+7:tkinter — Python interface to Tcl/Tk
+52:tkinter — Python interface to Tcl/Tk
+59:tkinter — Python interface to Tcl/Tk¶
+
+   occurrences of the word "deprecated" on that 3.13 page: 6 (all on individual methods; none at module level)
+
+### [S18] https://docs.python.org/3/using/windows.html
+accessed 2026-12-06; local text: using_windows.txt
+120:The Python install manager can be installed from the Microsoft Store app
+1096:The embedded distribution is a ZIP file containing a minimal Python environment.
+1097:It is intended for acting as part of another application, rather than being
+1106:python.exe and pythonw.exe are all provided. Tcl/Tk (including all
+1107:dependents, such as IDLE), pip and the Python documentation are not included.
+1112:the embedded distribution. Using pip to manage dependencies as for a regular
+
+### [S19] https://docs.python.org/3/license.html
+accessed 2026-12-06; local text: pylicense.txt
+10:PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2
+212:Python Software Foundation License Version 2.
+
+### [S22] https://packaging.python.org/en/latest/specifications/binary-distribution-format/
+accessed 2026-12-06; local text: binary_dist.txt
+169:E.g. ‘cp33m’, ‘abi3’, ‘none’.
+
+### [S23] https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/
+accessed 2026-12-06; local text: wheel_tags.txt
+91:The tag format is {python tag}-{abi tag}-{platform tag}.
+109:cp: CPython
+129:The CPython stable ABI is abi3 as in the shared library suffix.
+137:Platform tags are dependent on the versioning of the operating system or
+
+### [S24] https://pyserial.readthedocs.io/en/latest/pyserial.html
+accessed 2026-12-06; local text: pyserial.txt
+26:This module encapsulates the access for the serial port. It provides backends
+38:Same class based interface on all supported platforms.
+42:Working with or without receive timeout.
+44:The files in this package are 100% pure Python.
+
+### [S25] https://github.com/serialport/node-serialport
+accessed 2026-12-06; local text: serialport_readme.md
+9:Access serial ports with JavaScript. Linux, OSX and Windows. Welcome your robotic JavaScript overlords. Better yet, program them!
+33:SerialPort packages are all [MIT licensed](LICENSE) and all it's dependencies are MIT licensed.
+
+### [S26] https://github.com/node-usb/node-usb
+accessed 2026-12-06; local text: node_usb_readme.md
+20:On Windows, if you get `LIBUSB_ERROR_NOT_SUPPORTED` when attempting to open your device, it's possible your device doesn't have a WinUSB driver for libusb to use.
+22:You can install one using [Zadig](http://zadig.akeo.ie/) or another approach is to use the [UsbDK Backend](https://github.com/daynix/UsbDk) of libusb by immediately calling `usb.useUsbDkBackend()`.
+24:Note that you cannot use multiple drivers on Windows as they get exclusive access to the device. So if you want to switch between drivers (e.g. using a printer with this software or the system), you will need to uninstall/install drivers as required.
+46:Native modules are bundled using `prebuildify`, so installation should be as simple as installing the package.
+65:Note that the compiled Node extension includes [libusb](https://github.com/libusb/libusb), and is thus subject to the [LGPL](https://github.com/libusb/libusb/blob/main/COPYING).
+68:Does not support:
+71:- Isochronous transfers
+638:The package uses `prebuildify` to generate the native binaries using an `install` script and `TypeScript` for the binding code using the `compile` script. The package can be built as follows:
+
+### [S27] https://github.com/node-hid/node-hid
+accessed 2026-12-06; local text: node_hid_readme.md
+43:In general we try to provide pre-built native library binaries for the most common platforms, Node and Electron versions.
+55:- Linux ARM / Raspberry Pi / Various SBC (²)
+60:¹ prebuilt-binaries not provided for these platforms  
+61:² prebuilt binary built on Debian 10 Buster
+93:We are using [prebuild](https://github.com/mafintosh/prebuild) to compile and post binaries of the library for most common use cases (Linux, MacOS, Windows on standard processor platforms). If a prebuild is not available, `node-hid` will work, but `npm install node-hid` will compile the binary when you install. For more details on compiler setup, see [Compling from source](#compiling-from-source) below.
+
+### [S28] https://pyusb.readthedocs.io/en/latest/tutorial.html
+accessed 2026-12-06; local text: pyusb_tutorial.txt
+11:1.0 version implements a frontend-backend scheme. This isolates the API
+13:layers is the IBackend interface. PyUSB comes with builtin backends for
+17:PyUSB should run on any platform with Python >= 3.6, ctypes and at least
+390:specific USB stuff. As you might guess, the builtins are libusb 1.0 (default),
+419:In general, a backend is an wrapper on a shared library which implements the
+
+### [S29] https://python-can.readthedocs.io/en/stable/
+accessed 2026-12-06; local text: pycan_index.txt
+61:The python-can library provides Controller Area Network support for
+65:python-can runs any where Python runs; from high powered computers
+67:linux such as a BeagleBone or RaspberryPi.
+
+### [S30] https://github.com/sebi2k1/node-can
+accessed 2026-12-06; local text: socketcan_readme.md
+6:This is a NodeJS SocketCAN extension. SocketCAN is a socket-based implementation of the CANbus protocol for Linux system.
+
+### [S31] https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API
+accessed 2026-12-06; local text: mdn_webserial.txt
+132:Limited availability
+136:Secure context: This feature is available only in secure contexts (HTTPS), in some or all supporting browsers.
+138:The Web Serial API provides a way for websites to read from and write to serial devices. These devices may be connected via a serial port, or be USB or Bluetooth devices that emulate a serial port.
+151:Note that these are distinct from devices accessed via the WebUSB API, — which provides raw access to USB devices that have not been claimed by an OS driver — or input devices that use the USB HID class, which are accessible via the WebHID API.
+
+### [S32] https://pyinstaller.org/en/stable/requirements.html
+accessed 2026-12-06; local text: pyinstaller_platforms.txt
+32:PyInstaller runs in Windows 8 and newer. It can create graphical windowed apps
+36:It can build graphical windowed apps (apps that do not use a terminal window).
+58:When you install PyInstaller using pip, the setup will attempt
+63:you must compile a bootloader manually.
+
+### [S33] https://pyinstaller.org/en/stable/operating-mode.html
+accessed 2026-12-06; local text: pyinstaller_ops.txt
+157:Also, the single executable is a little slower to start up than
+161:It is is much easier to diagnose problems in one-folder mode.
+164:When started it creates a temporary folder
+166:The folder is named _MEIxxxxxx, where xxxxxx is a random number.
+170:The bootloader uncompresses the support files and writes copies
+173:That is why a one-file app is a little slower to start
+174:than a one-folder app.
+
+### [S34] https://pyinstaller.org/en/stable/usage.html
+accessed 2026-12-06; local text: pyinstaller_usage.txt
+641:It is said to be possible to cross-develop for Windows under GNU/Linux
+642:using the free Wine environment.
+
+### [S35] https://pyinstaller.org/en/stable/license.html
+accessed 2026-12-06; local text: pyinstaller_license.txt
+27:PyInstaller is distributed under a dual-licensing scheme using both the GPL 2.0 License, with
+28:an exception that allows you to use it to build commercial products - listed below - and the
+
+### [S36] https://nuitka.net/user-documentation/user-manual.html
+accessed 2026-12-06; local text: nuitka.txt
+54:You need a C compiler with support for C11 or for older Python only, a C++ compiler for C++03 [1].
+56:Visual Studio 2022or higher. Use the default English language pack to enable Nuitka to filter away irrelevant outputs and, therefore, have the best results.
+58:The MinGW64 compiler (used with --mingw64) option, must be the one Nuitka downloads, and it enforces that because there were frequent breakage with the complete tooling used. But note that MinGW64 does not work with Python 3.13 or higher, unless the experimental option --experimental=force-mingw64 is used.
+73:Python 3 (3.4 - 3.15) and Python 2 (2.6, 2.7) are supported. If a stable Python release isn’t listed here, don’t worry; it’s being worked on and added as soon as possible.
+90:Nuitka supports the following operating systems: Android, Linux, FreeBSD, NetBSD, OpenBSD, macOS, and Windows (32 bits/64 bits/ARM).
+328:On Windows, an NSIS based installer is created with the --windows-create-installer option. It defaults to a setup executable named after the program with a -setup.exe suffix, and has further options for the install directory, shortcuts, a license file, and the installation scope, see --help output for the details.
+
+### [S37] https://github.com/vercel/pkg
+accessed 2026-12-06; local text: pkg_readme.md
+4:> `pkg` has been deprecated with `5.8.1` as the last release. There are a number of successful forked versions of `pkg` already with various feature additions. Further, we’re excited about Node.js 21’s support for [single executable applications](https://nodejs.org/api/single-executable-applications.html). Thank you for the support and contributions over the years. The repository will remain open and archived.
+
+### [S38] https://www.electronjs.org/docs/latest/
+accessed 2026-12-06; local text: electron_start.txt
+38:Electron is a framework for building desktop applications using JavaScript,
+39:HTML, and CSS. By embedding Chromium and Node.js into its
+40:binary, Electron allows you to maintain one JavaScript codebase and create
+41:cross-platform apps that work on Windows, macOS, and Linux — no native development
+
+### [S40] https://v2.tauri.app/start/
+accessed 2026-12-06; local text: tauri_start.txt
+171:Tauri is a framework for building tiny, fast binaries for all major desktop and mobile platforms. Developers can integrate any frontend framework that compiles to HTML, JavaScript, and CSS for building their user experience while leveraging languages such as Rust, Swift, and Kotlin for backend logic when needed.
+198:Smaller bundle size by using the system’s native webview
+212:Since Tauri uses web technologies that means that virtually any frontend framework is compatible with Tauri. The Frontend Configuration guide contains common configurations for popular frontend frameworks.
+
+### [S41] https://v2.tauri.app/start/prerequisites/
+accessed 2026-12-06; local text: tauri_prereq.txt
+308:Tauri uses the Microsoft C++ Build Tools for development as well as Microsoft Edge WebView2. These are both required for development on Windows.
+318:WebView 2 is already installed on Windows 10 (from version 1803 onward) and later versions of Windows. If you are developing on one of these versions then you can skip this step and go directly to installing Rust.
+319:Tauri uses Microsoft Edge WebView2 to render content on Windows.
+
+### [S42] https://v2.tauri.app/develop/sidecar/
+accessed 2026-12-06; local text: tauri_sidecar.txt
+169:You may need to embed external binaries to add additional functionality to your application or prevent users from installing additional dependencies (e.g., Node.js or Python). We call this binary a sidecar.
+170:Binaries are executables written in any programming language. Common use cases are Python CLI applications or API servers bundled using pyinstaller.
+171:To bundle the binaries of your choice, you can add the externalBin property to the bundle object in your tauri.conf.json.
+187:To make the external binary work on each supported architecture, a binary with the same name and a -$TARGET_TRIPLE suffix must exist on the specified path.
+
+### [S43] https://github.com/zauberzeug/nicegui
+accessed 2026-12-06; local text: nicegui_readme.md
+8:NiceGUI is an easy-to-use, Python-based UI framework, which shows up in your web browser.
+32:- acts as webserver (accessed by the browser) or in native mode (e.g. desktop window)
+
+### [S44] https://flet.dev/docs/publish/
+accessed 2026-12-06; local text: flet_pack.txt
+25:Flet CLI provides the flet build command to package a
+28:For desktop targets, a PyInstaller-based route is also supported —
+38:Flutter is required to build Flet apps for any platform.
+
+### [S45] https://docs.streamlit.io/get-started/fundamentals/main-concepts
+accessed 2026-12-06; local text: streamlit_fund.txt
+52:spin up and your app will open in a new tab in your default web browser. The app
+98:default, when something must be updated on the screen, Streamlit reruns your
+99:entire Python script from top to bottom.
+245:Streamlit simply reruns your script from top to bottom, assigning the current
+
+### [S46] https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+accessed 2026-12-06; local text: smartscreen.txt
+51:Reputation-based URL and app protection: Microsoft Defender SmartScreen evaluates a website's URLs to determine if they're known to distribute or host unsafe content. It also provides reputation checks for apps, checking downloaded programs and the digital signature used to sign a file. If a URL, a file, an app, or a certificate has an established reputation, users don't see any warnings. If there's no reputation, the item is marked as a higher risk and presents a warning to the user.
+
+### [S47] https://learn.microsoft.com/en-us/windows/win32/seccrypto/cryptography-tools
+accessed 2026-12-06; local text: authenticode.txt
+38:Currently, CryptoAPI Tools supports Microsoft Authenticode technology by allowing software vendors to sign the following types of files for Authenticode verification.
+

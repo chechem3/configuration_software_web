@@ -1,0 +1,14 @@
+{
+  "pyserial": "3.5",
+  "python": "3.15.2",
+  "ports": [
+    {
+      "path": "COM3",
+      "manufacturer": "<redacted>",
+      "serialNumber": "<redacted>",
+      "pnpId": null,
+      "vendorId": "2bdf",
+      "productId": "0289"
+    }
+  ]
+}

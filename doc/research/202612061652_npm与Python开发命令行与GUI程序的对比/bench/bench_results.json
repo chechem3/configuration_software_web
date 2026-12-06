@@ -1,0 +1,699 @@
+{
+  "rounds": 3,
+  "dataDir": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data",
+  "python": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+  "node": "v22.22.3",
+  "results": [
+    {
+      "name": "Node 22 · csv 模块不存在，readline 流 + 手工切分",
+      "workload": "csv",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\csv_readline.mjs",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.csv"
+      ],
+      "runs": [
+        {
+          "wallMs": 1871,
+          "result": {
+            "workload": "csv",
+            "ms": 1803,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 85
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 1769,
+          "result": {
+            "workload": "csv",
+            "ms": 1719,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 85
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 1785,
+          "result": {
+            "workload": "csv",
+            "ms": 1733,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 84
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Node 22 · 自写分块读取（4 MiB 缓冲 + 手工切行）",
+      "workload": "csv",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\csv_chunk.mjs",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.csv"
+      ],
+      "runs": [
+        {
+          "wallMs": 1713,
+          "result": {
+            "workload": "csv",
+            "ms": 1659,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 58
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 1680,
+          "result": {
+            "workload": "csv",
+            "ms": 1631,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 58
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 1680,
+          "result": {
+            "workload": "csv",
+            "ms": 1633,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 58
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Node 22 · papaparse 流式 step 回调",
+      "workload": "csv",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\csv_papaparse.mjs",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.csv"
+      ],
+      "runs": [
+        {
+          "wallMs": 2814,
+          "result": {
+            "workload": "csv",
+            "ms": 2747,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 86
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 2655,
+          "result": {
+            "workload": "csv",
+            "ms": 2600,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 86
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 2657,
+          "result": {
+            "workload": "csv",
+            "ms": 2601,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 86
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Python 3.15 · 标准库 csv.reader",
+      "workload": "csv",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\csv_reader.py",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.csv"
+      ],
+      "runs": [
+        {
+          "wallMs": 5240,
+          "result": {
+            "workload": "csv",
+            "ms": 5146,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 16
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 5016,
+          "result": {
+            "workload": "csv",
+            "ms": 4934,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 16
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 5174,
+          "result": {
+            "workload": "csv",
+            "ms": 5097,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 16
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Python 3.15 · pandas read_csv + groupby",
+      "workload": "csv",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\csv_pandas.py",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.csv"
+      ],
+      "runs": [
+        {
+          "wallMs": 1412,
+          "result": {
+            "workload": "csv",
+            "ms": 616,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 172,
+            "pandas": "3.1.2"
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 1305,
+          "result": {
+            "workload": "csv",
+            "ms": 557,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 172,
+            "pandas": "3.1.2"
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 1307,
+          "result": {
+            "workload": "csv",
+            "ms": 536,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 172,
+            "pandas": "3.1.2"
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Python 3.15 · polars scan_csv + group_by",
+      "workload": "csv",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\csv_polars.py",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.csv"
+      ],
+      "runs": [
+        {
+          "wallMs": 692,
+          "result": {
+            "workload": "csv",
+            "ms": 126,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 391,
+            "polars": "2.2.0"
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 618,
+          "result": {
+            "workload": "csv",
+            "ms": 105,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 393,
+            "polars": "2.2.0"
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 601,
+          "result": {
+            "workload": "csv",
+            "ms": 99,
+            "rows": 5000000,
+            "check": "5000000|100042291.228|-960.000|2240.000|5000000",
+            "peakMB": 383,
+            "polars": "2.2.0"
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Node 22 · Buffer.readInt32LE / readFloatLE 循环",
+      "workload": "bin",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\bin_struct.mjs",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.bin"
+      ],
+      "runs": [
+        {
+          "wallMs": 478,
+          "result": {
+            "workload": "bin",
+            "ms": 422,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 58
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 445,
+          "result": {
+            "workload": "bin",
+            "ms": 392,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 58
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 441,
+          "result": {
+            "workload": "bin",
+            "ms": 389,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 58
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Python 3.15 · 标准库 struct.iter_unpack",
+      "workload": "bin",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\bin_struct.py",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.bin"
+      ],
+      "runs": [
+        {
+          "wallMs": 2497,
+          "result": {
+            "workload": "bin",
+            "ms": 2410,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 23
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 2517,
+          "result": {
+            "workload": "bin",
+            "ms": 2434,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 23
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 2458,
+          "result": {
+            "workload": "bin",
+            "ms": 2381,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 24
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Python 3.15 · numpy fromfile + bincount",
+      "workload": "bin",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\bin_numpy.py",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.bin"
+      ],
+      "runs": [
+        {
+          "wallMs": 683,
+          "result": {
+            "workload": "bin",
+            "ms": 459,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 561,
+            "numpy": "2.5.5"
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 643,
+          "result": {
+            "workload": "bin",
+            "ms": 427,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 561,
+            "numpy": "2.5.5"
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 622,
+          "result": {
+            "workload": "bin",
+            "ms": 425,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 561,
+            "numpy": "2.5.5"
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Node 22 · JSON.parse 整文件 + 循环",
+      "workload": "json",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\json_parse.mjs",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.json"
+      ],
+      "runs": [
+        {
+          "wallMs": 653,
+          "result": {
+            "workload": "json",
+            "ms": 577,
+            "rows": 1000000,
+            "check": "1000000|20021860.361|-960.000|2240.000|1000000",
+            "peakMB": 266
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 636,
+          "result": {
+            "workload": "json",
+            "ms": 569,
+            "rows": 1000000,
+            "check": "1000000|20021860.361|-960.000|2240.000|1000000",
+            "peakMB": 267
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 659,
+          "result": {
+            "workload": "json",
+            "ms": 572,
+            "rows": 1000000,
+            "check": "1000000|20021860.361|-960.000|2240.000|1000000",
+            "peakMB": 267
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Python 3.15 · json.load 整文件 + 循环",
+      "workload": "json",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\json_load.py",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.json"
+      ],
+      "runs": [
+        {
+          "wallMs": 1244,
+          "result": {
+            "workload": "json",
+            "ms": 1006,
+            "rows": 1000000,
+            "check": "1000000|20021860.361|-960.000|2240.000|1000000",
+            "peakMB": 487
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 1369,
+          "result": {
+            "workload": "json",
+            "ms": 1138,
+            "rows": 1000000,
+            "check": "1000000|20021860.361|-960.000|2240.000|1000000",
+            "peakMB": 486
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 1257,
+          "result": {
+            "workload": "json",
+            "ms": 1024,
+            "rows": 1000000,
+            "check": "1000000|20021860.361|-960.000|2240.000|1000000",
+            "peakMB": 486
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Node 22 · worker_threads ×8（二进制）",
+      "workload": "bin-par",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\bin_workers.mjs",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.bin",
+        "8"
+      ],
+      "runs": [
+        {
+          "wallMs": 219,
+          "result": {
+            "workload": "bin-par",
+            "ms": 167,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 196,
+            "workers": 8
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 218,
+          "result": {
+            "workload": "bin-par",
+            "ms": 164,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 197,
+            "workers": 8
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 219,
+          "result": {
+            "workload": "bin-par",
+            "ms": 172,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 197,
+            "workers": 8
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Python 3.15 · multiprocessing.Pool ×8（二进制）",
+      "workload": "bin-par",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\bin_pool.py",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.bin",
+        "8"
+      ],
+      "runs": [
+        {
+          "wallMs": 987,
+          "result": {
+            "workload": "bin-par",
+            "ms": 890,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 20,
+            "workers": 8,
+            "startMethod": "spawn",
+            "peakMBMain": 20,
+            "workerPeakMBMax": 28,
+            "workerPeakMBSum": 226
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 1009,
+          "result": {
+            "workload": "bin-par",
+            "ms": 910,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 20,
+            "workers": 8,
+            "startMethod": "spawn",
+            "peakMBMain": 20,
+            "workerPeakMBMax": 28,
+            "workerPeakMBSum": 226
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 977,
+          "result": {
+            "workload": "bin-par",
+            "ms": 879,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 20,
+            "workers": 8,
+            "startMethod": "spawn",
+            "peakMBMain": 20,
+            "workerPeakMBMax": 28,
+            "workerPeakMBSum": 226
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "Python 3.15 · ThreadPoolExecutor ×8（二进制）",
+      "workload": "bin-threads",
+      "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\bin_threads.py",
+        "C:\\Users\\bmwsh\\AppData\\Local\\Temp\\tmp.mxCVSA4Tu1\\bench\\data\\data.bin",
+        "8"
+      ],
+      "runs": [
+        {
+          "wallMs": 2488,
+          "result": {
+            "workload": "bin-threads",
+            "ms": 2368,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 72,
+            "workers": 8
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 2602,
+          "result": {
+            "workload": "bin-threads",
+            "ms": 2432,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 76,
+            "workers": 8
+          },
+          "status": 0,
+          "stderr": ""
+        },
+        {
+          "wallMs": 2485,
+          "result": {
+            "workload": "bin-threads",
+            "ms": 2375,
+            "rows": 20000000,
+            "check": "20000000|400009325.462|-960.000|2240.000|20000000",
+            "peakMB": 78,
+            "workers": 8
+          },
+          "status": 0,
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}

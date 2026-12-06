@@ -1,0 +1,12 @@
+| 启动目标 | 中位数 (ms) | 最小 (ms) | 运行次数 |
+|---|---|---|---|
+| node -e "0"（空程序） | 42 | 38.3 | 15 |
+| python -c ""（空程序） | 51.4 | 46.9 | 15 |
+| node cli.js 空 CSV（1 行表头） | 49.5 | 47.5 | 15 |
+| python cli.py 空 CSV（1 行表头） | 93 | 81.9 | 15 |
+| Node SEA · sumcsv.exe 空 CSV（1 行表头） | 52.9 | 49 | 15 |
+| Node SEA · sumcsv2.exe 空 CSV（1 行表头） | 57.8 | 53.7 | 15 |
+| PyInstaller onedir · cli.exe 空 CSV（1 行表头） | 79.5 | 73.6 | 15 |
+| PyInstaller onefile · cli.exe 空 CSV（1 行表头） | 888.6 | 862.7 | 15 |
+| Nuitka onefile · cli.exe 空 CSV（1 行表头） | 448.3 | 403.3 | 15 |
+| Nuitka standalone · cli.exe 空 CSV（1 行表头） | 50.6 | 46.7 | 15 |

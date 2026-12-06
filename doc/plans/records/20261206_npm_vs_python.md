@@ -1,7 +1,7 @@
 ---
 title: npm 与 Python 开发命令行/GUI 程序的优劣对比
 summary: 对比 Node.js（npm）与 Python 在文件数据处理、设备外设接入、少量 GUI 与打包分发上的优劣
-status: Idea           # Idea / Draft / Locked / Done
+status: Done           # Idea / Draft / Locked / Done
 class:                # S / M / L（成稿时填）
 type: research
 language: zh
@@ -32,3 +32,8 @@ mr:                   # gsw-ship 开完 MR/PR 后填链接
 ## Steps
 
 ## Result
+
+2026-12-06 完成。产出：`doc/research/202612061652_npm与Python开发命令行与GUI程序的对比.md`，按三个场景
+（文件数据处理、设备外设接入、GUI 与打包分发）组织，另有一节运行时基本面。附件在同名目录：本机基准、
+打包、设备枚举的脚本与输出，注册表与官方文档的数据，以及被引用的原文行。产品代码一行未改。
+"GUI 用外部的方式"按"界面放浏览器"理解，已列为开放问题。

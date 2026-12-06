@@ -1,0 +1,80 @@
+node v22.22.3 at C:\Users\bmwsh\AppData\Local\hermes\node\node.exe
+node.exe size: 86969160 bytes
+
+== A. cli.js (CommonJS, built-in modules only) ==
+Wrote single executable preparation blob to sea-prep.blob
+blob step: 111 ms
+  copy node.exe: 133 ms
+Start injection of NODE_SEA_BLOB in sumcsv.exe...
+warning: The signature seems corrupted!
+💉 Injection done!
+  postject inject: 10249 ms
+blob size: 3211 bytes; exe size: 87098880 bytes
+
+== B. sumcsv2.ts (TypeScript + commander + papaparse): esbuild bundle first, then same steps ==
+  dist\sumcsv2.cjs  151.8kb
+Done in 17ms
+esbuild: 338 ms
+bundle size: 155448 bytes
+Wrote single executable preparation blob to sea-prep-ts.blob
+blob step: 128 ms
+  copy node.exe: 139 ms
+Start injection of NODE_SEA_BLOB in sumcsv2.exe...
+warning: The signature seems corrupted!
+💉 Injection done!
+  postject inject: 10245 ms
+exe size: 87259136 bytes
+
+== C. serial_probe.js (uses the native add-on behind the npm package serialport) ==
+esbuild: ok (115873 bytes bundle)
+lines of the bundle that mention the .node file / prebuilds lookup:
+2014:    var prebuildsOnly = !!process.env.PREBUILDS_ONLY;
+2033:      if (!prebuildsOnly) {
+2058:        var tuples = readdirSync(path.join(dir2, "prebuilds")).map(parseTuple);
+2061:        var prebuilds = path.join(dir2, "prebuilds", tuple.name);
+2062:        var parsed = readdirSync(prebuilds).map(parseTags);
+Wrote single executable preparation blob to sea-prep-serial.blob
+  copy node.exe: 122 ms
+Start injection of NODE_SEA_BLOB in serialprobe.exe...
+warning: The signature seems corrupted!
+💉 Injection done!
+  postject inject: 10164 ms
+exe size: 87211520 bytes
+
+== D. running the results on a small CSV (1000 data rows) ==
+--- sumcsv.exe ---
+rows 1000 groups 32 runtime v22.22.3 first {"group":"sensor_00","count":32,"sum":1368.654,"min":20,"max":61.8561,"avg":42.77}
+--- sumcsv2.exe ---
+rows 1000 groups 32 runtime v22.22.3 first {"group":"sensor_00","count":32,"sum":1368.654,"min":20,"max":61.8561,"avg":42.77}
+--- serialprobe.exe ---
+exit code: 1
+dist/serial_probe.cjs:6
+    throw mod = 0, e;
+    ^
+
+Error: No native build was found for platform=win32 arch=x64 runtime=node abi=127 uv=1 libc=glibc node=22.22.3
+    loaded from: C:\Users\bmwsh\AppData\Local\Temp\tmp.mxCVSA4Tu1\pack
+
+    at load.resolve.load.path (dist/serial_probe.cjs:2056:13)
+    at load (dist/serial_probe.cjs:2024:34)
+    at ../../node_modules/@serialport/bindings-cpp/dist/serialport-bindings.js (dist/serial_probe.cjs:2198:53)
+    at __require (dist/serial_probe.cjs:4:52)
+    at ../../node_modules/@serialport/bindings-cpp/dist/load-bindings.js (dist/serial_probe.cjs:2209:33)
+    at __require (dist/serial_probe.cjs:4:52)
+    at ../../node_modules/@serialport/bindings-cpp/dist/darwin.js (dist/serial_probe.cjs:2497:27)
+--- the same program run with plain node ---
+{"ok":true,"ports":1}
+
+== E. does the injected copy keep Node's Authenticode signature? ==
+--- signtool verify /pa node ---
+File: C:\Users\bmwsh\AppData\Local\hermes\node\node.exe
+Index  Algorithm  Timestamp    
+========================================
+0      sha256     RFC3161      
+Successfully verified: C:\Users\bmwsh\AppData\Local\hermes\node\node.exe
+--- signtool verify /pa sumcsv.exe ---
+File: sumcsv.exe
+Index  Algorithm  Timestamp    
+========================================
+Number of errors: 1
+SignTool Error: No signature found.

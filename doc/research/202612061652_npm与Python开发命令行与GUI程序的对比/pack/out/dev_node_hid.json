@@ -1,0 +1,97 @@
+{
+  "nodeHid": "3.4.0",
+  "node": "v22.22.3",
+  "count": 20,
+  "devices": [
+    {
+      "vid": 12538,
+      "pid": 5184,
+      "usagePage": 65281,
+      "usage": 1
+    },
+    {
+      "vid": 6785,
+      "pid": 8249,
+      "usagePage": 12,
+      "usage": 1
+    },
+    {
+      "vid": 10248,
+      "pid": 257,
+      "usagePage": 13,
+      "usage": 5
+    },
+    {
+      "vid": 12538,
+      "pid": 5184,
+      "usagePage": 1,
+      "usage": 128
+    },
+    {
+      "vid": 10248,
+      "pid": 257,
+      "usagePage": 13,
+      "usage": 14
+    },
+    {
+      "vid": 10248,
+      "pid": 257,
+      "usagePage": 65280,
+      "usage": 1
+    },
+    {
+      "vid": 6785,
+      "pid": 8249,
+      "usagePage": 1,
+      "usage": 6
+    },
+    {
+      "vid": 6785,
+      "pid": 8249,
+      "usagePage": 1,
+      "usage": 6
+    },
+    {
+      "vid": 32903,
+      "pid": 2590,
+      "usagePage": 1,
+      "usage": 12
+    },
+    {
+      "vid": 12538,
+      "pid": 5184,
+      "usagePage": 1,
+      "usage": 2
+    },
+    {
+      "vid": 11231,
+      "pid": 649,
+      "usagePage": 129,
+      "usage": 130
+    },
+    {
+      "vid": 12538,
+      "pid": 5184,
+      "usagePage": 1,
+      "usage": 6
+    },
+    {
+      "vid": 13623,
+      "pid": 1397,
+      "usagePage": 12,
+      "usage": 1
+    },
+    {
+      "vid": 13623,
+      "pid": 1397,
+      "usagePage": 65330,
+      "usage": 116
+    },
+    {
+      "vid": 13623,
+      "pid": 1397,
+      "usagePage": 65520,
+      "usage": 64
+    }
+  ]
+}

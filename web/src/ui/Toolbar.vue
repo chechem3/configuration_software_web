@@ -1,10 +1,16 @@
 <script setup lang="ts">
-// 右下角小工具条：编辑 / 适配 / 导出。落在图纸页脚那一行里，不遮挡内容。
-import { computed } from 'vue';
+// 右下角小工具条：页面 / 编辑 / 适配 / 导出。落在图纸页脚那一行里，不遮挡内容。
+import { computed, ref, watch } from 'vue';
 import { currentName, fit, meta2d, setEditing } from '../runtime/canvas';
 import { ui } from '../store';
+import PageList from './PageList.vue';
 
 const editing = computed(() => ui.mode === 'edit');
+const pagesOpen = ref(false);
+// 进编辑模式时收起页面列表（编辑面板要用这块地方）
+watch(editing, (on) => {
+  if (on) pagesOpen.value = false;
+});
 
 function exportJson() {
   const blob = new Blob([JSON.stringify(meta2d.getData(), null, 2)], { type: 'application/json' });
@@ -17,7 +23,9 @@ function exportJson() {
 </script>
 
 <template>
+  <PageList v-if="pagesOpen" @close="pagesOpen = false" />
   <div class="tools">
+    <button :class="{ on: pagesOpen }" title="打开别的图纸，或新建、重命名、删除自己的图纸" @click="pagesOpen = !pagesOpen">页面</button>
     <button :class="{ on: editing }" title="进入组态编辑模式：可以拖动、缩放、增删图元" @click="setEditing(!editing)">
       {{ editing ? '退出编辑' : '编辑模式' }}
     </button>
@@ -30,15 +38,11 @@ function exportJson() {
 .tools {
   position: fixed;
   right: 26px;
-  bottom: 7px;
+  bottom: var(--toolbar-bottom);
   display: flex;
   gap: 8px;
   /* 界面层（#app）不拦截鼠标，工具条自己接收 */
   pointer-events: auto;
-}
-/* 断线横幅占了顶部，画布整体下移，工具条跟着画布底边走 */
-:global(body.stale) .tools {
-  bottom: 53px;
 }
 .tools button {
   appearance: none;

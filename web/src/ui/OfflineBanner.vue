@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 数据中断时页面顶部的一条状态条。出现时画布让出顶部 46px 并降低亮度（body.stale，见 style.css），不遮挡任何内容。
-import { WS_URL } from '../runtime/canvas';
+import { WS_URL } from '../drawings/builtin';
 import { link } from '../store';
 
 // 横幅里只显示主机和路径，不带 ws://

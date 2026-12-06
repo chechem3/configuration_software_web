@@ -40,10 +40,13 @@ export function startLink(m: Meta2d) {
     if (wasEditing && !editing) markAlive();
     wasEditing = editing;
 
-    // 编辑模式下引擎不往图元写数据（valueUpdate 不触发），这不是断线，不做判定
+    // 编辑模式下引擎不往图元写数据，这不是断线，不做判定；
+    // 图纸上一个信号都没绑（纯静态页）时也没有报文可等，同样不判定
+    const bound = Object.keys(m.data.boundDataPoints ?? {}).length > 0;
     const lastMsgAt = lastMessageAt();
-    const stale = !editing && (lastMsgAt === 0 || now - lastMsgAt > STALE_MS);
-    link.status = lastMsgAt === 0 ? 'waiting' : stale ? 'offline' : 'online';
+    const stale = bound && !editing && (lastMsgAt === 0 || now - lastMsgAt > STALE_MS);
+    // 没绑信号的图纸按 online 记：界面只拿它决定要不要挂断线横幅
+    link.status = !bound ? 'online' : lastMsgAt === 0 ? 'waiting' : stale ? 'offline' : 'online';
 
     tick(stale);
     reconnectIfStale(now, stale);

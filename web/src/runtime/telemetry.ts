@@ -1,11 +1,12 @@
 //
 // 数据链路在主线程的这一半：
-//   引擎的 valueUpdate 事件（传感器图元带来的最新值）──▶ 存历史 ──▶ 写给曲线类图元；
+//   引擎的 utility 线程每收到一批报文就转回主线程（MessageCallback）──▶ 数报文、取传感器图元带来的最新值
+//   ──▶ 存历史 ──▶ 写给曲线类图元；
 //   每 250 ms 刷新一次页头页脚的数值（时钟、频率、链路状态、峰值统计）。
 //
 // 写图元一律"图元存在才写"，所以同一套代码对任何图纸都安全：页面上没有那个图元就跳过那一项。
 //
-import type { Meta2d } from '@meta2d/core';
+import { WorkerMessage, type Meta2d } from '@meta2d/core';
 import { C } from '../theme';
 import { HISTORY_KEYS, type HistoryKey } from '../signals';
 import { link, ui } from '../store';
@@ -39,32 +40,44 @@ export function markAlive() {
   lastMsgAt = performance.now();
 }
 
-/** 开始订阅画布的数据更新事件 */
+/**
+ * 开始监听数据。
+ * 直接数 utility 线程转回来的报文（MessageCallback），不用画布的 valueUpdate 事件：那个事件分不清
+ * "网络上报文带来的值"和"页面代码自己写进画布的值"（时钟、曲线都在写），而且只列出了被图元绑定过的数据点。
+ * 引擎自己的处理排在前面（它先注册监听），所以这里看到的值与画布上是同一批。
+ */
 export function startTelemetry(canvas: Meta2d) {
   m = canvas;
-  m.on('valueUpdate', (vals: any[]) => {
-    let got = false;
-    for (const v of vals) {
-      const id: string = v.id;
-      if (typeof id === 'string' && id.startsWith('sig:')) {
-        latest[id.slice(4) as HistoryKey] = v.value;
-        got = true;
-      }
-    }
-    if (!got) return;
-    lastMsgAt = performance.now();
-    msgCount++;
-
-    const now = performance.now();
-    if (now - lastSampleAt < SAMPLE_MS) return;
-    lastSampleAt = now;
-    for (const k of HISTORY_KEYS) {
-      const arr = hist[k];
-      arr.push(latest[k] ?? NaN);
-      if (arr.length > CAP) arr.shift();
-    }
-    pushDerived();
+  canvas.utilityWorker.addEventListener('message', (e) => {
+    const msg = e.data;
+    if (msg?.action !== WorkerMessage.MessageCallback || !Array.isArray(msg.values)) return;
+    onMessage(msg.values);
   });
+}
+
+/** 一批报文到了（网络数据，按数据点绑定整理成 { 图元 id, 属性: 值 }） */
+function onMessage(vals: { id?: string; [key: string]: unknown }[]) {
+  lastMsgAt = performance.now();
+  msgCount++;
+  // 编辑模式下引擎不往图元写数据，历史和曲线也不动（与引擎一致）
+  if (ui.mode === 'edit') return;
+
+  for (const v of vals) {
+    const id: string = v.id as string;
+    if (typeof id === 'string' && id.startsWith('sig:')) {
+      latest[id.slice(4) as HistoryKey] = v.value as number;
+    }
+  }
+
+  const now = performance.now();
+  if (now - lastSampleAt < SAMPLE_MS) return;
+  lastSampleAt = now;
+  for (const k of HISTORY_KEYS) {
+    const arr = hist[k];
+    arr.push(latest[k] ?? NaN);
+    if (arr.length > CAP) arr.shift();
+  }
+  pushDerived();
 }
 
 /** 把历史数据写给页面上有的曲线类图元 */

@@ -8,6 +8,7 @@
 //     被 Vue 包装过的对象不能直接克隆。
 //
 import { reactive } from 'vue';
+import type { DrawingMeta } from './drawings/envelope';
 
 /** run：运行，看实时数据；edit：编辑图纸 */
 export type RunMode = 'run' | 'edit';
@@ -16,6 +17,10 @@ export type LinkStatus = 'waiting' | 'online' | 'offline';
 
 export const ui = reactive({
   mode: 'run' as RunMode,
+  /** 当前打开的图纸 id；启动完成前是空串 */
+  drawingId: '',
+  /** 存在工控机上的图纸列表（内置页不在里面，它们由代码生成） */
+  drawings: [] as DrawingMeta[],
 });
 
 export const link = reactive({

@@ -5,58 +5,21 @@
 // 引擎靠 postMessage 把图元数据发给工作线程，被 Vue 包装过的对象不能直接克隆。
 //
 import { createMeta2d, Mode, type Meta2d } from '@meta2d/core';
-import { PAGE_H, PAGE_W } from '../theme';
-import { DATA_POINTS } from '../signals';
-import { TABS, footer, header, sensors, type ViewName } from '../views/chrome';
-import { datasource, type AnyPen } from '../pens';
-import { cockpit } from '../views/cockpit';
-import { wheels } from '../views/wheels';
-import { trends } from '../views/trends';
-import { gg } from '../views/gg';
 import { ui } from '../store';
+import { DEFAULT_DRAWING, builtinEnvelope, builtinMeta, drawingFromUrl, newId, toBuiltinId } from '../drawings/builtin';
+import * as api from '../drawings/client';
+import { isBuiltin, validateEnvelope, type DrawingEnvelope } from '../drawings/envelope';
 import { startTelemetry } from './telemetry';
 import { startLink } from './link';
-
-// ---------------------------------------------------------------- 配置
-const qs = new URLSearchParams(location.search);
-// 默认连"页面所在主机"的 8765 端口：模拟器和 Web 服务跑在同一台机器上时，局域网里的任何设备都能直接打开页面。
-// 也可以用 ?ws=ws://192.168.1.10:8765/can 指定别的地址。
-export const WS_URL = qs.get('ws') ?? `ws://${location.hostname || 'localhost'}:8765/can`;
-
-const BUILDERS: Record<ViewName, { label: string; pens: () => AnyPen[] }> = {
-  cockpit: { label: '驾驶舱', pens: cockpit },
-  wheels: { label: '轮速', pens: wheels },
-  trends: { label: '趋势曲线', pens: trends },
-  gg: { label: 'G-G 图', pens: gg },
-};
 
 // ---------------------------------------------------------------- 画布
 // index.html 里的 <le5le-meta2d id="meta2d">。它排在模块脚本之前，这里一定取得到。
 createMeta2d();
 export const meta2d = document.querySelector<Meta2d>('#meta2d')!;
 
-const viewParam = qs.get('view');
-let current: ViewName = viewParam && viewParam in BUILDERS ? (viewParam as ViewName) : 'cockpit';
-
-/** 拼出一张完整的图纸（Meta2dData）：背景 + 页头页脚 + 传感器 + 页面内容 + 数据源 */
-function buildPage(view: ViewName) {
-  return {
-    name: `车辆状态实时监测 · ${BUILDERS[view].label}`,
-    width: PAGE_W,
-    height: PAGE_H,
-    x: 0,
-    y: 0,
-    scale: 1,
-    pens: [
-      { id: 'backdrop', type: 'backdrop', x: 0, y: 0, width: PAGE_W, height: PAGE_H },
-      ...header(view),
-      ...footer(),
-      ...sensors(),
-      ...BUILDERS[view].pens(),
-    ],
-    datasources: [datasource(WS_URL, DATA_POINTS)],
-  };
-}
+/** 当前打开的图纸 */
+let current: DrawingEnvelope | null = null;
+let openSeq = 0; // 异步取图纸期间可能又打开了别的图纸，以最后一次为准
 
 export function fit() {
   // 编辑模式下让用户自由缩放、平移，不强拉回"适配窗口"
@@ -72,12 +35,46 @@ export function relayout() {
   fit();
 }
 
-export function openView(view: ViewName) {
-  current = view;
-  meta2d.open(buildPage(view));
+/** 从工控机取一张用户图纸，并检查内容。取不到或内容不合法时抛错，画布保持原样 */
+async function loadUserDrawing(id: string): Promise<DrawingEnvelope> {
+  const check = validateEnvelope(await api.get(id));
+  if (!check.envelope) throw new api.DrawingsError(`图纸「${id}」内容不合法：${check.error}`);
+  if (check.envelope.id !== id) throw new api.DrawingsError(`图纸「${id}」内容不合法：信封里的 id 对不上`);
+  return check.envelope;
+}
+
+/**
+ * 打开一张图纸并回到运行模式。内置页由代码生成；用户图纸从工控机取。
+ * 取不到或内容不合法时抛错（Error，message 可以直接给使用者看），画布保持原样。
+ */
+export async function openDrawing(id: string): Promise<void> {
+  const seq = ++openSeq;
+  const envelope = isBuiltin(id) ? builtinEnvelope(id) : await loadUserDrawing(id);
+  if (seq !== openSeq) return;
+  if (!envelope) throw new Error(`没有这张内置页：${id}`);
+  setEditing(false);
+  current = envelope;
+  ui.drawingId = id;
+  meta2d.open(envelope.data);
   fit();
   const version = meta2d.getVersion?.() ?? '';
-  meta2d.setValue({ id: 'ftr-info', text: `Meta2d.js ${version} · ${meta2d.penMap.size} 个图元 · 4 个渲染线程` } as any);
+  if (meta2d.penMap.has('ftr-info')) {
+    meta2d.setValue({ id: 'ftr-info', text: `Meta2d.js ${version} · ${meta2d.penMap.size} 个图元 · 4 个渲染线程` } as any);
+  }
+}
+
+/** 当前图纸的名称 */
+export function currentName(): string {
+  const open = current;
+  if (!open) return '图纸';
+  return ui.drawings.find((d) => d.id === open.id)?.name ?? builtinMeta(open.id)?.name ?? open.name;
+}
+
+/** 当前图纸的副本（新 id、名称加"副本"），用来"复制当前页"：内置页取干净的模板，用户图纸取画布上现在的样子 */
+export function copyOfCurrent(): DrawingEnvelope | null {
+  if (!current) return null;
+  const template = builtinEnvelope(current.id);
+  return { id: newId(), name: `${currentName()} 副本`, kind: current.kind, data: template ? template.data : meta2d.getData() };
 }
 
 /** 进入（on=true）或退出编辑模式 */
@@ -88,20 +85,25 @@ export function setEditing(on: boolean) {
   if (!on) fit();
 }
 
-/** 当前图纸的名字（导出文件名用） */
-export const currentName = () => BUILDERS[current].label;
-
-// 导航页签：图纸里的 Emit 事件
-for (const tab of TABS) {
-  meta2d.on(`nav:${tab.key}`, () => {
-    if (ui.mode !== 'edit' && current !== tab.key) openView(tab.key);
-  });
-}
+// 导航：图纸里图元的 Emit 事件，值写成 nav:<图纸 id>（内置页可以只写短名，如 nav:cockpit）。
+// 目标是用户图纸时可能已经被删了：打不开就当没点（一期只有内置页签，风险低）。
+meta2d.on('*', (type: string) => {
+  if (typeof type !== 'string' || !type.startsWith('nav:')) return;
+  const target = type.slice('nav:'.length);
+  const id = toBuiltinId(target) ?? target;
+  if (ui.mode === 'edit' || id === ui.drawingId) return;
+  openDrawing(id).catch((e: unknown) => console.warn(`[canvas] 导航到 ${id} 失败：${api.reason(e)}`));
+});
 
 meta2d.on('resizeView', () => fit());
 
 // ---------------------------------------------------------------- 启动
-export async function boot() {
+/**
+ * 启动：注册图元库、接上数据链路、打开图纸。
+ * 打开地址参数 ?view= 指定的图纸；打不开（工控机不可达、图纸不存在或内容不合法）就回到默认页，
+ * 把原因作为返回值交给界面显示。
+ */
+export async function boot(): Promise<string | null> {
   await meta2d.ready;
   // 图元库要在编辑模式下注册一次，calc 线程才会加载它（否则编辑时拾取不到自定义图元）
   meta2d.setMode(Mode.Edit);
@@ -111,5 +113,12 @@ export async function boot() {
   meta2d.setOptions({ patchQueueDelay: 16 });
   startTelemetry(meta2d);
   startLink(meta2d);
-  openView(current);
+  const wanted = drawingFromUrl() ?? DEFAULT_DRAWING;
+  try {
+    await openDrawing(wanted);
+    return null;
+  } catch (e) {
+    await openDrawing(DEFAULT_DRAWING);
+    return `${api.reason(e)}，已打开默认页`;
+  }
 }

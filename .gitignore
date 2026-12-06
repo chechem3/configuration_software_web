@@ -3,5 +3,6 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
-# 图纸 JSON（模拟器的 /drawings 接口写入，运行数据）
-drawings/
+# 仓库根目录下的图纸 JSON（模拟器的 /drawings 接口写入，运行数据）。
+# 只忽略根目录这一个：web/src/drawings/ 是源码，不能被忽略
+/drawings/

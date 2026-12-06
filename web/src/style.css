@@ -5,6 +5,8 @@
   --dim: rgba(233, 242, 255, 0.62);
   --cyan: #38e1ff;
   --red: #ff4d4f;
+  /* 右下角工具条离窗口底边的距离；断线横幅出现时工具条上移，页面列表面板跟着它走 */
+  --toolbar-bottom: 7px;
 }
 
 * {
@@ -36,6 +38,9 @@ body.stale le5le-meta2d {
   top: 46px;
   height: calc(100vh - 46px);
   filter: saturate(0.5) brightness(0.68);
+}
+body.stale {
+  --toolbar-bottom: 53px;
 }
 
 /* 界面层：Vue 应用挂在这里，铺满全屏、盖在画布上方。

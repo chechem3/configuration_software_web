@@ -4,14 +4,17 @@
 //
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { ui } from '../store';
-import { copyOfCurrent, openDrawing } from '../runtime/canvas';
+import { copyOfCurrent, openDrawing, setEditing } from '../runtime/canvas';
 import { blankDrawing, builtinList, DEFAULT_DRAWING } from '../drawings/builtin';
 import { get, list, put, reason, remove } from '../drawings/client';
+import { clearDraft, listDrafts } from '../drawings/drafts';
 import { validateEnvelope, type DrawingMeta } from '../drawings/envelope';
 
 const emit = defineEmits<{ close: [] }>();
 
 const builtin = builtinList();
+/** 本机留有没保存草稿的图纸（打开面板时看一眼） */
+const drafts = new Set(listDrafts());
 const busy = ref(false); // 正在和工控机通信
 const unreachable = ref(false); // 图纸列表取不到（工控机不可达）
 const error = ref(''); // 最近一次操作失败的原因
@@ -80,6 +83,7 @@ function create(copy: boolean) {
     await put(drawing);
     await reload();
     await openDrawing(drawing.id);
+    setEditing(true); // 新建的图纸直接进编辑模式，马上可以往上放图元
     emit('close');
   });
 }
@@ -122,6 +126,8 @@ function askDelete(id: string) {
   confirming.value = '';
   void run('删除图纸', async () => {
     await remove(id);
+    clearDraft(id); // 它的草稿也不留了
+    drafts.delete(id);
     await reload();
     if (ui.drawingId === id) await openDrawing(DEFAULT_DRAWING);
   });
@@ -159,6 +165,7 @@ const time = (iso?: string) => (iso ? new Date(iso).toLocaleString('zh-CN', { ho
         <button class="grow" @click="open(d.id)">
           <span class="name">{{ d.name }}</span>
           <small>{{ time(d.updatedAt) }}</small>
+          <span v-if="drafts.has(d.id)" class="unsaved" title="本机有没保存的修改">未保存</span>
           <span v-if="isOpen(d.id)" class="now">正在显示</span>
         </button>
         <button title="重命名" @click="startRename(d)">重命名</button>
@@ -189,7 +196,7 @@ const time = (iso?: string) => (iso ? new Date(iso).toLocaleString('zh-CN', { ho
 }
 .pages {
   position: fixed;
-  right: 26px;
+  right: var(--toolbar-right);
   bottom: calc(var(--toolbar-bottom) + 44px);
   width: min(400px, calc(100vw - 24px));
   max-height: min(72vh, 600px);
@@ -292,6 +299,11 @@ const time = (iso?: string) => (iso ? new Date(iso).toLocaleString('zh-CN', { ho
 .now {
   font-size: 11px;
   color: var(--cyan);
+  white-space: nowrap;
+}
+.unsaved {
+  font-size: 11px;
+  color: #ffc46b;
   white-space: nowrap;
 }
 .pages button.danger {

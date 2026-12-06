@@ -6,8 +6,9 @@
 //
 import { createMeta2d, Mode, type Meta2d } from '@meta2d/core';
 import { ui } from '../store';
-import { DEFAULT_DRAWING, builtinEnvelope, builtinMeta, drawingFromUrl, newId, toBuiltinId } from '../drawings/builtin';
+import { DEFAULT_DRAWING, builtinEnvelope, builtinMeta, builtinView, drawingFromUrl, newId, toBuiltinId } from '../drawings/builtin';
 import * as api from '../drawings/client';
+import { loadDraft } from '../drawings/drafts';
 import { isBuiltin, validateEnvelope, type DrawingEnvelope } from '../drawings/envelope';
 import { startTelemetry } from './telemetry';
 import { startLink } from './link';
@@ -35,6 +36,39 @@ export function relayout() {
   fit();
 }
 
+/** 屏幕坐标（浏览器客户区）换算成图纸坐标 */
+export function toWorld(clientX: number, clientY: number) {
+  const rect = meta2d.getBoundingClientRect();
+  const { x, y } = meta2d.data;
+  const scale = meta2d.data.scale ?? 1;
+  return { x: (clientX - rect.left - (x ?? 0)) / scale, y: (clientY - rect.top - (y ?? 0)) / scale };
+}
+
+/** 让地址栏跟着当前图纸走：刷新页面、把地址发给别人，打开的都是这一张 */
+function syncUrl() {
+  const qs = new URLSearchParams(location.search);
+  const value = builtinView(ui.drawingId) ?? ui.drawingId;
+  if ((qs.get('view') ?? 'cockpit') === value) return;
+  if (value === 'cockpit') qs.delete('view'); // 默认页不带参数
+  else qs.set('view', value);
+  history.replaceState(null, '', `${location.pathname}${qs.size ? `?${qs}` : ''}${location.hash}`);
+}
+
+/** 在画布上显示一张图纸（不动模式以外的状态） */
+function show(envelope: DrawingEnvelope) {
+  setEditing(false);
+  current = envelope;
+  ui.drawingId = envelope.id;
+  ui.dirty = false;
+  syncUrl();
+  meta2d.open(envelope.data);
+  fit();
+  const version = meta2d.getVersion?.() ?? '';
+  if (meta2d.penMap.has('ftr-info')) {
+    meta2d.setValue({ id: 'ftr-info', text: `Meta2d.js ${version} · ${meta2d.penMap.size} 个图元 · 4 个渲染线程` } as any);
+  }
+}
+
 /** 从工控机取一张用户图纸，并检查内容。取不到或内容不合法时抛错，画布保持原样 */
 async function loadUserDrawing(id: string): Promise<DrawingEnvelope> {
   const check = validateEnvelope(await api.get(id));
@@ -52,15 +86,32 @@ export async function openDrawing(id: string): Promise<void> {
   const envelope = isBuiltin(id) ? builtinEnvelope(id) : await loadUserDrawing(id);
   if (seq !== openSeq) return;
   if (!envelope) throw new Error(`没有这张内置页：${id}`);
-  setEditing(false);
-  current = envelope;
-  ui.drawingId = id;
-  meta2d.open(envelope.data);
+  show(envelope);
+}
+
+/**
+ * 用本机的草稿替换画布内容，图纸 id 不变，模式也不变。
+ * 没有草稿或草稿坏了返回 false。
+ */
+export function restoreDraft(id: string): boolean {
+  if (!current || ui.drawingId !== id) return false;
+  const draft = loadDraft(id);
+  if (!draft) return false;
+  current = { ...current, ...draft, name: draft.name || current.name };
+  meta2d.open(draft.data);
   fit();
-  const version = meta2d.getVersion?.() ?? '';
-  if (meta2d.penMap.has('ftr-info')) {
-    meta2d.setValue({ id: 'ftr-info', text: `Meta2d.js ${version} · ${meta2d.penMap.size} 个图元 · 4 个渲染线程` } as any);
-  }
+  ui.dirty = true; // 草稿里的内容还没保存
+  return true;
+}
+
+/**
+ * 内置页不能覆盖：改过之后"保存"是另存成一张用户图纸。
+ * 存好之后画布上的内容不动，只是把当前图纸换成这张新的（之后保存就写它）。
+ */
+export function adoptDrawing(envelope: DrawingEnvelope) {
+  current = envelope;
+  ui.drawingId = envelope.id;
+  syncUrl();
 }
 
 /** 当前图纸的名称 */
@@ -70,11 +121,27 @@ export function currentName(): string {
   return ui.drawings.find((d) => d.id === open.id)?.name ?? builtinMeta(open.id)?.name ?? open.name;
 }
 
-/** 当前图纸的副本（新 id、名称加"副本"），用来"复制当前页"：内置页取干净的模板，用户图纸取画布上现在的样子 */
+/**
+ * 画布上当前内容的信封：保存、写草稿、"复制当前页"都用它。
+ * 去掉引擎的运行期字段（数据点绑定的缓存、选中标记），只留图纸本身。
+ */
+export function snapshot(): DrawingEnvelope | null {
+  const open = current;
+  if (!open) return null;
+  const data = meta2d.getData();
+  delete (data as Record<string, unknown>).boundDataPoints;
+  for (const pen of data.pens ?? []) {
+    delete (pen as Record<string, unknown>).active;
+    delete (pen as Record<string, unknown>).patchFlag;
+  }
+  return { id: open.id, name: currentName(), kind: open.kind, ...(open.updatedAt ? { updatedAt: open.updatedAt } : {}), data };
+}
+
+/** 当前图纸的副本（新 id、名称加"副本"），用来"复制当前页"。内置页没改过时取干净的模板，否则取画布上现在的样子 */
 export function copyOfCurrent(): DrawingEnvelope | null {
   if (!current) return null;
-  const template = builtinEnvelope(current.id);
-  return { id: newId(), name: `${currentName()} 副本`, kind: current.kind, data: template ? template.data : meta2d.getData() };
+  const template = meta2d.actionIndex < 0 ? builtinEnvelope(current.id) : null;
+  return { id: newId(), name: `${currentName()} 副本`, kind: current.kind, data: template ? template.data : snapshot()!.data };
 }
 
 /** 进入（on=true）或退出编辑模式 */
@@ -82,7 +149,11 @@ export function setEditing(on: boolean) {
   if ((ui.mode === 'edit') === on) return;
   ui.mode = on ? 'edit' : 'run';
   meta2d.setMode(on ? Mode.Edit : Mode.Run);
-  if (!on) fit();
+  if (!on) {
+    // 编辑时新加的数据点绑定要告诉引擎的通信线程，回到运行模式后数据才会流到新绑定的图元上
+    meta2d.calcBoundDataPoints();
+    fit();
+  }
 }
 
 // 导航：图纸里图元的 Emit 事件，值写成 nav:<图纸 id>（内置页可以只写短名，如 nav:cockpit）。

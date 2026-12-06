@@ -23,6 +23,8 @@ export type DrawingMeta = Omit<DrawingEnvelope, 'data'>;
 /** 内置页的 id 前缀。内置页是代码模板，不落盘，不能覆盖或删除，只能复制成用户图纸再改 */
 export const BUILTIN_PREFIX = 'builtin:';
 export const isBuiltin = (id: string) => id.startsWith(BUILTIN_PREFIX);
+/** 系统图元：背景和传感器。每张图纸都有，编辑器里只展示、不让选中和删除 */
+export const isSystemPen = (id: string) => id === 'backdrop' || id.startsWith('sig:');
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 

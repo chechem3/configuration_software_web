@@ -37,7 +37,8 @@ function exportJson() {
 <style scoped>
 .tools {
   position: fixed;
-  right: 26px;
+  /* 离窗口底边、右边的距离由 style.css 定：断线横幅出现时上移，编辑模式时让开右边的属性面板 */
+  right: var(--toolbar-right);
   bottom: var(--toolbar-bottom);
   display: flex;
   gap: 8px;

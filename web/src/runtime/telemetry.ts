@@ -6,7 +6,7 @@
 //
 // 写图元一律"图元存在才写"，所以同一套代码对任何图纸都安全：页面上没有那个图元就跳过那一项。
 //
-import { WorkerMessage, type Meta2d } from '@meta2d/core';
+import { WorkerMessage, type Meta2d, type Pen } from '@meta2d/core';
 import { C } from '../theme';
 import { HISTORY_KEYS, type HistoryKey } from '../signals';
 import { link, ui } from '../store';
@@ -110,6 +110,14 @@ function pushDerived() {
     const s = windowStats();
     set({ id: 'gg-main', trailX: ay, trailY: ax, pkAcc: s.pkAcc, pkBrk: s.pkBrk, pkL: s.pkL, pkR: s.pkR });
     set({ id: 'trace:mag', series: [ax.map((a, i) => (Number.isFinite(a) && Number.isFinite(ay[i]) ? +Math.hypot(a, ay[i]).toFixed(3) : NaN))] });
+  }
+  // 图元上写了 history: [信号…] 的曲线图（从图元库加的），把这几路信号的历史写进它的 series
+  for (const pen of m.penMap.values()) {
+    const extra = pen as Pen & { history?: unknown; windowSec?: number };
+    if (!Array.isArray(extra.history) || !extra.history.length) continue;
+    const sec = extra.windowSec && extra.windowSec > 0 ? extra.windowSec : 15;
+    const n = Math.min(CAP, Math.max(10, Math.round((sec * 1000) / SAMPLE_MS)));
+    set({ id: pen.id, series: extra.history.map((k: HistoryKey) => (hist[k] ? tail(k, n) : [])) });
   }
 }
 

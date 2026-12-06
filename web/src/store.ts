@@ -21,6 +21,8 @@ export const ui = reactive({
   drawingId: '',
   /** 存在工控机上的图纸列表（内置页不在里面，它们由代码生成） */
   drawings: [] as DrawingMeta[],
+  /** 当前图纸有没保存的修改 */
+  dirty: false,
 });
 
 export const link = reactive({

@@ -62,6 +62,6 @@ commit `98a8988` 的 demo（`a8b18c4` 加入的模拟器 + Meta2d.js 组态页�
 输出与脚本已追加到附件目录。
 
 2026-12-06 补充：文档第 11 节梳理了 `npm run simulate` 的启动过程（npm、shell、node 三段接力，进程链、时间线、事件循环、
-参数传递、`.mjs` 与 `.js` 的关系），第 12 节梳理了 Meta2d.js 的调用方式（`main.ts` 用到引擎的 15 个成员）和下载来源
+参数传递、`.mjs` 与 `.js` 的关系），第 12 节梳理了 Meta2d.js 的调用方式（`main.ts` 用到引擎的 16 个成员）和下载来源
 （`@meta2d/core` 2.0.1 由 `npm install` 从 npmmirror 下载到 `node_modules`，再由 Vite 打进 `web/dist`，浏览器只取打包后的文件）。
 实测发现 README 第 40 行不带 `--` 的参数写法不生效。输出与脚本已追加到附件目录，代码一行未改。

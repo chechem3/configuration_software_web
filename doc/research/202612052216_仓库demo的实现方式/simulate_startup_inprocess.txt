@@ -1,0 +1,204 @@
+进程内看到的东西（2026-12-06 实测，Windows 11，Node 22.22.3，npm 10.9.8）
+
+两段分别是一次经 Git Bash 启动和一次经 cmd.exe 启动的完整报告。观测脚本经 NODE_OPTIONS=--import 预载进每个 node 进程，
+所以它也在 npm 自己那个 node 进程里跑了一次（"inside the npm process"）。观测脚本自己带来的东西：
+  - execArgv 里不会列出 --import（它走的是环境变量）；
+  - 模拟器进程的活动资源里，"first setTimeout armed" 那一刻的 3 个 Timeout 是观测脚本的 3 个采样定时器，
+    "printed" 那一刻的 4 个 Timeout = 观测脚本的 3 个 + 模拟器主循环的 1 个；之后多出来的 TCPSocketWrap 和 1 个 Timeout
+    出现在实测脚本用 HTTP 读过 /status 之后（那次连接的 keep-alive 套接字及其定时器，后者是【判断】）；
+  - "resources" 三行的采样同理；"simulator timers pending = 1" 是模拟器自己挂着的定时器数。
+  - resolve 列表只含经过 ES 模块加载器的 import；ws 包内部 require() 的模块不在其中。
+
+=== bash_hook: bash -c "npm run simulate" ===
+tSpawn = 2026-12-06T08:25:42.129Z (Date.now() right before the launcher was created); tracer pid 44764; launcher pid 30424; mode = npm via bash (Git Bash); hook = true
+before the run: simulator processes = 0, "npm run simulate" processes = 0
+ports watched = 8765; connect attempts until one answered = 4552
+port 8765 answers 846 ms after tSpawn (first successful TCP connect to 127.0.0.1)
+/status: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+--- snapshot 1: requested 902 ms after tSpawn, PowerShell took 1145 ms ---
+subtree of the launcher (pid 30424):
+chain, from the simulator's node.exe up to the tracer:
+   1. node.exe  pid 52436  ppid 43508  created +  704 ms  cpu   218.8 ms  rss   63.9 MB  threads 12  (not in the launcher subtree) node  simulator/index.mjs
+   2. cmd.exe   pid 43508  ppid 47292  created +  673 ms  cpu    15.6 ms  rss    7.9 MB  threads  4  (not in the launcher subtree) C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 47292  ppid 43024  created +  460 ms  cpu   203.1 ms  rss     63 MB  threads 17  (not in the launcher subtree) C:\Users\bmwsh\AppData\Local\hermes\node\node.exe C:\Users\bmwsh\AppData\Local\hermes\node/node_modules/npm/bin/npm-cli.js run simulate
+   4. bash.exe  pid 43024  ppid 30548  created +  446 ms  cpu    15.6 ms  rss      8 MB  threads  5  (not in the launcher subtree) D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+   5. bash.exe  pid 30548  ppid 39976  created +   54 ms  cpu    46.9 ms  rss    9.4 MB  threads  6  (not in the launcher subtree) D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+--- snapshot 2: requested 3000 ms after tSpawn, PowerShell took 1098 ms ---
+subtree of the launcher (pid 30424):
+chain, from the simulator's node.exe up to the tracer:
+   1. node.exe  pid 52436  ppid 43508  created +  704 ms  cpu   234.4 ms  rss   65.2 MB  threads 12  (not in the launcher subtree) node  simulator/index.mjs
+   2. cmd.exe   pid 43508  ppid 47292  created +  673 ms  cpu    15.6 ms  rss    7.9 MB  threads  4  (not in the launcher subtree) C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 47292  ppid 43024  created +  460 ms  cpu   203.1 ms  rss     63 MB  threads 17  (not in the launcher subtree) C:\Users\bmwsh\AppData\Local\hermes\node\node.exe C:\Users\bmwsh\AppData\Local\hermes\node/node_modules/npm/bin/npm-cli.js run simulate
+   4. bash.exe  pid 43024  ppid 30548  created +  446 ms  cpu    15.6 ms  rss      8 MB  threads  5  (not in the launcher subtree) D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+   5. bash.exe  pid 30548  ppid 39976  created +   54 ms  cpu    46.9 ms  rss    9.4 MB  threads  6  (not in the launcher subtree) D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+--- CPU time each process used between the two snapshots (2047 ms of wall time apart) ---
+  node.exe  pid 52436 : +15.6 ms  (0.76% of one core)
+  cmd.exe   pid 43508 : +0.0 ms  (0.00% of one core)
+  node.exe  pid 47292 : +0.0 ms  (0.00% of one core)
+  bash.exe  pid 43024 : +0.0 ms  (0.00% of one core)
+  bash.exe  pid 30548 : +0.0 ms  (0.00% of one core)
+--- stop: taskkill /F on pids [52436,43508,47292,43024,30548] at 4098 ms after tSpawn; launcher exit {"code":0,"signal":null,"afterSpawnMs":4540}; port 8765 closed again = true; left over: simulator processes = 0, "npm run simulate" processes = 0 ---
+--- inside the npm process ---
+  pid 47292, parent pid 43024, node 22.22.3
+  argv = ["C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe","C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js","run","simulate"]
+  execPath = C:\Users\bmwsh\AppData\Local\hermes\node\node.exe
+  execArgv = []   (the observer's --import arrives through NODE_OPTIONS and is not listed here)
+  cwd = D:\Programs\202612051657_web_based_configure_sw
+  timeOrigin = 2026-12-06T08:25:42.612Z = 484 ms after tSpawn; the observer's own code started 35.96 ms after process start
+  active resources when the observer started = []
+  PATH: 36 entries; first entry holding node.exe is #29; first entries = ["C:\\Users\\bmwsh\\.zcode\\preinstalled-tools\\production\\bin","C:\\Users\\bmwsh\\bin","D:\\ProgramFiles\\Git\\mingw64\\bin","D:\\ProgramFiles\\Git\\usr\\local\\bin","D:\\ProgramFiles\\Git\\usr\\bin","D:\\ProgramFiles\\Git\\usr\\bin","D:\\ProgramFiles\\Git\\mingw64\\bin"]
+  npm-related environment (0 keys):
+--- inside the simulator process ---
+  pid 52436, parent pid 43508, node 22.22.3
+  argv = ["C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe","D:\\Programs\\202612051657_web_based_configure_sw\\simulator\\index.mjs"]
+  execPath = C:\Users\bmwsh\AppData\Local\hermes\node\node.exe
+  execArgv = []   (the observer's --import arrives through NODE_OPTIONS and is not listed here)
+  cwd = D:\Programs\202612051657_web_based_configure_sw
+  timeOrigin = 2026-12-06T08:25:42.851Z = 723 ms after tSpawn; the observer's own code started 44.58 ms after process start
+  active resources when the observer started = []
+  PATH: 40 entries; first entry holding node.exe is #33; first entries = ["D:\\Programs\\202612051657_web_based_configure_sw\\node_modules\\.bin","D:\\Programs\\node_modules\\.bin","D:\\node_modules\\.bin","C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\node_modules\\@npmcli\\run-script\\lib\\node-gyp-bin","C:\\Users\\bmwsh\\.zcode\\preinstalled-tools\\production\\bin","C:\\Users\\bmwsh\\bin","D:\\ProgramFiles\\Git\\mingw64\\bin"]
+  npm-related environment (25 keys):
+    INIT_CWD="D:\\Programs\\202612051657_web_based_configure_sw"
+    NODE="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe"
+    npm_command="run-script"
+    npm_config_audit=""
+    npm_config_cache="C:\\Users\\bmwsh\\AppData\\Local\\npm-cache"
+    npm_config_fund=""
+    npm_config_global_prefix="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node"
+    npm_config_globalconfig="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\etc\\npmrc"
+    npm_config_init_module="C:\\Users\\bmwsh\\.npm-init.js"
+    npm_config_local_prefix="D:\\Programs\\202612051657_web_based_configure_sw"
+    npm_config_node_gyp="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\node_modules\\node-gyp\\bin\\node-gyp.js"
+    npm_config_noproxy=""
+    npm_config_npm_version="10.9.8"
+    npm_config_prefix="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node"
+    npm_config_registry="https://registry.npmmirror.com"
+    npm_config_user_agent="npm/10.9.8 node/v22.22.3 win32 x64 workspaces/false"
+    npm_config_userconfig="C:\\Users\\bmwsh\\.npmrc"
+    npm_execpath="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js"
+    npm_lifecycle_event="simulate"
+    npm_lifecycle_script="node simulator/index.mjs"
+    npm_node_execpath="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe"
+    npm_package_engines_node=">=20.19.0"
+    npm_package_json="D:\\Programs\\202612051657_web_based_configure_sw\\package.json"
+    npm_package_name="can-telemetry-demo"
+    npm_package_version="0.1.0"
+  resolve +46.05 ms  "file:///D:/Programs/202612051657_web_based_configure_sw/simulator/index.mjs" (imported by undefined) -> simulator/index.mjs [module]
+  resolve +47.05 ms  "node:http" (imported by simulator/index.mjs) -> node:http
+  resolve +47.11 ms  "node:os" (imported by simulator/index.mjs) -> node:os
+  resolve +49.36 ms  "ws" (imported by simulator/index.mjs) -> node_modules/ws/wrapper.mjs [module]
+  module resolves in total: 45; under node_modules/ws/: 20 (ESM-hooked imports only: require() calls inside ws are not visible); built-in modules reached: node:buffer, node:crypto, node:events, node:http, node:https, node:net, node:os, node:querystring, node:stream, node:tls, node:url, node:util, node:zlib
+  first setTimeout armed +102.28 ms after process start (delay 18 ms): top-level code had reached index.mjs:308; active resources then = ["Timeout","Timeout","Timeout"]
+  printed +129.89 ms after process start (853 ms after tSpawn): [simulator] CAN 信号模拟器已启动：50 Hz，驾驶循环 98 s   active resources = ["TCPServerWrap","Timeout","Timeout","Timeout","Timeout"]
+  printed +130.44 ms after process start (853 ms after tSpawn): [simulator]   本机   ws://localhost:8765/can   active resources = ["TCPServerWrap","Timeout","Timeout","Timeout","Timeout"]
+  printed +130.56 ms after process start (853 ms after tSpawn): [simulator]   局域网 ws://192.168.31.51:8765/can    状态页 http://192.168.31.51:8765/   active resources = ["TCPServerWrap","Timeout","Timeout","Timeout","Timeout"]
+  printed +130.6 ms after process start (854 ms after tSpawn): [simulator]   局域网 ws://172.23.192.1:8765/can    状态页 http://172.23.192.1:8765/   active resources = ["TCPServerWrap","Timeout","Timeout","Timeout","Timeout"]
+  resources +558.86 ms (500ms): ["TCPServerWrap","TCPSocketWrap","Timeout","Timeout","Timeout","Timeout","Timeout"]; simulator timers pending = 1
+  resources +1548.56 ms (1500ms): ["TCPServerWrap","TCPSocketWrap","Timeout","Timeout","Timeout","Timeout"]; simulator timers pending = 1
+  resources +2550.32 ms (2500ms): ["TCPServerWrap","TCPSocketWrap","Timeout","Timeout","Timeout"]; simulator timers pending = 1
+  setTimeout: armed 185 times, fired 184 times; requested delays (ms -> count) = {"1":8,"4":2,"5":15,"6":5,"7":17,"8":11,"9":11,"10":12,"11":6,"12":16,"13":13,"14":11,"15":14,"16":6,"17":17,"18":11,"19":10}
+  loop fired 184 times in 3504.43 ms = 52.22 per second; gaps between fires: min 14.45 ms, median 15.5 ms, p90 30.4 ms, max 32.04 ms
+  first 20 gaps = [16.64,15.51,30.53,15.03,14.8,29.87,15.18,15.38,30.58,15.32,15.54,30.05,14.99,15.2,29.87,15.58,15.96,14.59,30.61,15.49]
+
+
+=== cmd_hook: cmd.exe /d /s /c "npm run simulate" ===
+tSpawn = 2026-12-06T08:25:53.673Z (Date.now() right before the launcher was created); tracer pid 54916; launcher pid 49408; mode = npm via cmd.exe; hook = true
+before the run: simulator processes = 0, "npm run simulate" processes = 0
+ports watched = 8765; connect attempts until one answered = 3010
+port 8765 answers 544 ms after tSpawn (first successful TCP connect to 127.0.0.1)
+/status: service=CAN 信号模拟器, target_hz=50, frame.seq=4, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+--- snapshot 1: requested 911 ms after tSpawn, PowerShell took 1101 ms ---
+subtree of the launcher (pid 49408):
+    +- node.exe  pid 55236  ppid 49408  created +  175 ms  cpu   203.1 ms  rss   62.9 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate
+      +- cmd.exe   pid 52168  ppid 55236  created +  374 ms  cpu    15.6 ms  rss    7.9 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+        +- node.exe  pid 23280  ppid 52168  created +  404 ms  cpu   203.1 ms  rss   63.7 MB  threads 12  node  simulator/index.mjs
+chain, from the simulator's node.exe up to the tracer:
+   1. node.exe  pid 23280  ppid 52168  created +  404 ms  cpu   203.1 ms  rss   63.7 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 52168  ppid 55236  created +  374 ms  cpu    15.6 ms  rss    7.9 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 55236  ppid 49408  created +  175 ms  cpu   203.1 ms  rss   62.9 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate
+   4. cmd.exe   pid 49408  ppid 54916  created +    2 ms  cpu    31.2 ms  rss    8.9 MB  threads  4  (not in the launcher subtree) cmd.exe /d /s /c "npm run simulate"
+--- snapshot 2: requested 3009 ms after tSpawn, PowerShell took 1128 ms ---
+subtree of the launcher (pid 49408):
+    +- node.exe  pid 55236  ppid 49408  created +  175 ms  cpu   203.1 ms  rss   62.9 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate
+      +- cmd.exe   pid 52168  ppid 55236  created +  374 ms  cpu    15.6 ms  rss    7.9 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+        +- node.exe  pid 23280  ppid 52168  created +  404 ms  cpu   203.1 ms  rss   64.8 MB  threads 12  node  simulator/index.mjs
+chain, from the simulator's node.exe up to the tracer:
+   1. node.exe  pid 23280  ppid 52168  created +  404 ms  cpu   203.1 ms  rss   64.8 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 52168  ppid 55236  created +  374 ms  cpu    15.6 ms  rss    7.9 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 55236  ppid 49408  created +  175 ms  cpu   203.1 ms  rss   62.9 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate
+   4. cmd.exe   pid 49408  ppid 54916  created +    2 ms  cpu    31.2 ms  rss    8.9 MB  threads  4  (not in the launcher subtree) cmd.exe /d /s /c "npm run simulate"
+--- CPU time each process used between the two snapshots (2120 ms of wall time apart) ---
+  node.exe  pid 55236 : +0.0 ms  (0.00% of one core)
+  cmd.exe   pid 52168 : +0.0 ms  (0.00% of one core)
+  node.exe  pid 23280 : +0.0 ms  (0.00% of one core)
+  cmd.exe   pid 49408 : +0.0 ms  (0.00% of one core)
+--- stop: taskkill /F on pids [55236,52168,23280,49408] at 4138 ms after tSpawn; launcher exit {"code":1,"signal":null,"afterSpawnMs":4558}; port 8765 closed again = true; left over: simulator processes = 0, "npm run simulate" processes = 0 ---
+--- inside the npm process ---
+  pid 55236, parent pid 49408, node 22.22.3
+  argv = ["C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe","C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js","run","simulate"]
+  execPath = C:\Users\bmwsh\AppData\Local\hermes\node\node.exe
+  execArgv = []   (the observer's --import arrives through NODE_OPTIONS and is not listed here)
+  cwd = D:\Programs\202612051657_web_based_configure_sw
+  timeOrigin = 2026-12-06T08:25:53.865Z = 192 ms after tSpawn; the observer's own code started 46.95 ms after process start
+  active resources when the observer started = []
+  PATH: 36 entries; first entry holding node.exe is #29; first entries = ["C:\\Users\\bmwsh\\.zcode\\preinstalled-tools\\production\\bin","C:\\Users\\bmwsh\\bin","D:\\ProgramFiles\\Git\\mingw64\\bin","D:\\ProgramFiles\\Git\\usr\\local\\bin","D:\\ProgramFiles\\Git\\usr\\bin","D:\\ProgramFiles\\Git\\usr\\bin","D:\\ProgramFiles\\Git\\mingw64\\bin"]
+  npm-related environment (3 keys):
+    NPM_CLI_JS="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js"
+    NPM_PREFIX_JS="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\\\node_modules\\npm\\bin\\npm-prefix.js"
+    NPM_PREFIX_NPM_CLI_JS="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js"
+--- inside the simulator process ---
+  pid 23280, parent pid 52168, node 22.22.3
+  argv = ["C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe","D:\\Programs\\202612051657_web_based_configure_sw\\simulator\\index.mjs"]
+  execPath = C:\Users\bmwsh\AppData\Local\hermes\node\node.exe
+  execArgv = []   (the observer's --import arrives through NODE_OPTIONS and is not listed here)
+  cwd = D:\Programs\202612051657_web_based_configure_sw
+  timeOrigin = 2026-12-06T08:25:54.096Z = 424 ms after tSpawn; the observer's own code started 44.2 ms after process start
+  active resources when the observer started = []
+  PATH: 40 entries; first entry holding node.exe is #33; first entries = ["D:\\Programs\\202612051657_web_based_configure_sw\\node_modules\\.bin","D:\\Programs\\node_modules\\.bin","D:\\node_modules\\.bin","C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\node_modules\\@npmcli\\run-script\\lib\\node-gyp-bin","C:\\Users\\bmwsh\\.zcode\\preinstalled-tools\\production\\bin","C:\\Users\\bmwsh\\bin","D:\\ProgramFiles\\Git\\mingw64\\bin"]
+  npm-related environment (28 keys):
+    INIT_CWD="D:\\Programs\\202612051657_web_based_configure_sw"
+    NODE="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe"
+    NPM_CLI_JS="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js"
+    npm_command="run-script"
+    npm_config_audit=""
+    npm_config_cache="C:\\Users\\bmwsh\\AppData\\Local\\npm-cache"
+    npm_config_fund=""
+    npm_config_global_prefix="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node"
+    npm_config_globalconfig="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\etc\\npmrc"
+    npm_config_init_module="C:\\Users\\bmwsh\\.npm-init.js"
+    npm_config_local_prefix="D:\\Programs\\202612051657_web_based_configure_sw"
+    npm_config_node_gyp="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\node_modules\\node-gyp\\bin\\node-gyp.js"
+    npm_config_noproxy=""
+    npm_config_npm_version="10.9.8"
+    npm_config_prefix="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node"
+    npm_config_registry="https://registry.npmmirror.com"
+    npm_config_user_agent="npm/10.9.8 node/v22.22.3 win32 x64 workspaces/false"
+    npm_config_userconfig="C:\\Users\\bmwsh\\.npmrc"
+    npm_execpath="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js"
+    npm_lifecycle_event="simulate"
+    npm_lifecycle_script="node simulator/index.mjs"
+    npm_node_execpath="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe"
+    npm_package_engines_node=">=20.19.0"
+    npm_package_json="D:\\Programs\\202612051657_web_based_configure_sw\\package.json"
+    npm_package_name="can-telemetry-demo"
+    npm_package_version="0.1.0"
+    NPM_PREFIX_JS="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\\\node_modules\\npm\\bin\\npm-prefix.js"
+    NPM_PREFIX_NPM_CLI_JS="C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js"
+  resolve +45.88 ms  "file:///D:/Programs/202612051657_web_based_configure_sw/simulator/index.mjs" (imported by undefined) -> simulator/index.mjs [module]
+  resolve +46.96 ms  "node:http" (imported by simulator/index.mjs) -> node:http
+  resolve +47.04 ms  "node:os" (imported by simulator/index.mjs) -> node:os
+  resolve +49.17 ms  "ws" (imported by simulator/index.mjs) -> node_modules/ws/wrapper.mjs [module]
+  module resolves in total: 45; under node_modules/ws/: 20 (ESM-hooked imports only: require() calls inside ws are not visible); built-in modules reached: node:buffer, node:crypto, node:events, node:http, node:https, node:net, node:os, node:querystring, node:stream, node:tls, node:url, node:util, node:zlib
+  first setTimeout armed +101.16 ms after process start (delay 18 ms): top-level code had reached index.mjs:308; active resources then = ["Timeout","Timeout","Timeout"]
+  printed +129.3 ms after process start (553 ms after tSpawn): [simulator] CAN 信号模拟器已启动：50 Hz，驾驶循环 98 s   active resources = ["TCPServerWrap","Timeout","Timeout","Timeout","Timeout"]
+  printed +130.14 ms after process start (554 ms after tSpawn): [simulator]   本机   ws://localhost:8765/can   active resources = ["TCPServerWrap","Timeout","Timeout","Timeout","Timeout"]
+  printed +130.31 ms after process start (554 ms after tSpawn): [simulator]   局域网 ws://192.168.31.51:8765/can    状态页 http://192.168.31.51:8765/   active resources = ["TCPServerWrap","Timeout","Timeout","Timeout","Timeout"]
+  printed +130.39 ms after process start (554 ms after tSpawn): [simulator]   局域网 ws://172.23.192.1:8765/can    状态页 http://172.23.192.1:8765/   active resources = ["TCPServerWrap","Timeout","Timeout","Timeout","Timeout"]
+  resources +549.81 ms (500ms): ["TCPServerWrap","TCPSocketWrap","Timeout","Timeout","Timeout","Timeout","Timeout"]; simulator timers pending = 1
+  resources +1551.18 ms (1500ms): ["TCPServerWrap","TCPSocketWrap","Timeout","Timeout","Timeout","Timeout"]; simulator timers pending = 1
+  resources +2555.77 ms (2500ms): ["TCPServerWrap","TCPSocketWrap","Timeout","Timeout","Timeout"]; simulator timers pending = 1
+  setTimeout: armed 209 times, fired 208 times; requested delays (ms -> count) = {"1":11,"4":6,"5":8,"6":15,"7":14,"8":15,"9":13,"10":8,"11":13,"12":18,"13":10,"14":15,"15":11,"16":10,"17":19,"18":12,"19":11}
+  loop fired 208 times in 3920.53 ms = 52.8 per second; gaps between fires: min 8.48 ms, median 15.44 ms, p90 30.46 ms, max 31.88 ms
+  first 20 gaps = [8.48,14.79,9.53,20.74,15.48,31.53,15.37,14.88,29.63,14.61,15.56,30.38,15.04,15.62,30.94,14.35,14.75,31.18,14.76,15.2]
+
+

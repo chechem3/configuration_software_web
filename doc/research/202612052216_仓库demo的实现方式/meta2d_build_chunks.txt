@@ -1,0 +1,61 @@
+生产构建里引擎落在了哪些文件（2026-12-06 实测，vite 6.4.6）
+
+做法：用项目自己的 web/vite.config.ts 做一次与 npm run build 相同的构建，但带 source map，输出到系统临时目录（仓库的 web/dist 没有动）。
+第一部分按 chunk 列出 source map 里的源文件，第二部分按映射把压缩后代码的字符数分摊到引擎 / 依赖包 / 页面代码。
+
+chunk 与角色的对应（按入口文件里的 new Worker(new URL(...)) 顺序和各 chunk 含有的引擎目录核对；括号里是仓库 web/dist 里同名角色的文件和大小）：
+  index-BaXK4R93.js  入口：页面代码 + 引擎的主线程部分            （dist: index-BbqdQ2TR.js，419,773 字节）
+  index-BHSZbY2f.js  render 线程                                 （dist: index-Dgz3S8AU.js，145,995 字节）
+  index-D9AsayMx.js  calc 线程                                   （dist: index-g9zYnuDB.js，77,599 字节）
+  index-ICAkOGt2.js  hover 线程                                  （dist: index-BGq2dIzf.js，85,643 字节）
+  index-DhxTGQKE.js  utility 线程                                （dist: index-BTH9U5iR.js，446,051 字节）
+  export-CCrNPMSm.js 导出图片，用到才下载                        （dist: export-CMhNxFYn.js，12,767 字节）
+两次构建只差 source map（文件名哈希不同）：每个 chunk 比网页里的 web/dist 对应文件多 43 字节（末尾一行 //# sourceMappingURL=… 注释）。
+
+===== 第一部分：每个 chunk 的源文件 =====
+vite 6.4.6; build took 3380 ms; output written to C:\Users\bmwsh\AppData\Local\Temp\gsw_sim_trace_20261206\out\dist
+per output chunk (from the .js.map next to it):
+  export-CCrNPMSm.js  12.51 KB  2 source files: {"engine":2}
+      engine folders (files): {"diagrams/line":1,"utils/svg":1}
+  index-BaXK4R93.js  409.98 KB  82 source files: {"engine":69,"other dependency":4,"app":9}
+      engine folders (files): {"types/message.js":1,"types/state.js":1,"types/action.js":1,"types/rule.js":1,"component/dialog.js":1,"math/matrix.js":1,"math/val.js":1,"math/vector.js":1,"models/point":2,"utils/color.js":1,"utils/random.js":1,"utils/object.js":1,"utils/file.js":1,"utils/vars.js":1,"models/pen":6,"models/rect":2,"const/render.js":1,"const/options.js":1,"const/utility.js":1,"const/interaction.js":1,"meta2d-event.js":1,"const/keyEvent.js":1,"workers/utility":5,"workers/hover":1,"perf/probe.js":1,"meta2d-message.js":1,"meta2d-mouse.js":1,"meta2d-keyevent.js":1,"meta2d-service.js":1,"diagrams/line":3,"diagrams/base":19,"diagrams/index.js":1,"diagrams/initializer.js":1,"component/messageBox.js":1,"map/map.js":1,"utils/svg":1,"utils/theme.js":1,"meta2d.js":1}
+  index-BHSZbY2f.js  142.62 KB  45 source files: {"engine":43,"other dependency":2}
+      engine folders (files): {"types/message.js":1,"types/state.js":1,"types/action.js":1,"types/rule.js":1,"models/point":2,"utils/color.js":1,"utils/object.js":1,"models/pen":4,"models/rect":2,"const/options.js":1,"const/utility.js":1,"const/interaction.js":1,"diagrams/line":5,"diagrams/base":15,"diagrams/index.js":1,"workers/utility":3,"perf/probe.js":1,"workers/render":1}
+  index-D9AsayMx.js  75.82 KB  43 source files: {"engine":43}
+      engine folders (files): {"types/message.js":1,"types/state.js":1,"types/action.js":1,"types/rule.js":1,"models/point":2,"utils/color.js":1,"utils/object.js":1,"models/pen":4,"models/rect":2,"const/render.js":1,"const/options.js":1,"const/utility.js":1,"const/interaction.js":1,"diagrams/line":3,"diagrams/base":15,"diagrams/index.js":1,"workers/calc":4,"perf/probe.js":1,"perf/grid-report.js":1}
+  index-DhxTGQKE.js  435.64 KB  33 source files: {"engine":29,"other dependency":4}
+      engine folders (files): {"types/message.js":1,"types/state.js":1,"types/action.js":1,"types/rule.js":1,"utils/color.js":1,"utils/object.js":1,"utils/vars.js":1,"models/pen":3,"workers/utility":14,"const/utility.js":1,"models/point":1,"models/rect":1,"const/options.js":1,"const/interaction.js":1}
+  index-ICAkOGt2.js  83.68 KB  45 source files: {"engine":45}
+      engine folders (files): {"types/message.js":1,"types/state.js":1,"types/action.js":1,"types/rule.js":1,"models/point":2,"utils/color.js":1,"utils/random.js":1,"utils/object.js":1,"models/pen":5,"models/rect":2,"const/render.js":1,"const/options.js":1,"const/utility.js":1,"const/interaction.js":1,"diagrams/line":4,"diagrams/base":15,"diagrams/index.js":1,"workers/utility":2,"workers/hover":2,"perf/probe.js":1}
+6 JS chunks together: 1160.24 KB (the entry chunk holds the page code and the engine's main-thread part)
+engine .js files on disk: 117; of these in the bundle: 91
+not in any chunk (26): index.js, src/component/index.js, src/const/index.js, src/diagrams/line/index.js, src/map/index.js, src/math/index.js, src/models/index.js, src/models/pen/index.js, src/models/pen/pen.js, src/models/point/index.js, src/models/point/point.js, src/models/rect/index.js, src/models/rect/rect.js, src/perf/types.js, src/types/data.js, src/types/index.js, src/types/options.js, src/types/theme.js, src/utils/index.js, src/utils/lineCross.js, src/workers/calc/index.js, src/workers/hover/index.js, src/workers/index.js, src/workers/render/index.js, src/workers/utility/communications/index.js, src/workers/utility/index.js
+other dependency packages in the chunks (files): {"@lvcabral/upng":3,"@zumer/snapdom":1,"fflate":3,"gifwarp":1,"mitt":1,"mqtt":1}
+index.html script tags: <script type="module" crossorigin src="/assets/index-BaXK4R93.js"> | <script>
+
+
+===== 第二部分：每个 chunk 的代码构成 =====
+export-CCrNPMSm.js (12.42 KB of code)
+    engine       100.0 %  (12.13 KB)
+index-BHSZbY2f.js (142.33 KB of code)
+    engine        64.8 %  (92.17 KB)
+    dependency fflate  22.7 %  (32.30 KB)
+    dependency @lvcabral/upng  12.5 %  (17.79 KB)
+index-BaXK4R93.js (408.17 KB of code)  <- entry chunk
+    engine        64.7 %  (262.69 KB)
+    dependency @zumer/snapdom  18.6 %  (75.70 KB)
+    dependency fflate   8.0 %  (32.42 KB)
+    dependency @lvcabral/upng   4.4 %  (17.83 KB)
+    app            4.2 %  (17.25 KB)
+    dependency mitt   0.1 %  (0.29 KB)
+index-D9AsayMx.js (75.77 KB of code)
+    engine       100.0 %  (75.70 KB)
+index-DhxTGQKE.js (434.83 KB of code)
+    dependency mqtt  77.3 %  (336.16 KB)
+    engine         9.0 %  (38.94 KB)
+    dependency fflate   7.7 %  (33.36 KB)
+    dependency @lvcabral/upng   4.1 %  (17.69 KB)
+    dependency gifwarp   2.0 %  (8.60 KB)
+index-ICAkOGt2.js (83.54 KB of code)
+    engine       100.0 %  (83.48 KB)
+

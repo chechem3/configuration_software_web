@@ -1,0 +1,23 @@
+ES 模块的两个小实验（2026-12-06，Node v22.22.3，文件在附件 tools/startup_experiments/ 下）
+
+===== 1. import 的模块先于 import 它的文件执行 =====
+$ node main.mjs        （main.mjs: import ./a.mjs; import ./b.mjs; console.log(...)）
+a.mjs evaluated
+b.mjs evaluated
+main.mjs body runs last
+
+
+===== 2. 同一段文本，只改扩展名和最近的 package.json =====
+node v22.22.3: every file below has the same text (a shebang line, one ESM import, one console.log)
+cases/no-package_json/x.mjs        nearest package.json: (no package.json)                            exit 0  ran as an ES module: x.mjs
+cases/no-package_json/x.js         nearest package.json: (no package.json)                            exit 0  ran as an ES module: x.js
+cases/type-commonjs/x.js           nearest package.json: {"name":"c","private":true,"type":"commonjs"} exit 1  (node:49896) Warning: Failed to load the ES module: C:\Users\bmwsh\AppData\Local\Temp\gsw_sim_trace_20261206\mjs_js\cases\type-commonjs\x.js. Make sur
+cases/type-commonjs/x.mjs          nearest package.json: {"name":"c","private":true,"type":"commonjs"} exit 0  ran as an ES module: x.mjs
+cases/type-module/x.js             nearest package.json: {"name":"m","private":true,"type":"module"}  exit 0  ran as an ES module: x.js
+cases/type-module/x.mjs            nearest package.json: {"name":"m","private":true,"type":"module"}  exit 0  ran as an ES module: x.mjs
+cases/type-module/x.cjs            nearest package.json: {"name":"m","private":true,"type":"module"}  exit 1  (node:39548) Warning: Failed to load the ES module: C:\Users\bmwsh\AppData\Local\Temp\gsw_sim_trace_20261206\mjs_js\cases\type-module\x.cjs. Make sure
+
+
+读法：.mjs 在三种 package.json 下都按 ES 模块执行；.js 取决于最近的 package.json 的 "type"（没有 "type" 或为 "commonjs" 时按 CommonJS，
+写 import 语句会失败；完全没有 package.json 时，Node 22.7 起靠语法探测认成 ES 模块）；.cjs 一律按 CommonJS，写 import 语句同样失败。
+每个文件第一行都是 #!/usr/bin/env node，执行不受影响。

@@ -1,0 +1,19 @@
+request log: 59 requests, 1382382 bytes (load_requests.jsonl, measured 2026-12-05 with a static server + headless Edge)
+requests written as an absolute URL (http:// or https://): 0
+  /assets/*      6 requests   1176730 bytes
+  /pens/*       52 requests    203736 bytes
+  /              1 requests      1916 bytes
+
+strings that look like URLs inside web/dist (index.html, assets/*.js, assets/*.css):
+   8x http://www.w3.org/2000/svg   in export-CMhNxFYn.js, index-BbqdQ2TR.js
+   5x http://localhost/   in index-BbqdQ2TR.js
+   2x http://www.w3.org/1999/xhtml   in index-BbqdQ2TR.js
+   2x https://feross.org/opensource   in index-BTH9U5iR.js
+   1x http://www.w3.org/1999/xlink   in index-BbqdQ2TR.js
+   1x https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE   in index-BTH9U5iR.js
+
+first context of each non-namespace URL:
+  https://feross.org/opensource: … (*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> *) safe-buffer/index.js: (*…
+  https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE: …opyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *) */function Fp(e,i){const{connect…
+
+web/dist total: 1191413 bytes in index.html + assets; built 2026-12-05T14:14:01.098Z

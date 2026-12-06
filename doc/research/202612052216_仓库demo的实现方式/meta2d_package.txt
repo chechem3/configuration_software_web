@@ -1,0 +1,39 @@
+checked at 2026-12-06T08:41:33.083Z
+--- declaration ---
+web/package.json: "@meta2d/core": "2.0.1"
+.npmrc: registry=https://registry.npmmirror.com | fund=false | audit=false
+npm config get registry: https://registry.npmmirror.com
+npm config get cache: C:\Users\bmwsh\AppData\Local\npm-cache
+package-lock.json entry: version 2.0.1, resolved https://registry.npmmirror.com/@meta2d/core/-/core-2.0.1.tgz
+  integrity sha512-/Q0NboM1Ef4dtKqr6/7L0pfvE2ySEEQMXK0/DzAoC+fc9SQQp6HuKyxhgqmtNk/bQz+Iw/nKNW5Qr924C8uOQw==
+  dependencies {"@lvcabral/upng":"^2.3.0","@zumer/snapdom":"^1.9.14","gifwarp":"^0.1.1","mitt":"^3.0.1","mqtt":"^5.14.1"}
+lock: lockfileVersion 3; workspace entries 2; third-party packages 115; hosts of their "resolved" URLs {"registry.npmmirror.com":115}; 2 entries without a "resolved" URL
+--- registry metadata ---
+registry.npmmirror.com: tarball https://registry.npmmirror.com/@meta2d/core/-/core-2.0.1.tgz
+  integrity sha512-/Q0NboM1Ef4dtKqr6/7L0pfvE2ySEEQMXK0/DzAoC+fc9SQQp6HuKyxhgqmtNk/bQz+Iw/nKNW5Qr924C8uOQw==
+  shasum 1c1e91d81d09cd06bb628775205796434f4ec54f; tarball size 553670 bytes; unpacked 2599921 bytes; fileCount 352
+  gitHead 4b9db64d7660525e63b141d1cca9ae549274db8a; _npmVersion 11.19.0; _npmUser GitHub Actions (trusted publisher via GitHub OIDC); published to s3://npm-registry-packages-npm-production
+registry.npmjs.org: tarball https://registry.npmjs.org/@meta2d/core/-/core-2.0.1.tgz
+  integrity sha512-/Q0NboM1Ef4dtKqr6/7L0pfvE2ySEEQMXK0/DzAoC+fc9SQQp6HuKyxhgqmtNk/bQz+Iw/nKNW5Qr924C8uOQw==
+  shasum 1c1e91d81d09cd06bb628775205796434f4ec54f; tarball size not listed bytes; unpacked 2599921 bytes; fileCount 352
+  gitHead 4b9db64d7660525e63b141d1cca9ae549274db8a; _npmVersion 11.19.0; _npmUser GitHub Actions (trusted publisher via GitHub OIDC); published to s3://npm-registry-packages-npm-production
+same integrity in lock, mirror and official registry: true
+--- the tarball itself ---
+downloaded 553670 bytes from https://registry.npmmirror.com/@meta2d/core/-/core-2.0.1.tgz into C:\Users\bmwsh\AppData\Local\Temp\gsw_sim_trace_20261206\final\tarball_1796546494534
+computed sha512 sha512-/Q0NboM1Ef4dtKqr6/7L0pfvE2ySEEQMXK0/DzAoC+fc9SQQp6HuKyxhgqmtNk/bQz+Iw/nKNW5Qr924C8uOQw==
+computed sha1   1c1e91d81d09cd06bb628775205796434f4ec54f
+matches lock / mirror / official: sha512 true, sha1 true
+entries in the tarball: 352
+--- installed copy ---
+folder D:\Programs\202612051657_web_based_configure_sw\node_modules\@meta2d\core; package.json: name @meta2d/core, version 2.0.1, description "The core of Meta2d.js", main index.js, types index.d.ts, license MIT, repository git+https://github.com/le5le-com/meta2d.js.git
+files on disk: 352 ({".d.ts":117,".js":117,".js.map":117,"package.json":1}), 2599921 bytes in total
+installed version equals lock and registry: true
+src/meta2d.js.map: sources[0] = ../../../packages/core/src/meta2d.ts, sourcesContent absent (the TypeScript sources are not in the package)
+installed beside it (direct dependencies of the engine, as resolved in the lock): @lvcabral/upng@2.4.0, @zumer/snapdom@1.9.14, gifwarp@0.1.1, mitt@3.0.1, mqtt@5.17.0
+web/node_modules contains: .vite (the package itself is hoisted to the root node_modules)
+--- npm download cache (read-only lookup) ---
+cache folder from npm config; index entries mentioning the package:
+  https://cdn.npmmirror.com/packages/%40meta2d/core/2.0.1/core-2.0.1.tgz
+  https://registry.npmjs.org/@meta2d%2fcore
+  https://registry.npmmirror.com/@meta2d%2fcore
+  tarball cache record: integrity sha512-/Q0NboM1Ef4dtKqr6/7L0pfvE2ySEEQMXK0/DzAoC+fc9SQQp6HuKyxhgqmtNk/bQz+Iw/nKNW5Qr924C8uOQw==; fetched at 2026-12-03T14:11:06.831Z; 553670 bytes; response url https://cdn.npmmirror.com/packages/%40meta2d/core/2.0.1/core-2.0.1.tgz

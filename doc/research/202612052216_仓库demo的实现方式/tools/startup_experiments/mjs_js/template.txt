@@ -1,0 +1,5 @@
+#!/usr/bin/env node
+// Same text in every file of this folder tree: one ESM import and one console.log.
+// What differs is only the file extension and the nearest package.json.
+import os from 'node:os';
+console.log(`ran as an ES module: ${import.meta.url.split('/').pop()}`);

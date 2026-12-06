@@ -1,0 +1,18 @@
+开发模式（npm run dev）下浏览器要取的模块（2026-12-06 实测，vite 6.4.6）
+
+vite 6.4.6 dev server started from the project's own vite.config.ts, cache redirected to C:\Users\bmwsh\AppData\Local\Temp\gsw_sim_trace_20261206\out\vite-cache, listening on 127.0.0.1:5173
+modules the browser requests for the entry page, the Vite client and the 4 engine workers: 132, 1829.67 KB of transformed code (as served, uncompressed)
+  engine source file            112 modules    1126.46 KB
+  dependency, not pre-bundled     5 modules     526.63 KB   packages: @zumer/snapdom, gifwarp, mitt, mqtt, vite
+  pre-bundled dependency          1 modules     116.43 KB   packages: @meta2d_core___@lvcabral_upng
+  Vite dev client                 1 modules      31.64 KB   packages: ?
+  app source (/src/**)            9 modules      27.45 KB
+  engine worker entry             4 modules       1.06 KB
+engine: 116 modules from the package are requested one by one ({".js":115,"package.json":1}; the package ships 117 .js files), e.g. /@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/index.js
+worker entries as the browser asks for them: /@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/render/index.js?worker_file&type=module  |  /@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/calc/index.js?worker_file&type=module  |  /@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/hover/index.js?worker_file&type=module  |  /@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/index.js?worker_file&type=module
+modules that failed to transform: 0
+pre-bundled dependency files in the dev cache: @meta2d_core___@lvcabral_upng.js
+index.html as served over HTTP (1573 bytes): <script type="module" src="/@vite/client"> | <script type="module" src="/src/main.ts">
+style sheet request: /src/style.css -> HTTP 200 (2421 bytes as served)
+not in this count: the 13 /pens/ files (loaded by dynamic import with a variable URL, served raw by the plugin in vite.config.ts) and the HMR websocket
+

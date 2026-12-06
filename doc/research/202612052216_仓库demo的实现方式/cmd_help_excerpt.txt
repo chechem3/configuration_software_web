@@ -1,0 +1,7 @@
+cmd.exe 自带帮助里与本次有关的三个开关（2026-12-06 在本机执行 help cmd，原文节选）
+
+/C      Carries out the command specified by string and then terminates
+/S      Modifies the treatment of string after /C or /K (see below)
+/D      Disable execution of AutoRun commands from registry (see below)
+
+取法：cmd.exe /d /c "chcp 437 >NUL & help cmd"，从输出里按行首的开关名挑出这三行，没有改写。

@@ -1,0 +1,81 @@
+{
+  "label": "direct_2",
+  "mode": "direct node",
+  "cmdline": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe simulator/index.mjs",
+  "hook": false,
+  "tracerPid": 45156,
+  "launcherPid": 26064,
+  "tSpawnIso": "2026-12-06T08:24:42.590Z",
+  "portOpenAfterMs": 119,
+  "pollAttempts": 562,
+  "port": 8765,
+  "status": {
+    "service": "CAN 信号模拟器",
+    "target_hz": 50,
+    "endpoint": {
+      "http": "http://<本机IP>:8765/",
+      "websocket": "ws://<本机IP>:8765/can"
+    },
+    "frame_seq": 3,
+    "uptime_s": 0
+  },
+  "snapshot1": {
+    "requestedAfterSpawnMs": 906,
+    "doneAfterSpawnMs": 1833,
+    "capturedMs": 1796545484366,
+    "subtree": [],
+    "chain": [
+      {
+        "kind": "chain",
+        "depth": 0,
+        "name": "node.exe",
+        "pid": 26064,
+        "ppid": 45156,
+        "createdMs": 1796545482592,
+        "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe D:\\Programs\\202612051657_web_based_configure_sw\\simulator\\index.mjs",
+        "cpuMs": 156.2,
+        "rssMb": 62.8,
+        "threads": 12
+      }
+    ],
+    "powershellMs": 927
+  },
+  "snapshot2": {
+    "requestedAfterSpawnMs": 3004,
+    "doneAfterSpawnMs": 3897,
+    "capturedMs": 1796545486424,
+    "subtree": [],
+    "chain": [
+      {
+        "kind": "chain",
+        "depth": 0,
+        "name": "node.exe",
+        "pid": 26064,
+        "ppid": 45156,
+        "createdMs": 1796545482592,
+        "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe D:\\Programs\\202612051657_web_based_configure_sw\\simulator\\index.mjs",
+        "cpuMs": 156.2,
+        "rssMb": 63.3,
+        "threads": 12
+      }
+    ],
+    "powershellMs": 893
+  },
+  "stop": {
+    "afterSpawnMs": 3897,
+    "pids": [
+      26064
+    ],
+    "exit": {
+      "code": 1,
+      "signal": null,
+      "afterSpawnMs": 4205
+    },
+    "portClosed": true,
+    "leftover": {
+      "simulators": 0,
+      "npmRunSimulate": 0,
+      "powershellMs": 775
+    }
+  }
+}

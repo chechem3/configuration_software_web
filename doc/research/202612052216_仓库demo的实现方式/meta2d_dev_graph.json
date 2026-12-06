@@ -1,0 +1,579 @@
+{
+  "total": {
+    "modules": 132,
+    "bytes": 1873586
+  },
+  "by": {
+    "app source (/src/**)": {
+      "modules": 9,
+      "bytes": 28107,
+      "packages": []
+    },
+    "Vite dev client": {
+      "modules": 1,
+      "bytes": 32398,
+      "packages": [
+        "?"
+      ]
+    },
+    "engine source file": {
+      "modules": 112,
+      "bytes": 1153497,
+      "packages": []
+    },
+    "dependency, not pre-bundled": {
+      "modules": 5,
+      "bytes": 539274,
+      "packages": [
+        "vite",
+        "mitt",
+        "@zumer/snapdom",
+        "gifwarp",
+        "mqtt"
+      ]
+    },
+    "engine worker entry": {
+      "modules": 4,
+      "bytes": 1082,
+      "packages": []
+    },
+    "pre-bundled dependency": {
+      "modules": 1,
+      "bytes": 119228,
+      "packages": [
+        "@meta2d_core___@lvcabral_upng"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "url": "/src/main.ts",
+      "bytes": 9084
+    },
+    {
+      "url": "/@vite/client",
+      "bytes": 32398
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/index.js",
+      "bytes": 1180,
+      "imports": 9
+    },
+    {
+      "url": "/src/theme.ts",
+      "bytes": 965
+    },
+    {
+      "url": "/src/signals.ts",
+      "bytes": 709
+    },
+    {
+      "url": "/src/views/chrome.ts",
+      "bytes": 3775
+    },
+    {
+      "url": "/src/pens.ts",
+      "bytes": 3363
+    },
+    {
+      "url": "/src/views/cockpit.ts",
+      "bytes": 3709
+    },
+    {
+      "url": "/src/views/wheels.ts",
+      "bytes": 1736
+    },
+    {
+      "url": "/src/views/trends.ts",
+      "bytes": 1755
+    },
+    {
+      "url": "/src/views/gg.ts",
+      "bytes": 3011
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/vite/dist/client/env.mjs",
+      "bytes": 634
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/meta2d.js",
+      "bytes": 157091
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/index.js",
+      "bytes": 429
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/types/index.js",
+      "bytes": 918
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/const/index.js",
+      "bytes": 548
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/initializer.js",
+      "bytes": 397
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/index.js",
+      "bytes": 793
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/map/index.js",
+      "bytes": 155
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/elements.js",
+      "bytes": 726
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/perf/types.js",
+      "bytes": 159
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/render/index.js?worker_file&type=module",
+      "bytes": 271
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/calc/index.js?worker_file&type=module",
+      "bytes": 269
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/hover/index.js?worker_file&type=module",
+      "bytes": 270
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/index.js?worker_file&type=module",
+      "bytes": 272
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/package.json",
+      "bytes": 1148
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/meta2d-event.js",
+      "bytes": 15039
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/meta2d-keyevent.js",
+      "bytes": 30745
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/meta2d-message.js",
+      "bytes": 49886
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/perf/probe.js",
+      "bytes": 6228
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/meta2d-mouse.js",
+      "bytes": 83458
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/meta2d-service.js",
+      "bytes": 3570
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/svg.js",
+      "bytes": 2958
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/index.js",
+      "bytes": 231
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/index.js",
+      "bytes": 6944
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/mitt/dist/mitt.mjs",
+      "bytes": 349
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@zumer/snapdom/dist/snapdom.mjs",
+      "bytes": 145787
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/component/messageBox.js",
+      "bytes": 6230
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/svg/registry.js",
+      "bytes": 590
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/theme.js",
+      "bytes": 11459
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/fonts.js",
+      "bytes": 5754
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/iconfont.js",
+      "bytes": 4978
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/collaborate.js",
+      "bytes": 19926
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/svg/export.js",
+      "bytes": 20303
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/point/index.js",
+      "bytes": 434
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/rect/index.js",
+      "bytes": 430
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/pen/index.js",
+      "bytes": 1082
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/types/message.js",
+      "bytes": 4840
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/types/state.js",
+      "bytes": 3420
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/types/data.js",
+      "bytes": 43
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/types/options.js",
+      "bytes": 46
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/types/action.js",
+      "bytes": 272
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/types/rule.js",
+      "bytes": 213
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/types/theme.js",
+      "bytes": 44
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/const/render.js",
+      "bytes": 635
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/const/options.js",
+      "bytes": 1669
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/const/utility.js",
+      "bytes": 878
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/const/interaction.js",
+      "bytes": 2179
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/color.js",
+      "bytes": 6175
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/random.js",
+      "bytes": 340
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/object.js",
+      "bytes": 2223
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/file.js",
+      "bytes": 1148
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/vars.js",
+      "bytes": 2315
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/utils/lineCross.js",
+      "bytes": 9845
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/map/map.js",
+      "bytes": 14767
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/iframe.js",
+      "bytes": 10421
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/le5le-meta2d.js",
+      "bytes": 7118
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/video.js",
+      "bytes": 7561
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/render/worker.js",
+      "bytes": 154011
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/calc/worker.js",
+      "bytes": 37263
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/hover/worker.js",
+      "bytes": 68457
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/worker.js",
+      "bytes": 4808
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/component/dialog.js",
+      "bytes": 10037
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/math/index.js",
+      "bytes": 408
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/const/keyEvent.js",
+      "bytes": 640
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/image.js",
+      "bytes": 6110
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/hover/const.js",
+      "bytes": 301
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/line/index.js",
+      "bytes": 300
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/rectangle.js",
+      "bytes": 3053
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/arrow.js",
+      "bytes": 2404
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/circle.js",
+      "bytes": 1464
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/cloud.js",
+      "bytes": 819
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/diamond.js",
+      "bytes": 547
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/file.js",
+      "bytes": 681
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/hexagon.js",
+      "bytes": 642
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/message.js",
+      "bytes": 659
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/pentagon.js",
+      "bytes": 954
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/people.js",
+      "bytes": 1026
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/triangle.js",
+      "bytes": 851
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/pentagram.js",
+      "bytes": 1307
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/cube.js",
+      "bytes": 1552
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/base/svgPath.js",
+      "bytes": 871
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/line/gradient.js",
+      "bytes": 9173
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/pen/handle.js",
+      "bytes": 979
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/point/const.js",
+      "bytes": 834
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/point/point.js",
+      "bytes": 44
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/point/service.js",
+      "bytes": 36422
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/rect/types.js",
+      "bytes": 390
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/rect/rect.js",
+      "bytes": 43
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/rect/service.js",
+      "bytes": 18053
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/pen/types.js",
+      "bytes": 2714
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/pen/const.js",
+      "bytes": 6016
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/pen/pen.js",
+      "bytes": 42
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/pen/line.js",
+      "bytes": 18344
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/pen/service.js",
+      "bytes": 48367
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/pen/smooth.js",
+      "bytes": 4825
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/models/pen/layer.js",
+      "bytes": 14574
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/line/animate.js",
+      "bytes": 9162
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/calc/animate.js",
+      "bytes": 30409
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/calc/pick.js",
+      "bytes": 51880
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/calc/vars.js",
+      "bytes": 541
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/perf/grid-report.js",
+      "bytes": 11273
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/background.js",
+      "bytes": 5360
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/communications/index.js",
+      "bytes": 183
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/communications/mock.js",
+      "bytes": 4940
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/rule.js",
+      "bytes": 3616
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/communications/iot.js",
+      "bytes": 16820
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/communications/sql.js",
+      "bytes": 6490
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/math/matrix.js",
+      "bytes": 3228
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/math/val.js",
+      "bytes": 3427
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/math/vector.js",
+      "bytes": 3701
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/gifwarp/dist/index.js",
+      "bytes": 46444
+    },
+    {
+      "url": "/@fs/C:/Users/bmwsh/AppData/Local/Temp/gsw_sim_trace_20261206/out/vite-cache/deps/@meta2d_core___@lvcabral_upng.js",
+      "bytes": 119228
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/line/line.js",
+      "bytes": 1706
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/line/curve.js",
+      "bytes": 1915
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/diagrams/line/arrow.js",
+      "bytes": 4500
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/communications/core.js",
+      "bytes": 15086
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/mqtt/dist/mqtt.esm.js",
+      "bytes": 346060
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/communications/http.js",
+      "bytes": 3586
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/communications/websocket.js",
+      "bytes": 2663
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/communications/mqtt.js",
+      "bytes": 2135
+    },
+    {
+      "url": "/@fs/D:/Programs/202612051657_web_based_configure_sw/node_modules/@meta2d/core/src/workers/utility/communications/sse.js",
+      "bytes": 950
+    }
+  ]
+}

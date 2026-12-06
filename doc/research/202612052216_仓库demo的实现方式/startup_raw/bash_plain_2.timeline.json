@@ -1,0 +1,181 @@
+{
+  "label": "bash_plain_2",
+  "mode": "npm via bash (Git Bash)",
+  "cmdline": "bash -c \"npm run simulate\"",
+  "hook": false,
+  "tracerPid": 48060,
+  "launcherPid": 52116,
+  "tSpawnIso": "2026-12-06T08:24:20.153Z",
+  "portOpenAfterMs": 743,
+  "pollAttempts": 4511,
+  "port": 8765,
+  "status": {
+    "service": "CAN 信号模拟器",
+    "target_hz": 50,
+    "endpoint": {
+      "http": "http://<本机IP>:8765/",
+      "websocket": "ws://<本机IP>:8765/can"
+    },
+    "frame_seq": 3,
+    "uptime_s": 0
+  },
+  "snapshot1": {
+    "requestedAfterSpawnMs": 908,
+    "doneAfterSpawnMs": 1925,
+    "capturedMs": 1796545462023,
+    "subtree": [],
+    "chain": [
+      {
+        "kind": "chain",
+        "depth": 0,
+        "name": "node.exe",
+        "pid": 47460,
+        "ppid": 50768,
+        "createdMs": 1796545460779,
+        "cmd": "node  simulator/index.mjs",
+        "cpuMs": 140.6,
+        "rssMb": 62.8,
+        "threads": 12
+      },
+      {
+        "kind": "chain",
+        "depth": 1,
+        "name": "cmd.exe",
+        "pid": 50768,
+        "ppid": 14104,
+        "createdMs": 1796545460752,
+        "cmd": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c node simulator/index.mjs",
+        "cpuMs": 15.6,
+        "rssMb": 8.1,
+        "threads": 4
+      },
+      {
+        "kind": "chain",
+        "depth": 2,
+        "name": "node.exe",
+        "pid": 14104,
+        "ppid": 47440,
+        "createdMs": 1796545460558,
+        "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node/node_modules/npm/bin/npm-cli.js run simulate",
+        "cpuMs": 187.5,
+        "rssMb": 62.3,
+        "threads": 17
+      },
+      {
+        "kind": "chain",
+        "depth": 3,
+        "name": "bash.exe",
+        "pid": 47440,
+        "ppid": 43764,
+        "createdMs": 1796545460544,
+        "cmd": "D:\\ProgramFiles\\Git\\usr\\bin\\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate",
+        "cpuMs": 15.6,
+        "rssMb": 8,
+        "threads": 5
+      },
+      {
+        "kind": "chain",
+        "depth": 4,
+        "name": "bash.exe",
+        "pid": 43764,
+        "ppid": 46736,
+        "createdMs": 1796545460209,
+        "cmd": "D:\\ProgramFiles\\Git\\usr\\bin\\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate",
+        "cpuMs": 31.2,
+        "rssMb": 9.3,
+        "threads": 6
+      }
+    ],
+    "powershellMs": 1017
+  },
+  "snapshot2": {
+    "requestedAfterSpawnMs": 3008,
+    "doneAfterSpawnMs": 3952,
+    "capturedMs": 1796545464055,
+    "subtree": [],
+    "chain": [
+      {
+        "kind": "chain",
+        "depth": 0,
+        "name": "node.exe",
+        "pid": 47460,
+        "ppid": 50768,
+        "createdMs": 1796545460779,
+        "cmd": "node  simulator/index.mjs",
+        "cpuMs": 140.6,
+        "rssMb": 63.2,
+        "threads": 12
+      },
+      {
+        "kind": "chain",
+        "depth": 1,
+        "name": "cmd.exe",
+        "pid": 50768,
+        "ppid": 14104,
+        "createdMs": 1796545460752,
+        "cmd": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c node simulator/index.mjs",
+        "cpuMs": 15.6,
+        "rssMb": 8.1,
+        "threads": 4
+      },
+      {
+        "kind": "chain",
+        "depth": 2,
+        "name": "node.exe",
+        "pid": 14104,
+        "ppid": 47440,
+        "createdMs": 1796545460558,
+        "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node/node_modules/npm/bin/npm-cli.js run simulate",
+        "cpuMs": 187.5,
+        "rssMb": 62.3,
+        "threads": 17
+      },
+      {
+        "kind": "chain",
+        "depth": 3,
+        "name": "bash.exe",
+        "pid": 47440,
+        "ppid": 43764,
+        "createdMs": 1796545460544,
+        "cmd": "D:\\ProgramFiles\\Git\\usr\\bin\\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate",
+        "cpuMs": 15.6,
+        "rssMb": 8,
+        "threads": 5
+      },
+      {
+        "kind": "chain",
+        "depth": 4,
+        "name": "bash.exe",
+        "pid": 43764,
+        "ppid": 46736,
+        "createdMs": 1796545460209,
+        "cmd": "D:\\ProgramFiles\\Git\\usr\\bin\\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate",
+        "cpuMs": 31.2,
+        "rssMb": 9.3,
+        "threads": 6
+      }
+    ],
+    "powershellMs": 944
+  },
+  "stop": {
+    "afterSpawnMs": 3952,
+    "pids": [
+      47460,
+      50768,
+      14104,
+      47440,
+      43764
+    ],
+    "exit": {
+      "code": 0,
+      "signal": null,
+      "afterSpawnMs": 4281
+    },
+    "portClosed": true,
+    "leftover": {
+      "simulators": 0,
+      "npmRunSimulate": 0,
+      "powershellMs": 837
+    }
+  }
+}

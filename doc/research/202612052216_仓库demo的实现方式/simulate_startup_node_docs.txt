@@ -1,0 +1,256 @@
+Node.js 文档摘录（原文为英文，逐字拷贝；行号是 nodejs.org 上 markdown 源文件的行号）
+来源：https://nodejs.org/docs/latest-v22.x/api/packages.md 与 https://nodejs.org/docs/latest-v22.x/api/process.md
+访问日期：2026-12-06；访问时 latest-v22.x 页面的版本是 v22.23.1；本机 Node 是 v22.22.3
+取回方式：curl -L 下载 markdown 源文件，按下述行号摘录，没有改写
+
+===== packages.md:56-154  Determining module system（哪种文件按 ES 模块、哪种按 CommonJS 处理；语法探测） =====
+   56  ## Determining module system
+   57  
+   58  ### Introduction
+   59  
+   60  Node.js will treat the following as [ES modules][] when passed to `node` as the
+   61  initial input, or when referenced by `import` statements or `import()`
+   62  expressions:
+   63  
+   64  * Files with an `.mjs` extension.
+   65  
+   66  * Files with a `.js` extension when the nearest parent `package.json` file
+   67    contains a top-level [`"type"`][] field with a value of `"module"`.
+   68  
+   69  * Strings passed in as an argument to `--eval`, or piped to `node` via `STDIN`,
+   70    with the flag `--input-type=module`.
+   71  
+   72  * Code containing syntax only successfully parsed as [ES modules][], such as
+   73    `import` or `export` statements or `import.meta`, with no explicit marker of
+   74    how it should be interpreted. Explicit markers are `.mjs` or `.cjs`
+   75    extensions, `package.json` `"type"` fields with either `"module"` or
+   76    `"commonjs"` values, or `--input-type` or `--experimental-default-type` flags.
+   77    Dynamic `import()` expressions are supported in either CommonJS or ES modules
+   78    and would not force a file to be treated as an ES module. See
+   79    [Syntax detection][].
+   80  
+   81  Node.js will treat the following as [CommonJS][] when passed to `node` as the
+   82  initial input, or when referenced by `import` statements or `import()`
+   83  expressions:
+   84  
+   85  * Files with a `.cjs` extension.
+   86  
+   87  * Files with a `.js` extension when the nearest parent `package.json` file
+   88    contains a top-level field [`"type"`][] with a value of `"commonjs"`.
+   89  
+   90  * Strings passed in as an argument to `--eval` or `--print`, or piped to `node`
+   91    via `STDIN`, with the flag `--input-type=commonjs`.
+   92  
+   93  Aside from these explicit cases, there are other cases where Node.js defaults to
+   94  one module system or the other based on the value of the
+   95  [`--experimental-default-type`][] flag:
+   96  
+   97  * Files ending in `.js` or with no extension, if there is no `package.json` file
+   98    present in the same folder or any parent folder.
+   99  
+  100  * Files ending in `.js` or with no extension, if the nearest parent
+  101    `package.json` field lacks a `"type"` field; unless the folder is inside a
+  102    `node_modules` folder. (Package scopes under `node_modules` are always treated
+  103    as CommonJS when the `package.json` file lacks a `"type"` field, regardless
+  104    of `--experimental-default-type`, for backward compatibility.)
+  105  
+  106  * Strings passed in as an argument to `--eval` or piped to `node` via `STDIN`,
+  107    when `--input-type` is unspecified.
+  108  
+  109  This flag currently defaults to `"commonjs"`, but it may change in the future to
+  110  default to `"module"`. For this reason it is best to be explicit wherever
+  111  possible; in particular, package authors should always include the [`"type"`][]
+  112  field in their `package.json` files, even in packages where all sources are
+  113  CommonJS. Being explicit about the `type` of the package will future-proof the
+  114  package in case the default type of Node.js ever changes, and it will also make
+  115  things easier for build tools and loaders to determine how the files in the
+  116  package should be interpreted.
+  117  
+  118  ### Syntax detection
+  119  
+  120  <!-- YAML
+  121  added:
+  122    - v21.1.0
+  123    - v20.10.0
+  124  changes:
+  125    - version:
+  126      - v22.7.0
+  127      pr-url: https://github.com/nodejs/node/pull/53619
+  128      description: Syntax detection is enabled by default.
+  129  -->
+  130  
+  131  > Stability: 1.2 - Release candidate
+  132  
+  133  Node.js will inspect the source code of ambiguous input to determine whether it
+  134  contains ES module syntax; if such syntax is detected, the input will be treated
+  135  as an ES module.
+  136  
+  137  Ambiguous input is defined as:
+  138  
+  139  * Files with a `.js` extension or no extension; and either no controlling
+  140    `package.json` file or one that lacks a `type` field; and
+  141    `--experimental-default-type` is not specified.
+  142  * String input (`--eval` or STDIN) when neither `--input-type` nor
+  143    `--experimental-default-type` are specified.
+  144  
+  145  ES module syntax is defined as syntax that would throw when evaluated as
+  146  CommonJS. This includes the following:
+  147  
+  148  * `import` statements (but _not_ `import()` expressions, which are valid in
+  149    CommonJS).
+  150  * `export` statements.
+  151  * `import.meta` references.
+  152  * `await` at the top level of a module.
+  153  * Lexical redeclarations of the CommonJS wrapper variables (`require`, `module`,
+  154    `exports`, `__dirname`, `__filename`).
+
+===== packages.md:197-231  package.json and file extensions（"type" 字段与 .mjs / .cjs 扩展名） =====
+  197  ### `package.json` and file extensions
+  198  
+  199  Within a package, the [`package.json`][] [`"type"`][] field defines how
+  200  Node.js should interpret `.js` files. If a `package.json` file does not have a
+  201  `"type"` field, `.js` files are treated as [CommonJS][].
+  202  
+  203  A `package.json` `"type"` value of `"module"` tells Node.js to interpret `.js`
+  204  files within that package as using [ES module][] syntax.
+  205  
+  206  The `"type"` field applies not only to initial entry points (`node my-app.js`)
+  207  but also to files referenced by `import` statements and `import()` expressions.
+  208  
+  209  ```js
+  210  // my-app.js, treated as an ES module because there is a package.json
+  211  // file in the same folder with "type": "module".
+  212  
+  213  import './startup/init.js';
+  214  // Loaded as ES module since ./startup contains no package.json file,
+  215  // and therefore inherits the "type" value from one level up.
+  216  
+  217  import 'commonjs-package';
+  218  // Loaded as CommonJS since ./node_modules/commonjs-package/package.json
+  219  // lacks a "type" field or contains "type": "commonjs".
+  220  
+  221  import './node_modules/commonjs-package/index.js';
+  222  // Loaded as CommonJS since ./node_modules/commonjs-package/package.json
+  223  // lacks a "type" field or contains "type": "commonjs".
+  224  ```
+  225  
+  226  Files ending with `.mjs` are always loaded as [ES modules][] regardless of
+  227  the nearest parent `package.json`.
+  228  
+  229  Files ending with `.cjs` are always loaded as [CommonJS][] regardless of the
+  230  nearest parent `package.json`.
+  231  
+
+===== packages.md:1021-1061  "type" 字段 =====
+ 1021  ### `"type"`
+ 1022  
+ 1023  <!-- YAML
+ 1024  added: v12.0.0
+ 1025  changes:
+ 1026    - version:
+ 1027      - v13.2.0
+ 1028      - v12.17.0
+ 1029      pr-url: https://github.com/nodejs/node/pull/29866
+ 1030      description: Unflag `--experimental-modules`.
+ 1031  -->
+ 1032  
+ 1033  * Type: {string}
+ 1034  
+ 1035  The `"type"` field defines the module format that Node.js uses for all
+ 1036  `.js` files that have that `package.json` file as their nearest parent.
+ 1037  
+ 1038  Files ending with `.js` are loaded as ES modules when the nearest parent
+ 1039  `package.json` file contains a top-level field `"type"` with a value of
+ 1040  `"module"`.
+ 1041  
+ 1042  The nearest parent `package.json` is defined as the first `package.json` found
+ 1043  when searching in the current folder, that folder's parent, and so on up
+ 1044  until a node\_modules folder or the volume root is reached.
+ 1045  
+ 1046  ```json
+ 1047  // package.json
+ 1048  {
+ 1049    "type": "module"
+ 1050  }
+ 1051  ```
+ 1052  
+ 1053  ```bash
+ 1054  # In same folder as preceding package.json
+ 1055  node my-app.js # Runs as ES module
+ 1056  ```
+ 1057  
+ 1058  If the nearest parent `package.json` lacks a `"type"` field, or contains
+ 1059  `"type": "commonjs"`, `.js` files are treated as [CommonJS][]. If the volume
+ 1060  root is reached and no `package.json` is found, `.js` files are treated as
+ 1061  [CommonJS][].
+
+===== process.md:909-922  process.argv =====
+  909  ## `process.argv`
+  910  
+  911  <!-- YAML
+  912  added: v0.1.27
+  913  -->
+  914  
+  915  * Type: {string\[]}
+  916  
+  917  The `process.argv` property returns an array containing the command-line
+  918  arguments passed when the Node.js process was launched. The first element will
+  919  be [`process.execPath`][]. See `process.argv0` if access to the original value
+  920  of `argv[0]` is needed. If a [program entry point][] was provided, the second element
+  921  will be the absolute path to it. The remaining elements are additional command-line
+  922  arguments.
+
+===== process.md:1752-1760  process.execPath =====
+ 1752  ## `process.execPath`
+ 1753  
+ 1754  <!-- YAML
+ 1755  added: v0.1.100
+ 1756  -->
+ 1757  
+ 1758  * Type: {string}
+ 1759  
+ 1760  The `process.execPath` property returns the absolute pathname of the executable
+
+===== process.md:2303-2343  process.getActiveResourcesInfo() =====
+ 2303  ## `process.getActiveResourcesInfo()`
+ 2304  
+ 2305  <!-- YAML
+ 2306  added:
+ 2307    - v17.3.0
+ 2308    - v16.14.0
+ 2309  changes:
+ 2310    - version: v22.16.0
+ 2311      pr-url: https://github.com/nodejs/node/pull/57765
+ 2312      description: Change stability index for this feature from Experimental to Stable.
+ 2313  -->
+ 2314  
+ 2315  * Returns: {string\[]}
+ 2316  
+ 2317  The `process.getActiveResourcesInfo()` method returns an array of strings
+ 2318  containing the types of the active resources that are currently keeping the
+ 2319  event loop alive.
+ 2320  
+ 2321  ```mjs
+ 2322  import { getActiveResourcesInfo } from 'node:process';
+ 2323  import { setTimeout } from 'node:timers';
+ 2324  
+ 2325  console.log('Before:', getActiveResourcesInfo());
+ 2326  setTimeout(() => {}, 1000);
+ 2327  console.log('After:', getActiveResourcesInfo());
+ 2328  // Prints:
+ 2329  //   Before: [ 'CloseReq', 'TTYWrap', 'TTYWrap', 'TTYWrap' ]
+ 2330  //   After: [ 'CloseReq', 'TTYWrap', 'TTYWrap', 'TTYWrap', 'Timeout' ]
+ 2331  ```
+ 2332  
+ 2333  ```cjs
+ 2334  const { getActiveResourcesInfo } = require('node:process');
+ 2335  const { setTimeout } = require('node:timers');
+ 2336  
+ 2337  console.log('Before:', getActiveResourcesInfo());
+ 2338  setTimeout(() => {}, 1000);
+ 2339  console.log('After:', getActiveResourcesInfo());
+ 2340  // Prints:
+ 2341  //   Before: [ 'TTYWrap', 'TTYWrap', 'TTYWrap' ]
+ 2342  //   After: [ 'TTYWrap', 'TTYWrap', 'TTYWrap', 'Timeout' ]
+ 2343  ```
+

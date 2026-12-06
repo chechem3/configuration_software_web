@@ -1,0 +1,158 @@
+Every run: the tracer starts the launcher, polls 127.0.0.1 for the port, takes two process snapshots, then stops the whole chain.
+"created" = process creation time relative to tSpawn (Date.now() right before the launcher was created). cpu / rss / threads as of snapshot 2.
+
+=== npm run simulate typed into cmd.exe (cmd.exe /d /s /c "npm run simulate") ===
+--- cmd_plain_1: cmd.exe /d /s /c "npm run simulate" ---
+  tSpawn 2026-12-06T08:23:57.739Z; tracer pid 18324; launcher pid 34536; port 8765 answers 506 ms after tSpawn (after 2602 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 36968  ppid 2460   created +  388 ms  cpu     250 ms  rss   63.3 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 2460   ppid 42188  created +  362 ms  cpu    15.6 ms  rss      8 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 42188  ppid 34536  created +  167 ms  cpu   171.9 ms  rss   62.5 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate
+   4. cmd.exe   pid 34536  ppid 18324  created +    3 ms  cpu    15.6 ms  rss    8.8 MB  threads  4  cmd.exe /d /s /c "npm run simulate"
+  launcher subtree: 3 process(es): node.exe 42188, cmd.exe 2460, node.exe 36968
+  CPU time used between the two snapshots (2065 ms apart): node.exe 36968: +31.2 ms;  cmd.exe 2460: +0.0 ms;  node.exe 42188: +0.0 ms;  cmd.exe 34536: +0.0 ms
+  stop: taskkill /F on pids [42188,2460,36968,34536] at 3972 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":4321}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- cmd_plain_2: cmd.exe /d /s /c "npm run simulate" ---
+  tSpawn 2026-12-06T08:24:31.331Z; tracer pid 38924; launcher pid 31360; port 8765 answers 482 ms after tSpawn (after 2803 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 53812  ppid 52364  created +  369 ms  cpu     250 ms  rss   63.4 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 52364  ppid 24864  created +  340 ms  cpu    15.6 ms  rss      8 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 24864  ppid 31360  created +  162 ms  cpu   187.5 ms  rss   62.6 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate
+   4. cmd.exe   pid 31360  ppid 38924  created +    2 ms  cpu    15.6 ms  rss    8.8 MB  threads  4  cmd.exe /d /s /c "npm run simulate"
+  launcher subtree: 3 process(es): node.exe 24864, cmd.exe 52364, node.exe 53812
+  CPU time used between the two snapshots (2114 ms apart): node.exe 53812: +31.2 ms;  cmd.exe 52364: +0.0 ms;  node.exe 24864: +0.0 ms;  cmd.exe 31360: +0.0 ms
+  stop: taskkill /F on pids [24864,52364,53812,31360] at 4024 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":4357}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- cmd_plain_3: cmd.exe /d /s /c "npm run simulate" ---
+  tSpawn 2026-12-06T08:25:05.197Z; tracer pid 45948; launcher pid 39192; port 8765 answers 632 ms after tSpawn (after 2564 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=4, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 54760  ppid 50924  created +  487 ms  cpu   281.2 ms  rss   63.5 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 50924  ppid 10636  created +  453 ms  cpu    31.2 ms  rss      8 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 10636  ppid 39192  created +  219 ms  cpu   265.6 ms  rss   62.7 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate
+   4. cmd.exe   pid 39192  ppid 45948  created +    3 ms  cpu    62.5 ms  rss    8.8 MB  threads  4  cmd.exe /d /s /c "npm run simulate"
+  launcher subtree: 3 process(es): node.exe 10636, cmd.exe 50924, node.exe 54760
+  CPU time used between the two snapshots (2063 ms apart): node.exe 54760: +46.8 ms;  cmd.exe 50924: +0.0 ms;  node.exe 10636: +0.0 ms;  cmd.exe 39192: +0.0 ms
+  stop: taskkill /F on pids [10636,50924,54760,39192] at 4151 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":4497}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+  time until the port answers: 506, 482, 632 ms (min 482, max 632)
+
+=== npm run simulate typed into Git Bash (bash -c "npm run simulate") ===
+--- bash_plain_1: bash -c "npm run simulate" ---
+  tSpawn 2026-12-06T08:23:46.396Z; tracer pid 23740; launcher pid 39304; port 8765 answers 728 ms after tSpawn (after 4248 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 39236  ppid 34516  created +  598 ms  cpu     250 ms  rss   63.2 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 34516  ppid 40368  created +  571 ms  cpu    15.6 ms  rss      8 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 40368  ppid 54792  created +  383 ms  cpu   187.5 ms  rss   62.1 MB  threads 17  C:\Users\bmwsh\AppData\Local\hermes\node\node.exe C:\Users\bmwsh\AppData\Local\hermes\node/node_modules/npm/bin/npm-cli.js run simulate
+   4. bash.exe  pid 54792  ppid 37844  created +  370 ms  cpu    15.6 ms  rss      8 MB  threads  5  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+   5. bash.exe  pid 37844  ppid 27972  created +   51 ms  cpu    15.6 ms  rss    9.4 MB  threads  6  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+  launcher subtree: 0 process(es)
+  CPU time used between the two snapshots (2032 ms apart): node.exe 39236: +31.2 ms;  cmd.exe 34516: +0.0 ms;  node.exe 40368: +0.0 ms;  bash.exe 54792: +0.0 ms;  bash.exe 37844: +0.0 ms
+  stop: taskkill /F on pids [39236,34516,40368,54792,37844] at 3996 ms; launcher exit {"code":0,"signal":null,"afterSpawnMs":4350}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- bash_plain_2: bash -c "npm run simulate" ---
+  tSpawn 2026-12-06T08:24:20.153Z; tracer pid 48060; launcher pid 52116; port 8765 answers 743 ms after tSpawn (after 4511 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 47460  ppid 50768  created +  626 ms  cpu   140.6 ms  rss   63.2 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 50768  ppid 14104  created +  599 ms  cpu    15.6 ms  rss    8.1 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 14104  ppid 47440  created +  405 ms  cpu   187.5 ms  rss   62.3 MB  threads 17  C:\Users\bmwsh\AppData\Local\hermes\node\node.exe C:\Users\bmwsh\AppData\Local\hermes\node/node_modules/npm/bin/npm-cli.js run simulate
+   4. bash.exe  pid 47440  ppid 43764  created +  391 ms  cpu    15.6 ms  rss      8 MB  threads  5  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+   5. bash.exe  pid 43764  ppid 46736  created +   56 ms  cpu    31.2 ms  rss    9.3 MB  threads  6  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+  launcher subtree: 0 process(es)
+  CPU time used between the two snapshots (2032 ms apart): node.exe 47460: +0.0 ms;  cmd.exe 50768: +0.0 ms;  node.exe 14104: +0.0 ms;  bash.exe 47440: +0.0 ms;  bash.exe 43764: +0.0 ms
+  stop: taskkill /F on pids [47460,50768,14104,47440,43764] at 3952 ms; launcher exit {"code":0,"signal":null,"afterSpawnMs":4281}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- bash_plain_3: bash -c "npm run simulate" ---
+  tSpawn 2026-12-06T08:24:53.725Z; tracer pid 38964; launcher pid 51780; port 8765 answers 713 ms after tSpawn (after 4151 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 35920  ppid 28324  created +  596 ms  cpu   218.8 ms  rss     63 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 28324  ppid 21940  created +  570 ms  cpu    15.6 ms  rss    8.1 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 21940  ppid 9172   created +  386 ms  cpu     250 ms  rss   62.3 MB  threads 17  C:\Users\bmwsh\AppData\Local\hermes\node\node.exe C:\Users\bmwsh\AppData\Local\hermes\node/node_modules/npm/bin/npm-cli.js run simulate
+   4. bash.exe  pid 9172   ppid 46236  created +  372 ms  cpu    15.6 ms  rss      8 MB  threads  5  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+   5. bash.exe  pid 46236  ppid 51876  created +   50 ms  cpu    15.6 ms  rss    9.3 MB  threads  6  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+  launcher subtree: 0 process(es)
+  CPU time used between the two snapshots (2073 ms apart): node.exe 35920: +31.3 ms;  cmd.exe 28324: +0.0 ms;  node.exe 21940: +0.0 ms;  bash.exe 9172: +0.0 ms;  bash.exe 46236: +0.0 ms
+  stop: taskkill /F on pids [35920,28324,21940,9172,46236] at 4048 ms; launcher exit {"code":0,"signal":null,"afterSpawnMs":4407}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+  time until the port answers: 728, 743, 713 ms (min 713, max 743)
+
+=== node simulator/index.mjs started directly, no shell, no npm ===
+--- direct_1: C:\Users\bmwsh\AppData\Local\hermes\node\node.exe simulator/index.mjs ---
+  tSpawn 2026-12-06T08:24:08.941Z; tracer pid 17396; launcher pid 33836; port 8765 answers 113 ms after tSpawn (after 558 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 33836  ppid 17396  created +    2 ms  cpu   187.5 ms  rss   62.9 MB  threads 12  C:\Users\bmwsh\AppData\Local\hermes\node\node.exe D:\Programs\202612051657_web_based_configure_sw\simulator\index.mjs
+  launcher subtree: 0 process(es)
+  CPU time used between the two snapshots (2103 ms apart): node.exe 33836: +15.6 ms
+  stop: taskkill /F on pids [33836] at 3936 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":4285}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- direct_2: C:\Users\bmwsh\AppData\Local\hermes\node\node.exe simulator/index.mjs ---
+  tSpawn 2026-12-06T08:24:42.590Z; tracer pid 45156; launcher pid 26064; port 8765 answers 119 ms after tSpawn (after 562 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 26064  ppid 45156  created +    2 ms  cpu   156.2 ms  rss   63.3 MB  threads 12  C:\Users\bmwsh\AppData\Local\hermes\node\node.exe D:\Programs\202612051657_web_based_configure_sw\simulator\index.mjs
+  launcher subtree: 0 process(es)
+  CPU time used between the two snapshots (2058 ms apart): node.exe 26064: +0.0 ms
+  stop: taskkill /F on pids [26064] at 3897 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":4205}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- direct_3: C:\Users\bmwsh\AppData\Local\hermes\node\node.exe simulator/index.mjs ---
+  tSpawn 2026-12-06T08:25:16.579Z; tracer pid 44684; launcher pid 34696; port 8765 answers 121 ms after tSpawn (after 546 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 34696  ppid 44684  created +    2 ms  cpu   234.4 ms  rss   63.1 MB  threads 12  C:\Users\bmwsh\AppData\Local\hermes\node\node.exe D:\Programs\202612051657_web_based_configure_sw\simulator\index.mjs
+  launcher subtree: 0 process(es)
+  CPU time used between the two snapshots (2079 ms apart): node.exe 34696: +0.0 ms
+  stop: taskkill /F on pids [34696] at 3883 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":4211}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+  time until the port answers: 113, 119, 121 ms (min 113, max 121)
+
+=== runs with the in-process observer (NODE_OPTIONS=--import=hook.mjs) ===
+--- bash_hook: bash -c "npm run simulate" ---
+  tSpawn 2026-12-06T08:25:42.129Z; tracer pid 44764; launcher pid 30424; port 8765 answers 846 ms after tSpawn (after 4552 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 52436  ppid 43508  created +  704 ms  cpu   234.4 ms  rss   65.2 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 43508  ppid 47292  created +  673 ms  cpu    15.6 ms  rss    7.9 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 47292  ppid 43024  created +  460 ms  cpu   203.1 ms  rss     63 MB  threads 17  C:\Users\bmwsh\AppData\Local\hermes\node\node.exe C:\Users\bmwsh\AppData\Local\hermes\node/node_modules/npm/bin/npm-cli.js run simulate
+   4. bash.exe  pid 43024  ppid 30548  created +  446 ms  cpu    15.6 ms  rss      8 MB  threads  5  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+   5. bash.exe  pid 30548  ppid 39976  created +   54 ms  cpu    46.9 ms  rss    9.4 MB  threads  6  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate
+  launcher subtree: 0 process(es)
+  CPU time used between the two snapshots (2047 ms apart): node.exe 52436: +15.6 ms;  cmd.exe 43508: +0.0 ms;  node.exe 47292: +0.0 ms;  bash.exe 43024: +0.0 ms;  bash.exe 30548: +0.0 ms
+  stop: taskkill /F on pids [52436,43508,47292,43024,30548] at 4098 ms; launcher exit {"code":0,"signal":null,"afterSpawnMs":4540}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- bash_hook_nodash: bash -c "npm run simulate --port 18765 --hz 20" ---
+  tSpawn 2026-12-06T08:27:22.169Z; tracer pid 18780; launcher pid 36712; port 8765 answers 865 ms after tSpawn (after 2673 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 43920  ppid 53820  created +  722 ms  cpu   296.9 ms  rss   64.5 MB  threads 12  node  simulator/index.mjs 18765 20
+   2. cmd.exe   pid 53820  ppid 48668  created +  691 ms  cpu    15.6 ms  rss    7.9 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs 18765 20
+   3. node.exe  pid 48668  ppid 37328  created +  485 ms  cpu   234.4 ms  rss   63.1 MB  threads 17  C:\Users\bmwsh\AppData\Local\hermes\node\node.exe C:\Users\bmwsh\AppData\Local\hermes\node/node_modules/npm/bin/npm-cli.js run simulate --port 18765 --hz 20
+   4. bash.exe  pid 37328  ppid 19172  created +  470 ms  cpu    15.6 ms  rss      8 MB  threads  5  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate --port 18765 --hz 20
+   5. bash.exe  pid 19172  ppid 48388  created +   72 ms  cpu    62.5 ms  rss    9.3 MB  threads  6  D:\ProgramFiles\Git\usr\bin\bash.exe /c/Users/bmwsh/AppData/Local/hermes/node/npm run simulate --port 18765 --hz 20
+  launcher subtree: 0 process(es)
+  CPU time used between the two snapshots (2180 ms apart): node.exe 43920: +62.5 ms;  cmd.exe 53820: +0.0 ms;  node.exe 48668: +0.0 ms;  bash.exe 37328: +0.0 ms;  bash.exe 19172: +0.0 ms
+  stop: taskkill /F on pids [43920,53820,48668,37328,19172] at 4233 ms; launcher exit {"code":0,"signal":null,"afterSpawnMs":4662}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- cmd_hook: cmd.exe /d /s /c "npm run simulate" ---
+  tSpawn 2026-12-06T08:25:53.673Z; tracer pid 54916; launcher pid 49408; port 8765 answers 544 ms after tSpawn (after 3010 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=4, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 23280  ppid 52168  created +  404 ms  cpu   203.1 ms  rss   64.8 MB  threads 12  node  simulator/index.mjs
+   2. cmd.exe   pid 52168  ppid 55236  created +  374 ms  cpu    15.6 ms  rss    7.9 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs
+   3. node.exe  pid 55236  ppid 49408  created +  175 ms  cpu   203.1 ms  rss   62.9 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate
+   4. cmd.exe   pid 49408  ppid 54916  created +    2 ms  cpu    31.2 ms  rss    8.9 MB  threads  4  cmd.exe /d /s /c "npm run simulate"
+  launcher subtree: 3 process(es): node.exe 55236, cmd.exe 52168, node.exe 23280
+  CPU time used between the two snapshots (2120 ms apart): node.exe 23280: +0.0 ms;  cmd.exe 52168: +0.0 ms;  node.exe 55236: +0.0 ms;  cmd.exe 49408: +0.0 ms
+  stop: taskkill /F on pids [55236,52168,23280,49408] at 4138 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":4558}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- cmd_hook_dashdash: cmd.exe /d /s /c "npm run simulate -- --port 18765 --hz 20" ---
+  tSpawn 2026-12-06T08:27:10.543Z; tracer pid 46236; launcher pid 28324; port 18765 answers 591 ms after tSpawn (after 1654 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=20, frame.seq=2, uptime_s=0, endpoint={"http":"http://<本机IP>:18765/","websocket":"ws://<本机IP>:18765/can"}
+   1. node.exe  pid 44068  ppid 22376  created +  446 ms  cpu   203.1 ms  rss   63.9 MB  threads 12  node  simulator/index.mjs --port 18765 --hz 20
+   2. cmd.exe   pid 22376  ppid 34692  created +  414 ms  cpu    31.2 ms  rss    8.1 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs --port 18765 --hz 20
+   3. node.exe  pid 34692  ppid 28324  created +  202 ms  cpu   218.8 ms  rss     63 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate -- --port 18765 --hz 20
+   4. cmd.exe   pid 28324  ppid 46236  created +    3 ms  cpu    15.6 ms  rss    8.7 MB  threads  4  cmd.exe /d /s /c "npm run simulate -- --port 18765 --hz 20"
+  launcher subtree: 3 process(es): node.exe 34692, cmd.exe 22376, node.exe 44068
+  CPU time used between the two snapshots (2073 ms apart): node.exe 44068: +0.0 ms;  cmd.exe 22376: +0.0 ms;  node.exe 34692: +0.0 ms;  cmd.exe 28324: +0.0 ms
+  stop: taskkill /F on pids [34692,22376,44068,28324] at 4153 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":4558}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- cmd_hook_nodash: cmd.exe /d /s /c "npm run simulate --port 18765 --hz 20" ---
+  tSpawn 2026-12-06T08:26:16.853Z; tracer pid 49692; launcher pid 42760; port 8765 answers 530 ms after tSpawn (after 1666 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=50, frame.seq=3, uptime_s=0, endpoint={"http":"http://<本机IP>:8765/","websocket":"ws://<本机IP>:8765/can"}
+   1. node.exe  pid 12656  ppid 37328  created +  391 ms  cpu   203.1 ms  rss   64.3 MB  threads 12  node  simulator/index.mjs 18765 20
+   2. cmd.exe   pid 37328  ppid 28496  created +  364 ms  cpu    15.6 ms  rss      8 MB  threads  4  C:\WINDOWS\system32\cmd.exe /d /s /c node simulator/index.mjs 18765 20
+   3. node.exe  pid 28496  ppid 42760  created +  172 ms  cpu   187.5 ms  rss   62.9 MB  threads 17  "C:\Users\bmwsh\AppData\Local\hermes\node\\node.exe"  "C:\Users\bmwsh\AppData\Local\hermes\node\node_modules\npm\bin\npm-cli.js" run simulate --port 18765 --hz 20
+   4. cmd.exe   pid 42760  ppid 49692  created +    2 ms  cpu    15.6 ms  rss    8.8 MB  threads  4  cmd.exe /d /s /c "npm run simulate --port 18765 --hz 20"
+  launcher subtree: 3 process(es): node.exe 28496, cmd.exe 37328, node.exe 12656
+  CPU time used between the two snapshots (1364 ms apart): node.exe 12656: +15.6 ms;  cmd.exe 37328: +0.0 ms;  node.exe 28496: +0.0 ms;  cmd.exe 42760: +0.0 ms
+  stop: taskkill /F on pids [28496,37328,12656,42760] at 4575 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":5010}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+--- direct_args: C:\Users\bmwsh\AppData\Local\hermes\node\node.exe simulator/index.mjs --port 18765 --hz 20 ---
+  tSpawn 2026-12-06T08:27:33.921Z; tracer pid 40028; launcher pid 48888; port 18765 answers 141 ms after tSpawn (after 342 connect attempts)
+  /status right after: service=CAN 信号模拟器, target_hz=20, frame.seq=2, uptime_s=0, endpoint={"http":"http://<本机IP>:18765/","websocket":"ws://<本机IP>:18765/can"}
+   1. node.exe  pid 48888  ppid 40028  created +    3 ms  cpu   281.2 ms  rss   63.3 MB  threads 12  C:\Users\bmwsh\AppData\Local\hermes\node\node.exe D:\Programs\202612051657_web_based_configure_sw\simulator\index.mjs --port 18765 --hz 20
+  launcher subtree: 0 process(es)
+  CPU time used between the two snapshots (2058 ms apart): node.exe 48888: +15.6 ms
+  stop: taskkill /F on pids [48888] at 4056 ms; launcher exit {"code":1,"signal":null,"afterSpawnMs":4430}; port closed again = true; left over: simulator = 0, "npm run simulate" = 0
+  time until the port answers: 846, 865, 544, 591, 530, 141 ms (min 141, max 865)
+

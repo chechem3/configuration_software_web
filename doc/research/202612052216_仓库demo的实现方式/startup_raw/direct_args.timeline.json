@@ -1,0 +1,81 @@
+{
+  "label": "direct_args",
+  "mode": "direct node",
+  "cmdline": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe simulator/index.mjs --port 18765 --hz 20",
+  "hook": true,
+  "tracerPid": 40028,
+  "launcherPid": 48888,
+  "tSpawnIso": "2026-12-06T08:27:33.921Z",
+  "portOpenAfterMs": 141,
+  "pollAttempts": 342,
+  "port": 18765,
+  "status": {
+    "service": "CAN 信号模拟器",
+    "target_hz": 20,
+    "endpoint": {
+      "http": "http://<本机IP>:18765/",
+      "websocket": "ws://<本机IP>:18765/can"
+    },
+    "frame_seq": 2,
+    "uptime_s": 0
+  },
+  "snapshot1": {
+    "requestedAfterSpawnMs": 911,
+    "doneAfterSpawnMs": 1998,
+    "capturedMs": 1796545655864,
+    "subtree": [],
+    "chain": [
+      {
+        "kind": "chain",
+        "depth": 0,
+        "name": "node.exe",
+        "pid": 48888,
+        "ppid": 40028,
+        "createdMs": 1796545653924,
+        "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe D:\\Programs\\202612051657_web_based_configure_sw\\simulator\\index.mjs --port 18765 --hz 20",
+        "cpuMs": 265.6,
+        "rssMb": 63.1,
+        "threads": 12
+      }
+    ],
+    "powershellMs": 1087
+  },
+  "snapshot2": {
+    "requestedAfterSpawnMs": 3000,
+    "doneAfterSpawnMs": 4056,
+    "capturedMs": 1796545657922,
+    "subtree": [],
+    "chain": [
+      {
+        "kind": "chain",
+        "depth": 0,
+        "name": "node.exe",
+        "pid": 48888,
+        "ppid": 40028,
+        "createdMs": 1796545653924,
+        "cmd": "C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node.exe D:\\Programs\\202612051657_web_based_configure_sw\\simulator\\index.mjs --port 18765 --hz 20",
+        "cpuMs": 281.2,
+        "rssMb": 63.3,
+        "threads": 12
+      }
+    ],
+    "powershellMs": 1056
+  },
+  "stop": {
+    "afterSpawnMs": 4056,
+    "pids": [
+      48888
+    ],
+    "exit": {
+      "code": 1,
+      "signal": null,
+      "afterSpawnMs": 4430
+    },
+    "portClosed": true,
+    "leftover": {
+      "simulators": 0,
+      "npmRunSimulate": 0,
+      "powershellMs": 933
+    }
+  }
+}

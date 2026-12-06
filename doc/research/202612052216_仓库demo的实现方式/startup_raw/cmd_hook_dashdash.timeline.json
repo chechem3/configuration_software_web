@@ -1,0 +1,230 @@
+{
+  "label": "cmd_hook_dashdash",
+  "mode": "npm via cmd.exe",
+  "cmdline": "cmd.exe /d /s /c \"npm run simulate -- --port 18765 --hz 20\"",
+  "hook": true,
+  "tracerPid": 46236,
+  "launcherPid": 28324,
+  "tSpawnIso": "2026-12-06T08:27:10.543Z",
+  "portOpenAfterMs": 591,
+  "pollAttempts": 1654,
+  "port": 18765,
+  "status": {
+    "service": "CAN 信号模拟器",
+    "target_hz": 20,
+    "endpoint": {
+      "http": "http://<本机IP>:18765/",
+      "websocket": "ws://<本机IP>:18765/can"
+    },
+    "frame_seq": 2,
+    "uptime_s": 0
+  },
+  "snapshot1": {
+    "requestedAfterSpawnMs": 901,
+    "doneAfterSpawnMs": 2083,
+    "capturedMs": 1796545632572,
+    "subtree": [
+      {
+        "kind": "subtree",
+        "depth": 1,
+        "name": "node.exe",
+        "pid": 34692,
+        "ppid": 28324,
+        "createdMs": 1796545630745,
+        "cmd": "\"C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\\\node.exe\"  \"C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js\" run simulate -- --port 18765 --hz 20",
+        "cpuMs": 218.8,
+        "rssMb": 63,
+        "threads": 17
+      },
+      {
+        "kind": "subtree",
+        "depth": 2,
+        "name": "cmd.exe",
+        "pid": 22376,
+        "ppid": 34692,
+        "createdMs": 1796545630957,
+        "cmd": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c node simulator/index.mjs --port 18765 --hz 20",
+        "cpuMs": 31.2,
+        "rssMb": 8.1,
+        "threads": 4
+      },
+      {
+        "kind": "subtree",
+        "depth": 3,
+        "name": "node.exe",
+        "pid": 44068,
+        "ppid": 22376,
+        "createdMs": 1796545630989,
+        "cmd": "node  simulator/index.mjs --port 18765 --hz 20",
+        "cpuMs": 203.1,
+        "rssMb": 63.7,
+        "threads": 12
+      }
+    ],
+    "chain": [
+      {
+        "kind": "chain",
+        "depth": 0,
+        "name": "node.exe",
+        "pid": 44068,
+        "ppid": 22376,
+        "createdMs": 1796545630989,
+        "cmd": "node  simulator/index.mjs --port 18765 --hz 20",
+        "cpuMs": 203.1,
+        "rssMb": 63.7,
+        "threads": 12
+      },
+      {
+        "kind": "chain",
+        "depth": 1,
+        "name": "cmd.exe",
+        "pid": 22376,
+        "ppid": 34692,
+        "createdMs": 1796545630957,
+        "cmd": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c node simulator/index.mjs --port 18765 --hz 20",
+        "cpuMs": 31.2,
+        "rssMb": 8.1,
+        "threads": 4
+      },
+      {
+        "kind": "chain",
+        "depth": 2,
+        "name": "node.exe",
+        "pid": 34692,
+        "ppid": 28324,
+        "createdMs": 1796545630745,
+        "cmd": "\"C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\\\node.exe\"  \"C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js\" run simulate -- --port 18765 --hz 20",
+        "cpuMs": 218.8,
+        "rssMb": 63,
+        "threads": 17
+      },
+      {
+        "kind": "chain",
+        "depth": 3,
+        "name": "cmd.exe",
+        "pid": 28324,
+        "ppid": 46236,
+        "createdMs": 1796545630546,
+        "cmd": "cmd.exe /d /s /c \"npm run simulate -- --port 18765 --hz 20\"",
+        "cpuMs": 15.6,
+        "rssMb": 8.7,
+        "threads": 4
+      }
+    ],
+    "powershellMs": 1182
+  },
+  "snapshot2": {
+    "requestedAfterSpawnMs": 3005,
+    "doneAfterSpawnMs": 4153,
+    "capturedMs": 1796545634645,
+    "subtree": [
+      {
+        "kind": "subtree",
+        "depth": 1,
+        "name": "node.exe",
+        "pid": 34692,
+        "ppid": 28324,
+        "createdMs": 1796545630745,
+        "cmd": "\"C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\\\node.exe\"  \"C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js\" run simulate -- --port 18765 --hz 20",
+        "cpuMs": 218.8,
+        "rssMb": 63,
+        "threads": 17
+      },
+      {
+        "kind": "subtree",
+        "depth": 2,
+        "name": "cmd.exe",
+        "pid": 22376,
+        "ppid": 34692,
+        "createdMs": 1796545630957,
+        "cmd": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c node simulator/index.mjs --port 18765 --hz 20",
+        "cpuMs": 31.2,
+        "rssMb": 8.1,
+        "threads": 4
+      },
+      {
+        "kind": "subtree",
+        "depth": 3,
+        "name": "node.exe",
+        "pid": 44068,
+        "ppid": 22376,
+        "createdMs": 1796545630989,
+        "cmd": "node  simulator/index.mjs --port 18765 --hz 20",
+        "cpuMs": 203.1,
+        "rssMb": 63.9,
+        "threads": 12
+      }
+    ],
+    "chain": [
+      {
+        "kind": "chain",
+        "depth": 0,
+        "name": "node.exe",
+        "pid": 44068,
+        "ppid": 22376,
+        "createdMs": 1796545630989,
+        "cmd": "node  simulator/index.mjs --port 18765 --hz 20",
+        "cpuMs": 203.1,
+        "rssMb": 63.9,
+        "threads": 12
+      },
+      {
+        "kind": "chain",
+        "depth": 1,
+        "name": "cmd.exe",
+        "pid": 22376,
+        "ppid": 34692,
+        "createdMs": 1796545630957,
+        "cmd": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c node simulator/index.mjs --port 18765 --hz 20",
+        "cpuMs": 31.2,
+        "rssMb": 8.1,
+        "threads": 4
+      },
+      {
+        "kind": "chain",
+        "depth": 2,
+        "name": "node.exe",
+        "pid": 34692,
+        "ppid": 28324,
+        "createdMs": 1796545630745,
+        "cmd": "\"C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\\\node.exe\"  \"C:\\Users\\bmwsh\\AppData\\Local\\hermes\\node\\node_modules\\npm\\bin\\npm-cli.js\" run simulate -- --port 18765 --hz 20",
+        "cpuMs": 218.8,
+        "rssMb": 63,
+        "threads": 17
+      },
+      {
+        "kind": "chain",
+        "depth": 3,
+        "name": "cmd.exe",
+        "pid": 28324,
+        "ppid": 46236,
+        "createdMs": 1796545630546,
+        "cmd": "cmd.exe /d /s /c \"npm run simulate -- --port 18765 --hz 20\"",
+        "cpuMs": 15.6,
+        "rssMb": 8.7,
+        "threads": 4
+      }
+    ],
+    "powershellMs": 1148
+  },
+  "stop": {
+    "afterSpawnMs": 4153,
+    "pids": [
+      34692,
+      22376,
+      44068,
+      28324
+    ],
+    "exit": {
+      "code": 1,
+      "signal": null,
+      "afterSpawnMs": 4558
+    },
+    "portClosed": true,
+    "leftover": {
+      "simulators": 0,
+      "npmRunSimulate": 0,
+      "powershellMs": 966
+    }
+  }
+}

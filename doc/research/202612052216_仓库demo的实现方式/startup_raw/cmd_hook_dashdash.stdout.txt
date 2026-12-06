@@ -1,0 +1,8 @@
+
+> can-telemetry-demo@0.1.0 simulate
+> node simulator/index.mjs --port 18765 --hz 20
+
+[simulator] CAN 信号模拟器已启动：20 Hz，驾驶循环 98 s
+[simulator]   本机   ws://localhost:18765/can
+[simulator]   局域网 ws://192.168.31.51:18765/can    状态页 http://192.168.31.51:18765/
+[simulator]   局域网 ws://172.23.192.1:18765/can    状态页 http://172.23.192.1:18765/

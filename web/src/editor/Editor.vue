@@ -15,6 +15,7 @@ import { DrawingsError, list, put, reason } from '../drawings/client';
 import { clearDraft, saveDraft } from '../drawings/drafts';
 import { isBuiltin, isSystemPen } from '../drawings/envelope';
 import { PEN_MIME, type LibraryItem } from './catalog';
+import DataSourceDialog from './DataSourceDialog.vue';
 import LayersPanel from './LayersPanel.vue';
 import LibraryPanel from './LibraryPanel.vue';
 import PropertyPanel from './PropertyPanel.vue';
@@ -53,6 +54,9 @@ let savedIndex = -1; // 上次保存（或打开）时撤销栈的位置；-2 = 
 let seen = { index: -1, length: 0 }; // 上次看到的撤销栈位置
 let draftTimer: ReturnType<typeof setTimeout> | undefined;
 let added = 0;
+// 数据源的修改不进引擎的撤销栈：单独记一个"改过"，保存之后才清
+const sourceDirty = ref(false);
+const dsOpen = ref(false); // 数据源配置对话框开着没
 
 const saving = ref(false);
 const status = reactive({ text: '', error: false });
@@ -80,9 +84,18 @@ function onPatch() {
   const length = meta2d.actions?.length ?? 0;
   if (index === seen.index && length === seen.length) return;
   seen = { index, length };
-  ui.dirty = index !== savedIndex;
+  ui.dirty = sourceDirty.value || index !== savedIndex;
   clearTimeout(draftTimer);
   draftTimer = setTimeout(writeDraft, 600); // 连续拖动时不用每一下都写
+}
+
+/** 数据源改了：算作没保存的修改，也写一份草稿 */
+function onDatasource() {
+  sourceDirty.value = true;
+  ui.dirty = true;
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(writeDraft, 600);
+  say('数据源已改：回到运行模式时按新的数据源重新连接，记得保存');
 }
 
 // ---- 加图元：点图元库加在画布中央，或者从图元库拖到画布上
@@ -144,6 +157,7 @@ async function save() {
     clearDraft(sourceId);
     if (sourceId !== envelope.id) adoptDrawing(saved);
     savedIndex = meta2d.actionIndex; // 保存期间又改了的话，下一次改动照样会标成"没保存"
+    sourceDirty.value = false;
     ui.dirty = false;
     say(sourceId === envelope.id ? '已保存到工控机' : `内置页不能覆盖，已另存为「${saved.name}」`);
     void list().then((all) => (ui.drawings = all), () => {});
@@ -198,11 +212,13 @@ onUnmounted(() => {
         <n-button size="small" :disabled="!history.canRedo" title="重做（画布上按 Ctrl+Y）" @click="meta2d.redo()">重做</n-button>
         <n-button size="small" :disabled="!selection.length" title="删除选中的图元（背景和传感器不会删）" @click="removeSelected">删除</n-button>
         <n-button size="small" title="整页放进窗口" @click="meta2d.fitView()">适配</n-button>
+        <n-button size="small" title="这张图纸的数据从哪来：地址、推送频率、数据点" @click="dsOpen = true">数据源</n-button>
       </div>
     </div>
+    <DataSourceDialog v-model:show="dsOpen" @changed="onDatasource" />
     <LibraryPanel @add="addAtCenter" />
     <div class="ed-right">
-      <PropertyPanel :pen="selection[0] ?? null" :count="selection.length" />
+      <PropertyPanel :pen="selection[0] ?? null" :count="selection.length" @datasource="dsOpen = true" />
       <LayersPanel :version="version" />
     </div>
   </n-config-provider>

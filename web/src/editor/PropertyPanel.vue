@@ -11,8 +11,10 @@ import { ui } from '../store';
 import { meta2d } from '../runtime/canvas';
 import { builtinList, toBuiltinId } from '../drawings/builtin';
 import { bindKeysOf, CUSTOM_FIELDS, isCustomType, labelOf, type PropField } from './catalog';
+import { datasourceVersion, readHz, stripHz } from './datasource';
 
 const props = defineProps<{ pen: Pen | null; count: number }>();
+const emit = defineEmits<{ datasource: [] }>(); // 点了"配置数据源"，由编辑器打开对话框
 
 // ---------------------------------------------------------------- 读写选中的图元
 type AnyPen = Pen & Record<string, unknown>;
@@ -70,8 +72,17 @@ function applySelect(field: PropField, value: string | number) {
 
 // ---------------------------------------------------------------- 数据点绑定：{ key: 写进图元的哪个属性, type, bind: { id: 哪个数据点 } }
 const bindings = computed<Property[]>(() => pen.value?.properties ?? []);
+/** 画布上的第一张数据源。没选中图元时显示它的概况；画布上的数据不是响应式的，数据源写回之后靠 version 重新读 */
+const source = computed(() => {
+  void datasourceVersion.value;
+  const first = meta2d.data.datasources?.[0];
+  const url = String(first?.connectConfig?.url ?? '');
+  return { type: String(first?.type ?? 'WebSocket'), url: stripHz(url), hz: readHz(url), count: first?.dataPoints?.length ?? 0 };
+});
+
 /** 当前图纸的数据源里列了哪些数据点 */
 const dataPointOptions = computed(() => {
+  void datasourceVersion.value;
   const seen = new Set<string>();
   const out: { label: string; value: string }[] = [];
   for (const source of meta2d.data.datasources ?? []) {
@@ -199,6 +210,21 @@ watch(
     <h3>属性</h3>
 
     <template v-if="!pen">
+      <div class="head">
+        <strong>数据源</strong>
+        <small>{{ source.type }}</small>
+      </div>
+      <dl class="facts">
+        <dt>地址</dt>
+        <dd class="mono">{{ source.url || '—' }}</dd>
+        <dt>推送频率</dt>
+        <dd>{{ source.hz ? `${source.hz} Hz` : '工控机默认' }}</dd>
+        <dt>数据点</dt>
+        <dd>{{ source.count }} 个</dd>
+      </dl>
+      <n-button size="small" secondary block @click="emit('datasource')">配置数据源…</n-button>
+
+      <h4>怎么用</h4>
       <p class="hint">点画布上的图元，在这里改它的属性。</p>
       <p class="hint">从左边的图元库点一下，或者把图元拖到画布上，就是加图元。</p>
     </template>
@@ -404,6 +430,24 @@ h4 {
   font-size: 12px;
   line-height: 1.5;
   color: var(--dim);
+}
+.facts {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 4px 10px;
+  margin: 10px 0 10px;
+}
+.facts dt {
+  text-align: right;
+  color: var(--dim);
+}
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mono {
+  font: 12px/1.5 Consolas, 'Cascadia Mono', monospace;
 }
 .field {
   display: flex;

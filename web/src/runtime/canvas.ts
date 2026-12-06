@@ -11,7 +11,7 @@ import * as api from '../drawings/client';
 import { loadDraft } from '../drawings/drafts';
 import { isBuiltin, validateEnvelope, type DrawingEnvelope } from '../drawings/envelope';
 import { startDevice } from './device';
-import { startTelemetry } from './telemetry';
+import { startTelemetry, markAlive } from './telemetry';
 import { startLink } from './link';
 import { startTouch } from './touch';
 
@@ -153,6 +153,13 @@ export function copyOfCurrent(): DrawingEnvelope | null {
   return { id: newId(), name: `${currentName()} 副本`, kind: current.kind, data: template ? template.data : snapshot()!.data };
 }
 
+let reconnectNeeded = false; // 编辑期间改过数据源：回到运行模式时按新的数据源重新连接
+
+/** 编辑器改了图纸的数据源。连接在打开图纸时建立，改了要重新连一次才生效 */
+export function datasourceChanged() {
+  reconnectNeeded = true;
+}
+
 /** 进入（on=true）或退出编辑模式。电脑之外的设备不能编辑：进入的请求直接拒绝 */
 export function setEditing(on: boolean) {
   if (on && !ui.canEdit) return;
@@ -162,6 +169,13 @@ export function setEditing(on: boolean) {
   if (!on) {
     // 编辑时新加的数据点绑定要告诉引擎的通信线程，回到运行模式后数据才会流到新绑定的图元上
     meta2d.calcBoundDataPoints();
+    if (reconnectNeeded) {
+      reconnectNeeded = false;
+      // startConnections(true)：先断开现有连接，再按图纸里的数据源重新连接。
+      // 刚连上要等一小会儿才有数据，断线判定从现在重新计时
+      meta2d.startConnections(true);
+      markAlive();
+    }
     fit();
   }
 }

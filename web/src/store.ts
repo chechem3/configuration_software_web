@@ -23,6 +23,10 @@ export const ui = reactive({
   drawings: [] as DrawingMeta[],
   /** 当前图纸有没保存的修改 */
   dirty: false,
+  /** 手机版布局（触屏且屏幕小）：打开手机版图纸。判定在 runtime/device.ts，刷新即重算 */
+  phoneLayout: false,
+  /** 这台设备能不能编辑图纸（鼠标类指针，且窗口够宽）。不能编辑的设备不显示任何编辑入口 */
+  canEdit: false,
 });
 
 export const link = reactive({

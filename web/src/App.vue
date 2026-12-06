@@ -8,6 +8,7 @@ import { boot, currentName, relayout, restoreDraft, setEditing } from './runtime
 import { link, ui } from './store';
 import { clearDraft, draftTime, hasDraft } from './drawings/drafts';
 import OfflineBanner from './ui/OfflineBanner.vue';
+import PhoneHint from './ui/PhoneHint.vue';
 import Toolbar from './ui/Toolbar.vue';
 
 const Editor = defineAsyncComponent(() => import('./editor/Editor.vue'));
@@ -25,18 +26,29 @@ watch(
   { immediate: true },
 );
 
+// 手机版布局：画布让出底部 56px 给工具条（body.phone，见 style.css）。同步方式同上
+watch(
+  () => ui.phoneLayout,
+  async (phone) => {
+    document.body.classList.toggle('phone', phone);
+    await nextTick();
+    relayout();
+  },
+  { immediate: true },
+);
+
 // 启动时地址参数指定的图纸打不开（工控机不可达、图纸不存在或内容不合法）：画布已经回到默认页，这里把原因告诉使用者
 const notice = ref('');
 boot().then((message) => (notice.value = message ?? ''));
 
 // 这张图纸在本机留有没保存的草稿：问一下是恢复还是丢弃。
-// 不处理就进了编辑模式也没关系，编辑器会直接接着改草稿里的内容
+// 不处理就进了编辑模式也没关系，编辑器会直接接着改草稿里的内容。不能编辑的设备上不问（进了编辑模式也没法改）
 const draftId = ref('');
 const draftAt = ref<Date | null>(null);
 watch(
-  [() => ui.drawingId, () => ui.mode],
+  [() => ui.drawingId, () => ui.mode, () => ui.canEdit],
   ([id]) => {
-    const found = ui.mode === 'run' && hasDraft(id);
+    const found = ui.mode === 'run' && ui.canEdit && hasDraft(id);
     draftId.value = found ? id : '';
     draftAt.value = found ? draftTime(id) : null;
   },
@@ -62,6 +74,7 @@ const when = (d: Date) => d.toLocaleString('zh-CN', { hour12: false });
   </div>
   <div v-if="notice" class="notice" role="alert" title="点一下关闭" @click="notice = ''">{{ notice }}</div>
   <Toolbar />
+  <PhoneHint />
   <Editor v-if="ui.mode === 'edit'" />
 </template>
 
@@ -80,6 +93,8 @@ const when = (d: Date) => d.toLocaleString('zh-CN', { hour12: false });
   cursor: pointer;
   pointer-events: auto;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .notice {
   border: 1px solid rgba(255, 196, 107, 0.55);
@@ -99,8 +114,15 @@ const when = (d: Date) => d.toLocaleString('zh-CN', { hour12: false });
   color: var(--text);
   cursor: default;
   z-index: 20;
+  overflow: visible; /* 按钮不裁；文字那一段自己省略 */
+}
+.draft-bar span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .draft-bar button {
+  flex-shrink: 0;
   appearance: none;
   padding: 3px 12px;
   border-radius: 999px;

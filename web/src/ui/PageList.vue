@@ -1,18 +1,24 @@
 <script setup lang="ts">
 // 页面列表：内置页 + 存在工控机上的图纸。可以打开、新建（空白，或复制当前页）、重命名、删除。
 // 入口部分不用组件库（手机也会下载它），样式与工具条一致。
+// 电脑之外的设备只能查看：不渲染新建、重命名、删除。
 //
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { ui } from '../store';
-import { copyOfCurrent, openDrawing, setEditing } from '../runtime/canvas';
-import { blankDrawing, builtinList, DEFAULT_DRAWING } from '../drawings/builtin';
+import { copyOfCurrent, homeDrawing, openDrawing, setEditing } from '../runtime/canvas';
+import { blankDrawing, builtinList } from '../drawings/builtin';
 import { get, list, put, reason, remove } from '../drawings/client';
 import { clearDraft, listDrafts } from '../drawings/drafts';
 import { validateEnvelope, type DrawingMeta } from '../drawings/envelope';
 
 const emit = defineEmits<{ close: [] }>();
 
-const builtin = builtinList();
+/** 手机版布局下把手机版图纸排在最前面 */
+const builtin = computed(() => {
+  const all = builtinList();
+  if (!ui.phoneLayout) return all;
+  return [...all.filter((d) => d.kind === 'mobile'), ...all.filter((d) => d.kind !== 'mobile')];
+});
 /** 本机留有没保存草稿的图纸（打开面板时看一眼） */
 const drafts = new Set(listDrafts());
 const busy = ref(false); // 正在和工控机通信
@@ -129,7 +135,7 @@ function askDelete(id: string) {
     clearDraft(id); // 它的草稿也不留了
     drafts.delete(id);
     await reload();
-    if (ui.drawingId === id) await openDrawing(DEFAULT_DRAWING);
+    if (ui.drawingId === id) await openDrawing(homeDrawing());
   });
 }
 
@@ -154,7 +160,7 @@ const time = (iso?: string) => (iso ? new Date(iso).toLocaleString('zh-CN', { ho
 
     <h4>我的图纸<small>存在工控机上</small></h4>
     <p v-if="unreachable" class="warn">工控机不可达，图纸列表取不到；内置页照常可用。请确认模拟器已启动（<code>npm run simulate</code>）。</p>
-    <p v-else-if="!ui.drawings.length" class="dim">还没有自己的图纸，从下面新建一张。</p>
+    <p v-else-if="!ui.drawings.length" class="dim">{{ ui.canEdit ? '还没有自己的图纸，从下面新建一张。' : '还没有自己的图纸。新建和修改请在电脑上操作。' }}</p>
     <div v-for="d in ui.drawings" :key="d.id" :class="{ row: true, on: isOpen(d.id) }">
       <form v-if="renaming === d.id" class="rename" @submit.prevent="saveRename" @keydown.esc.stop="renaming = ''">
         <input :ref="setRenameInput" v-model="newName" maxlength="40" aria-label="新的图纸名称" />
@@ -168,14 +174,16 @@ const time = (iso?: string) => (iso ? new Date(iso).toLocaleString('zh-CN', { ho
           <span v-if="drafts.has(d.id)" class="unsaved" title="本机有没保存的修改">未保存</span>
           <span v-if="isOpen(d.id)" class="now">正在显示</span>
         </button>
-        <button title="重命名" @click="startRename(d)">重命名</button>
-        <button :class="{ danger: confirming === d.id }" :title="confirming === d.id ? '再点一次确认删除' : '删除'" @click="askDelete(d.id)">
-          {{ confirming === d.id ? '确认删除' : '删除' }}
-        </button>
+        <template v-if="ui.canEdit">
+          <button title="重命名" @click="startRename(d)">重命名</button>
+          <button :class="{ danger: confirming === d.id }" :title="confirming === d.id ? '再点一次确认删除' : '删除'" @click="askDelete(d.id)">
+            {{ confirming === d.id ? '确认删除' : '删除' }}
+          </button>
+        </template>
       </template>
     </div>
 
-    <div class="actions">
+    <div v-if="ui.canEdit" class="actions">
       <button :disabled="busy" @click="create(false)">新建空白图纸</button>
       <button :disabled="busy" @click="create(true)">复制当前页</button>
     </div>

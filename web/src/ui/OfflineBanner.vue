@@ -18,16 +18,20 @@ const wsLabel = WS_URL.replace(/^wss?:\/\//, '');
 </template>
 
 <style scoped>
+/* 高度、排法由 style.css 的变量定：手机上说明文字折到第二行（body.phone） */
 .offline {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 46px;
+  height: var(--banner-h);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: var(--banner-wrap);
   gap: 12px;
+  row-gap: 2px;
+  padding: 0 12px;
   background: linear-gradient(90deg, rgba(40, 12, 16, 0.96), rgba(52, 14, 18, 0.96), rgba(40, 12, 16, 0.96));
   border-bottom: 1px solid rgba(255, 77, 79, 0.55);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -36,10 +40,18 @@ const wsLabel = WS_URL.replace(/^wss?:\/\//, '');
   font-size: 15px;
   color: #ff8a8a;
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
+/* 窄屏下放不下就省略，不撑破横幅 */
 .offline small {
+  min-width: 0;
+  flex-basis: var(--banner-small);
   font-size: 13px;
   color: var(--dim);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .offline code {
   font-family: Consolas, 'Cascadia Mono', monospace;

@@ -6,12 +6,14 @@
 //
 import { createMeta2d, Mode, type Meta2d } from '@meta2d/core';
 import { ui } from '../store';
-import { DEFAULT_DRAWING, builtinEnvelope, builtinMeta, builtinView, drawingFromUrl, newId, toBuiltinId } from '../drawings/builtin';
+import { DEFAULT_DRAWING, MOBILE_DRAWING, builtinEnvelope, builtinMeta, builtinView, drawingFromUrl, newId, toBuiltinId } from '../drawings/builtin';
 import * as api from '../drawings/client';
 import { loadDraft } from '../drawings/drafts';
 import { isBuiltin, validateEnvelope, type DrawingEnvelope } from '../drawings/envelope';
+import { startDevice } from './device';
 import { startTelemetry } from './telemetry';
 import { startLink } from './link';
+import { startTouch } from './touch';
 
 // ---------------------------------------------------------------- 画布
 // index.html 里的 <le5le-meta2d id="meta2d">。它排在模块脚本之前，这里一定取得到。
@@ -21,6 +23,7 @@ export const meta2d = document.querySelector<Meta2d>('#meta2d')!;
 /** 当前打开的图纸 */
 let current: DrawingEnvelope | null = null;
 let openSeq = 0; // 异步取图纸期间可能又打开了别的图纸，以最后一次为准
+let chosen = false; // 地址参数或使用者指定过要看的图纸：之后设备判定变了也不再自动换页
 
 export function fit() {
   // 编辑模式下让用户自由缩放、平移，不强拉回"适配窗口"
@@ -77,11 +80,17 @@ async function loadUserDrawing(id: string): Promise<DrawingEnvelope> {
   return check.envelope;
 }
 
+/** 这种屏幕默认打开的图纸：手机版布局用手机版图纸，其余用电脑版驾驶舱 */
+export function homeDrawing(): string {
+  return ui.phoneLayout ? MOBILE_DRAWING : DEFAULT_DRAWING;
+}
+
 /**
  * 打开一张图纸并回到运行模式。内置页由代码生成；用户图纸从工控机取。
  * 取不到或内容不合法时抛错（Error，message 可以直接给使用者看），画布保持原样。
  */
 export async function openDrawing(id: string): Promise<void> {
+  chosen = true;
   const seq = ++openSeq;
   const envelope = isBuiltin(id) ? builtinEnvelope(id) : await loadUserDrawing(id);
   if (seq !== openSeq) return;
@@ -144,8 +153,9 @@ export function copyOfCurrent(): DrawingEnvelope | null {
   return { id: newId(), name: `${currentName()} 副本`, kind: current.kind, data: template ? template.data : snapshot()!.data };
 }
 
-/** 进入（on=true）或退出编辑模式 */
+/** 进入（on=true）或退出编辑模式。电脑之外的设备不能编辑：进入的请求直接拒绝 */
 export function setEditing(on: boolean) {
+  if (on && !ui.canEdit) return;
   if ((ui.mode === 'edit') === on) return;
   ui.mode = on ? 'edit' : 'run';
   meta2d.setMode(on ? Mode.Edit : Mode.Run);
@@ -168,11 +178,27 @@ meta2d.on('*', (type: string) => {
 
 meta2d.on('resizeView', () => fit());
 
+// ---------------------------------------------------------------- 设备变化
+/**
+ * 设备判定变了（横竖屏切换、窗口大小跨过阈值、DevTools 切换设备模拟）。
+ * 变得不能编辑了就退出编辑模式（没保存的修改编辑器已经写进草稿）。
+ * 看的是自动打开的首页时，换成这种屏幕对应的首页；使用者自己选过图纸就不动。
+ */
+function onDevice() {
+  if (!ui.canEdit && ui.mode === 'edit') setEditing(false);
+  const home = homeDrawing();
+  const onHome = ui.drawingId === DEFAULT_DRAWING || ui.drawingId === MOBILE_DRAWING;
+  if (chosen || ui.mode !== 'run' || !onHome || ui.drawingId === home) return;
+  void openDrawing(home)
+    .then(() => (chosen = false))
+    .catch((e: unknown) => console.warn(`[canvas] 打开首页 ${home} 失败：${api.reason(e)}`));
+}
+
 // ---------------------------------------------------------------- 启动
 /**
  * 启动：注册图元库、接上数据链路、打开图纸。
- * 打开地址参数 ?view= 指定的图纸；打不开（工控机不可达、图纸不存在或内容不合法）就回到默认页，
- * 把原因作为返回值交给界面显示。
+ * 打开地址参数 ?view= 指定的图纸；没写就打开这种屏幕的首页（手机版布局是手机版图纸，其余是电脑版驾驶舱）。
+ * 打不开（工控机不可达、图纸不存在或内容不合法）就回到首页，把原因作为返回值交给界面显示。
  */
 export async function boot(): Promise<string | null> {
   await meta2d.ready;
@@ -182,14 +208,17 @@ export async function boot(): Promise<string | null> {
   meta2d.setMode(Mode.Run);
   // 数据一到就显示：批量发送的最小间隔 16ms（约 60Hz），上一批没画完则合并为最新值
   meta2d.setOptions({ patchQueueDelay: 16 });
+  startDevice(onDevice);
   startTelemetry(meta2d);
   startLink(meta2d);
-  const wanted = drawingFromUrl() ?? DEFAULT_DRAWING;
+  startTouch(meta2d);
+  const wanted = drawingFromUrl();
   try {
-    await openDrawing(wanted);
+    await openDrawing(wanted ?? homeDrawing());
+    chosen = wanted !== null; // 没指定图纸时打开的是首页：之后设备判定变了，首页跟着换
     return null;
   } catch (e) {
-    await openDrawing(DEFAULT_DRAWING);
+    await openDrawing(homeDrawing());
     return `${api.reason(e)}，已打开默认页`;
   }
 }

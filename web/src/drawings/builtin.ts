@@ -11,7 +11,8 @@ import { cockpit } from '../views/cockpit';
 import { wheels } from '../views/wheels';
 import { trends } from '../views/trends';
 import { gg } from '../views/gg';
-import { BUILTIN_PREFIX, type DrawingEnvelope, type DrawingMeta } from './envelope';
+import { MOBILE_H, MOBILE_W, mobileCockpit } from '../views/mobileCockpit';
+import { BUILTIN_PREFIX, type DrawingEnvelope, type DrawingKind, type DrawingMeta } from './envelope';
 
 // ---------------------------------------------------------------- 数据源地址
 const qs = new URLSearchParams(location.search);
@@ -37,31 +38,51 @@ function desktopPage(label: string, view: ViewName, pens: () => AnyPen[]): Meta2
   };
 }
 
-/** 内置页一览：视图名 → 名称和生成函数 */
-const PAGES: Record<ViewName, { name: string; build: () => Meta2dData }> = {
-  cockpit: { name: '驾驶舱', build: () => desktopPage('驾驶舱', 'cockpit', cockpit) },
-  wheels: { name: '轮速', build: () => desktopPage('轮速', 'wheels', wheels) },
-  trends: { name: '趋势曲线', build: () => desktopPage('趋势曲线', 'trends', trends) },
-  gg: { name: 'G-G 图', build: () => desktopPage('G-G 图', 'gg', gg) },
+/** 手机版的背景比图纸大得多：屏幕比图纸高时，上下露出来的也是背景，不是空白 */
+const wideBackdrop = (): AnyPen => ({ id: 'backdrop', type: 'backdrop', x: -2 * MOBILE_W, y: -2 * MOBILE_H, width: 5 * MOBILE_W, height: 5 * MOBILE_H });
+
+/** 手机版图纸：背景 + 传感器 + 页面内容 + 数据源 */
+function mobilePage(): Meta2dData {
+  return {
+    name: '车辆状态实时监测 · 手机版',
+    width: MOBILE_W,
+    height: MOBILE_H,
+    x: 0,
+    y: 0,
+    scale: 1,
+    pens: [wideBackdrop(), ...sensors(), ...mobileCockpit()],
+    datasources: [datasource(WS_URL, DATA_POINTS)],
+  };
+}
+
+/** 内置页一览：视图名 → 名称、种类和生成函数 */
+const PAGES: Record<string, { name: string; kind: DrawingKind; build: () => Meta2dData }> = {
+  cockpit: { name: '驾驶舱', kind: 'desktop', build: () => desktopPage('驾驶舱', 'cockpit', cockpit) },
+  wheels: { name: '轮速', kind: 'desktop', build: () => desktopPage('轮速', 'wheels', wheels) },
+  trends: { name: '趋势曲线', kind: 'desktop', build: () => desktopPage('趋势曲线', 'trends', trends) },
+  gg: { name: 'G-G 图', kind: 'desktop', build: () => desktopPage('G-G 图', 'gg', gg) },
+  mobileCockpit: { name: '手机版驾驶舱', kind: 'mobile', build: mobilePage },
 };
 
-const VIEWS = Object.keys(PAGES) as ViewName[];
+const VIEWS = Object.keys(PAGES);
 
 export const builtinId = (view: string) => BUILTIN_PREFIX + view;
 /** 内置页的 id 去掉前缀后的视图名；不是内置页返回 null */
-export function builtinView(id: string): ViewName | null {
+export function builtinView(id: string): string | null {
   if (!id.startsWith(BUILTIN_PREFIX)) return null;
   const view = id.slice(BUILTIN_PREFIX.length);
-  return (VIEWS as string[]).includes(view) ? (view as ViewName) : null;
+  return VIEWS.includes(view) ? view : null;
 }
 /** 内置页的短名（cockpit）或完整 id（builtin:cockpit）都认，统一成完整 id；不是内置页返回 null */
 export function toBuiltinId(nameOrId: string): string | null {
-  const view = builtinView(nameOrId) ?? ((VIEWS as string[]).includes(nameOrId) ? (nameOrId as ViewName) : null);
+  const view = builtinView(nameOrId) ?? (VIEWS.includes(nameOrId) ? nameOrId : null);
   return view ? builtinId(view) : null;
 }
 
-/** 默认打开的图纸 */
+/** 电脑上默认打开的图纸 */
 export const DEFAULT_DRAWING = builtinId('cockpit');
+/** 手机版布局下默认打开的图纸 */
+export const MOBILE_DRAWING = builtinId('mobileCockpit');
 
 /** 地址参数 ?view= 指定的图纸。认三种写法：内置页短名（cockpit）、完整 id（builtin:cockpit、u_xxx）；没写或写错了返回 null */
 export function drawingFromUrl(): string | null {
@@ -78,7 +99,7 @@ export const builtinList = (): DrawingMeta[] => VIEWS.map((view) => builtinMeta(
 /** 内置页在页面列表里的样子；id 不是内置页时返回 null */
 export function builtinMeta(id: string): DrawingMeta | null {
   const view = builtinView(id);
-  return view ? { id, name: PAGES[view].name, kind: 'desktop' } : null;
+  return view ? { id, name: PAGES[view].name, kind: PAGES[view].kind } : null;
 }
 
 /** 生成一张内置页的图纸。id 不是内置页时返回 null */

@@ -191,12 +191,14 @@ onUnmounted(() => {
 <template>
   <n-config-provider :theme="darkTheme" :theme-overrides="THEME" :locale="zhCN" :date-locale="dateZhCN">
     <div class="ed-bar">
-      <n-button type="primary" size="small" :loading="saving" :disabled="!ui.dirty" title="保存到工控机" @click="save">保存</n-button>
-      <n-button size="small" :disabled="!history.canUndo" title="撤销（画布上按 Ctrl+Z）" @click="meta2d.undo()">撤销</n-button>
-      <n-button size="small" :disabled="!history.canRedo" title="重做（画布上按 Ctrl+Y）" @click="meta2d.redo()">重做</n-button>
-      <n-button size="small" :disabled="!selection.length" title="删除选中的图元（背景和传感器不会删）" @click="removeSelected">删除</n-button>
-      <n-button size="small" title="整页放进窗口" @click="meta2d.fitView()">适配</n-button>
       <span class="ed-note" :class="{ bad: status.error, ok: !status.error && status.text }">{{ note }}</span>
+      <div class="ed-tools">
+        <n-button type="primary" size="small" :loading="saving" :disabled="!ui.dirty" title="保存到工控机" @click="save">保存</n-button>
+        <n-button size="small" :disabled="!history.canUndo" title="撤销（画布上按 Ctrl+Z）" @click="meta2d.undo()">撤销</n-button>
+        <n-button size="small" :disabled="!history.canRedo" title="重做（画布上按 Ctrl+Y）" @click="meta2d.redo()">重做</n-button>
+        <n-button size="small" :disabled="!selection.length" title="删除选中的图元（背景和传感器不会删）" @click="removeSelected">删除</n-button>
+        <n-button size="small" title="整页放进窗口" @click="meta2d.fitView()">适配</n-button>
+      </div>
     </div>
     <LibraryPanel @add="addAtCenter" />
     <div class="ed-right">
@@ -208,21 +210,39 @@ onUnmounted(() => {
 
 <style scoped>
 /* 界面层（#app）不拦截鼠标，编辑器的每块自己接收 */
+/* 编辑条贴在画布区域的左下角，和右下角的主工具条同一行：
+   图纸顶部是页头和页签，不放东西压着（竖屏的图纸填满画布高度时，页签就在画布最上沿） */
 .ed-bar {
   position: fixed;
-  top: 10px;
   left: calc(var(--panel-left) + 12px);
-  right: calc(var(--panel-right) + 12px);
+  right: calc(var(--toolbar-right) + 384px); /* 给主工具条让出位置 */
+  bottom: var(--toolbar-bottom);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+.ed-tools {
+  display: flex;
   flex-wrap: wrap;
   gap: 8px;
   pointer-events: auto;
 }
 .ed-note {
+  padding-left: 2px;
   font: 500 13px/1.4 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
   color: var(--dim);
+}
+.ed-note:empty {
+  display: none;
+}
+/* 画布区域窄到放不下并排的两条（窗口不到 1240px）时，编辑条挪到主工具条上方 */
+@media (max-width: 1239px) {
+  .ed-bar {
+    right: var(--toolbar-right);
+    bottom: calc(var(--toolbar-bottom) + 36px);
+  }
 }
 .ed-note.ok {
   color: var(--cyan);

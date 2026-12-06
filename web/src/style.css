@@ -9,6 +9,13 @@
      工具条和页面列表面板读这两个值 */
   --toolbar-bottom: 7px;
   --toolbar-right: 26px;
+  /* 工具条按钮的大小。手机上用手指点，按钮大一号 */
+  --tool-pad: 7px 14px;
+  --tool-font: 13px;
+  /* 断线横幅的高度和排法：画布给让出这么多。手机上文字折成两行，更高一点（body.phone 里改） */
+  --banner-h: 46px;
+  --banner-wrap: nowrap;
+  --banner-small: auto;
   /* 编辑模式：左右两块面板的宽度（编辑器自己用），画布夹在中间 */
   --panel-left: 256px;
   --panel-right: 328px;
@@ -35,18 +42,43 @@ le5le-meta2d {
   left: 0;
   width: 100vw;
   height: 100vh;
+  /* 触屏上不让浏览器拿触摸去做默认动作（滚动、缩放页面）：双指缩放、平移画布由应用自己处理（runtime/touch.ts） */
+  touch-action: none;
 }
 
 /* 数据中断：画布让出顶部 46px 给状态条，同时降低饱和度和亮度，一眼看出"数据不是实时的"。
    不加过渡动画：引擎不观察容器尺寸变化（应用代码在状态条切换时手动同步），过渡中的中间尺寸只会让画面发虚 */
 body.stale le5le-meta2d {
-  top: 46px;
-  height: calc(100vh - 46px);
+  top: var(--banner-h);
+  height: calc(100vh - var(--banner-h));
   filter: saturate(0.5) brightness(0.68);
 }
 body.stale {
   --toolbar-bottom: 53px;
 }
+
+/* 手机版布局（由运行时按设备判定加 body.phone）：画布让出底部 56px 给工具条，图纸不会被按钮压住 */
+body.phone le5le-meta2d {
+  left: 0;
+  right: 0;
+  width: auto;
+  bottom: 56px;
+  height: auto;
+}
+body.phone.stale le5le-meta2d {
+  top: var(--banner-h);
+  height: auto;
+}
+body.phone {
+  --toolbar-bottom: 9px;
+  --toolbar-right: 10px;
+  --tool-pad: 11px 13px;
+  --tool-font: 14px;
+  --banner-h: 58px;
+  --banner-wrap: wrap;
+  --banner-small: 100%;
+}
+/* 断线横幅出现在顶部，工具条还在画布下方那一条里，不用挪 */
 
 /* 编辑模式：画布让出左右面板的宽度（面板是界面层里的浮层，不在文档流里）。
    与断线横幅让出顶部高度是同一个做法：改这里的尺寸，应用代码随后让引擎重新量尺寸 */

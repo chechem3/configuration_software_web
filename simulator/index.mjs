@@ -2,10 +2,11 @@
 /**
  * CAN 信号模拟器 —— 在这个 demo 里扮演"工控机"。
  *
- * 它做三件事：
+ * 它做四件事：
  *   1. 按一段预设的驾驶循环，算出车速、四轮轮速、纵/横向加速度、转速、档位、踏板、方向盘转角等信号；
  *   2. 以固定频率（默认 50 Hz）把一帧 JSON 通过 WebSocket 广播给所有订阅者：ws://<本机IP>:<端口>/can
  *   3. 在 http://<本机IP>:<端口>/ 提供一个状态页
+ *   4. 提供图纸存取接口 http://<本机IP>:<端口>/drawings（见 drawings.mjs），图纸文件放在仓库根目录的 drawings/
  *
  * 它不认识任何 Web 服务：Web 端只是它的一个 WebSocket 客户端。
  * 真实项目里把 step() 换成"读 CAN 帧 + 按 DBC 解码"即可，广播部分不用动。
@@ -17,6 +18,7 @@
 import http from 'node:http';
 import os from 'node:os';
 import { WebSocketServer } from 'ws';
+import { handleDrawings } from './drawings.mjs';
 
 // ---------------------------------------------------------------- 参数
 function parseArgs(argv) {
@@ -205,7 +207,9 @@ function step(t, dt, phase, u) {
 }
 
 // ---------------------------------------------------------------- WebSocket 广播
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
+  // 图纸存取接口归 drawings.mjs 管，其余的在这里应答
+  if (await handleDrawings(req, res)) return;
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/status') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -352,6 +356,7 @@ server.listen(PORT, '0.0.0.0', () => {
   for (const ip of ips) {
     console.log(`[simulator]   局域网 ws://${ip}:${PORT}/can    状态页 http://${ip}:${PORT}/`);
   }
+  console.log(`[simulator]   图纸接口 http://<本机IP>:${PORT}/drawings（文件在仓库根目录的 drawings/）`);
 });
 
 process.on('SIGINT', () => {

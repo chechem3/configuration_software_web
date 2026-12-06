@@ -37,7 +37,8 @@ const stage = (key: string, value: string | number | null) => (pending[key] = va
 function apply(key: string) {
   const value = pending[key];
   delete pending[key];
-  if (value == null || value === '' || !pen.value) return;
+  // null = 数字框被清空了（没有有效的数），不写；'' = 文字被清空了（比如去掉标题），照写
+  if (value == null || !pen.value) return;
   if (get(key) === value) return;
   set({ [key]: value });
 }
@@ -266,7 +267,8 @@ watch(
           <n-select class="grow" :value="pen.textVertical ?? 1" :options="VERTICAL" size="small" @update:value="(v) => set({ textVertical: v })" />
         </div>
       </template>
-      <div class="field">
+      <!-- 自定义图元（面板、仪表…）自己上色，不吃引擎的填充色 -->
+      <div v-if="!custom" class="field">
         <span>填充色</span>
         <n-color-picker class="grow" :value="str(get('background'))" :modes="['hex', 'rgb']" size="small" @update:value="(v) => set({ background: v })" />
         <n-button size="tiny" quaternary title="改成透明" @click="set({ background: 'transparent' })">透明</n-button>
@@ -311,15 +313,16 @@ watch(
         <n-button size="tiny" quaternary title="加一条绑定" @click="addBinding">＋ 绑定</n-button>
       </h4>
       <p class="hint">数据源的某个数据点来了值，就写进这个图元的某个属性。</p>
-      <p v-if="!bindings.length" class="hint">还没绑定，所以不会跟着信号变。</p>
+      <p v-if="!dataPointOptions.length" class="hint">数据源里还没有数据点：点编辑条上的"数据源"按钮，把数据点填进去。</p>
+      <p v-else-if="!bindings.length" class="hint">还没绑定，所以不会跟着信号变。</p>
       <div v-for="(b, i) in bindings" :key="i" class="bind">
         <span>把</span>
+        <!-- 只能从数据源里选，不许自己输入：绑到一个不存在的数据点上，图元永远不会有数据，界面还不报错 -->
         <n-select
           class="grow"
           :value="b.bind?.id ?? null"
           :options="dataPointOptions"
           size="small"
-          tag
           filterable
           placeholder="数据点"
           @update:value="(v) => setBinding(i, { bind: { id: String(v) }, label: String(v) })"

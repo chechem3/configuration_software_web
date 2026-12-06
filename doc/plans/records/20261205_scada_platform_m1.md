@@ -1,7 +1,7 @@
 ---
 title: 组态软件平台化一期：可视化编辑器、图纸管理与移动端适配
 summary: 把 CAN 遥测 demo 升级成小型组态平台——界面改用 Vue 3 实现：可视化编辑器、图纸保存与多端共享、手机端只读查看，数据继续用 demo 模拟器
-status: Draft          # Idea / Draft / Locked / Done
+status: Locked         # Idea / Draft / Locked / Done
 class: L
 type:
 language: zh

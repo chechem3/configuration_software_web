@@ -23,6 +23,9 @@ body {
 
 le5le-meta2d {
   display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100vw;
   height: 100vh;
 }
@@ -30,82 +33,15 @@ le5le-meta2d {
 /* 数据中断：画布让出顶部 46px 给状态条，同时降低饱和度和亮度，一眼看出"数据不是实时的"。
    不加过渡动画：引擎不观察容器尺寸变化（应用代码在状态条切换时手动同步），过渡中的中间尺寸只会让画面发虚 */
 body.stale le5le-meta2d {
+  top: 46px;
   height: calc(100vh - 46px);
   filter: saturate(0.5) brightness(0.68);
 }
-body.stale .tools {
-  bottom: 53px;
-}
 
-/* 数据中断状态条：普通文档流元素（不脱离文档流），出现时把下面的画布顶下去 */
-.offline {
-  height: 46px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: linear-gradient(90deg, rgba(40, 12, 16, 0.96), rgba(52, 14, 18, 0.96), rgba(40, 12, 16, 0.96));
-  border-bottom: 1px solid rgba(255, 77, 79, 0.55);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  z-index: 10;
-}
-.offline[hidden] {
-  display: none;
-}
-.offline strong {
-  font-size: 15px;
-  color: #ff8a8a;
-  letter-spacing: 0.5px;
-}
-.offline small {
-  font-size: 13px;
-  color: var(--dim);
-}
-.offline code {
-  font-family: Consolas, 'Cascadia Mono', monospace;
-  color: var(--cyan);
-}
-.offline-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 14px var(--red);
-  animation: blink 0.9s ease-in-out infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0.25;
-  }
-}
-
-/* 右下角工具条：落在图纸的页脚那一行里，不遮挡内容 */
-.tools {
+/* 界面层：Vue 应用挂在这里，铺满全屏、盖在画布上方。
+   它自己不拦截鼠标，事件直接穿到画布（页签点击、编辑模式拖拽）；工具条、面板这些组件各自用 pointer-events: auto 接收事件 */
+#app {
   position: fixed;
-  right: 26px;
-  bottom: 7px;
-  display: flex;
-  gap: 8px;
-  z-index: 10;
-}
-.tools button {
-  appearance: none;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(120, 190, 255, 0.28);
-  background: rgba(10, 18, 36, 0.72);
-  color: var(--dim);
-  font: 500 13px/1 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
-}
-.tools button:hover {
-  color: var(--text);
-  border-color: rgba(120, 190, 255, 0.6);
-}
-.tools button.on {
-  color: #061018;
-  background: var(--cyan);
-  border-color: var(--cyan);
+  inset: 0;
+  pointer-events: none;
 }

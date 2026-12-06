@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -20,6 +21,8 @@ export default defineConfig({
     include: ['@meta2d/core > @lvcabral/upng'],
   },
   plugins: [
+    // 编译 .vue 文件（界面层）
+    vue(),
     {
       name: 'serve-pens-raw',
       configureServer(server) {

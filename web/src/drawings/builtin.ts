@@ -18,7 +18,12 @@ import { BUILTIN_PREFIX, type DrawingEnvelope, type DrawingKind, type DrawingMet
 const qs = new URLSearchParams(location.search);
 // 默认连"页面所在主机"的 8765 端口：模拟器和 Web 服务跑在同一台机器上时，局域网里的任何设备都能直接打开页面。
 // 也可以用 ?ws=ws://192.168.1.10:8765/can 指定别的地址。
-export const WS_URL = qs.get('ws') ?? `ws://${location.hostname || 'localhost'}:8765/can`;
+let wsUrl = qs.get('ws') ?? `ws://${location.hostname || 'localhost'}:8765/can`;
+// 页面地址上的 ?hz=<n>：向工控机申请更低的推送频率（比如手机用 ?hz=20，省电也省流量；规则见 simulator/index.mjs）。
+// ?ws= 里自己已经带了 hz 的，以它为准
+const hz = qs.get('hz');
+if (hz && !/[?&]hz=/.test(wsUrl)) wsUrl += `${wsUrl.includes('?') ? '&' : '?'}hz=${encodeURIComponent(hz)}`;
+export const WS_URL = wsUrl;
 
 // ---------------------------------------------------------------- 内置页
 /** 铺满整页的深色网格背景 */

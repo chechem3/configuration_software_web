@@ -1,0 +1,263 @@
+# 文档摘录
+
+下载日期 2026-12-06。Node 页面来自 https://nodejs.org/api/<名字>.md（"main"分支的最新文档，不是 22.22.3 的定版文档，条目里标了引入版本）。
+Python 页面来自 https://docs.python.org/3/library/<名字>.html（当时显示为 3.15.2 的文档）和 https://pip.pypa.io/en/stable/user_guide/（v26.3）。
+行号是下载文件里的行号。
+
+## Node：从 node_modules 找包
+--- node_modules.md:696-720
+    ## Loading from `node_modules` folders
+    
+    <!--type=misc-->
+    
+    If the module identifier passed to `require()` is not a
+    [built-in](#built-in-modules) module, and does not begin with `'/'`, `'../'`, or
+    `'./'`, then Node.js starts at the directory of the current module, and
+    adds `/node_modules`, and attempts to load the module from that location.
+    Node.js will not append `node_modules` to a path already ending in
+    `node_modules`.
+    
+    If it is not found there, then it moves to the parent directory, and so
+    on, until the root of the file system is reached.
+    
+    For example, if the file at `'/home/ry/projects/foo.js'` called
+    `require('bar.js')`, then Node.js would look in the following locations, in
+    this order:
+    
+    * `/home/ry/projects/node_modules/bar.js`
+    * `/home/ry/node_modules/bar.js`
+    * `/home/node_modules/bar.js`
+    * `/node_modules/bar.js`
+    
+    This allows programs to localize their dependencies, so that they do not
+    clash.
+
+## Node：NODE_PATH
+--- node_modules.md:732-744
+    If the `NODE_PATH` environment variable is set to a colon-delimited list
+    of absolute paths, then Node.js will search those paths for modules if they
+    are not found elsewhere.
+    
+    On Windows, `NODE_PATH` is delimited by semicolons (`;`) instead of colons.
+    
+    `NODE_PATH` was originally created to support loading modules from
+    varying paths before the current [module resolution][] algorithm was defined.
+    
+    `NODE_PATH` is still supported, but is less necessary now that the Node.js
+    ecosystem has settled on a convention for locating dependent modules.
+    Sometimes deployments that rely on `NODE_PATH` show surprising behavior
+    when people are unaware that `NODE_PATH` must be set. Sometimes a
+
+## Node：包和 package.json 的范围
+--- node_packages.md:46-56
+    ## Introduction
+    
+    A package is a folder tree described by a `package.json` file. The package
+    consists of the folder containing the `package.json` file and all subfolders
+    until the next folder containing another `package.json` file, or a folder
+    named `node_modules`.
+    
+    This page provides guidance for package authors writing `package.json` files
+    along with a reference for the [`package.json`][] fields defined by Node.js.
+    
+    ## Determining module system
+
+## Node：三种写法决定 .js 是哪种模块
+--- node_packages.md:58-106
+    ### Introduction
+    
+    Node.js will treat the following as [ES modules][] when passed to `node` as the
+    initial input, or when referenced by `import` statements or `import()`
+    expressions:
+    
+    * Files with an `.mjs` extension.
+    
+    * Files with a `.js` extension when the nearest parent `package.json` file
+      contains a top-level [`"type"`][] field with a value of `"module"`.
+    
+    * Strings passed in as an argument to `--eval`, or piped to `node` via `STDIN`,
+      with the flag `--input-type=module`.
+    
+    * Code containing syntax only successfully parsed as [ES modules][], such as
+      `import` or `export` statements or `import.meta`, with no explicit marker of
+      how it should be interpreted. Explicit markers are `.mjs` or `.cjs`
+      extensions, `package.json` `"type"` fields with either `"module"` or
+      `"commonjs"` values, or the `--input-type` flag. Dynamic `import()`
+      expressions are supported in either CommonJS or ES modules and would not force
+      a file to be treated as an ES module. See [Syntax detection][].
+    
+    Node.js will treat the following as [CommonJS][] when passed to `node` as the
+    initial input, or when referenced by `import` statements or `import()`
+    expressions:
+    
+    * Files with a `.cjs` extension.
+    
+    * Files with a `.js` extension when the nearest parent `package.json` file
+      contains a top-level field [`"type"`][] with a value of `"commonjs"`.
+    
+    * Strings passed in as an argument to `--eval` or `--print`, or piped to `node`
+      via `STDIN`, with the flag `--input-type=commonjs`.
+    
+    * Files with a `.js` extension with no parent `package.json` file or where the
+      nearest parent `package.json` file lacks a `type` field, and where the code
+      can evaluate successfully as CommonJS. In other words, Node.js tries to run
+      such "ambiguous" files as CommonJS first, and will retry evaluating them as ES
+      modules if the evaluation as CommonJS fails because the parser found ES module
+      syntax.
+    
+    Writing ES module syntax in "ambiguous" files incurs a performance cost, and
+    therefore it is encouraged that authors be explicit wherever possible. In
+    particular, package authors should always include the [`"type"`][] field in
+    their `package.json` files, even in packages where all sources are CommonJS.
+    Being explicit about the `type` of the package will future-proof the package in
+    case the default type of Node.js ever changes, and it will also make things
+    easier for build tools and loaders to determine how the files in the package
+    should be interpreted.
+--- node_packages.md:198-204
+    Within a package, the [`package.json`][] [`"type"`][] field defines how
+    Node.js should interpret `.js` files. If a `package.json` file does not have a
+    `"type"` field, `.js` files are treated as [CommonJS][].
+    
+    A `package.json` `"type"` value of `"module"` tells Node.js to interpret `.js`
+    files within that package as using [ES module][] syntax.
+    
+--- node_packages.md:225-230
+    Files ending with `.mjs` are always loaded as [ES modules][] regardless of
+    the nearest parent `package.json`.
+    
+    Files ending with `.cjs` are always loaded as [CommonJS][] regardless of the
+    nearest parent `package.json`.
+    
+
+## Node：没有标记时按语法判断
+--- node_packages.md:108-128
+    ### Syntax detection
+    
+    <!-- YAML
+    added:
+      - v21.1.0
+      - v20.10.0
+    changes:
+      - version:
+        - v22.7.0
+        - v20.19.0
+        pr-url: https://github.com/nodejs/node/pull/53619
+        description: Syntax detection is enabled by default.
+    -->
+    
+    > Stability: 1.2 - Release candidate
+    
+    Node.js will inspect the source code of ambiguous input to determine whether it
+    contains ES module syntax; if such syntax is detected, the input will be treated
+    as an ES module.
+    
+    Ambiguous input is defined as:
+
+## Node：直接执行 TypeScript（类型擦除）
+--- node_typescript.md:67-98
+    ## Type stripping
+    
+    <!-- YAML
+    added: v22.6.0
+    changes:
+      - version:
+          - v25.2.0
+          - v24.12.0
+        pr-url: https://github.com/nodejs/node/pull/60600
+        description: Type stripping is now stable.
+    -->
+    
+    By default Node.js will execute TypeScript files that contain only
+    erasable TypeScript syntax.
+    Node.js will replace TypeScript syntax with whitespace,
+    and no type checking is performed.
+    To disable this feature, use the flag [`--no-strip-types`][].
+    
+    The built-in TypeScript parser requires WebAssembly. If WebAssembly is
+    unavailable, parsing throws
+    [`ERR_WEBASSEMBLY_NOT_SUPPORTED`](errors.md#err_webassembly_not_supported).
+    Node.js does not provide a non-WebAssembly parser as a fallback.
+    
+    Node.js ignores `tsconfig.json` files and therefore
+    features that depend on settings within `tsconfig.json`,
+    such as paths or converting newer JavaScript syntax to older standards, are
+    intentionally unsupported. To get full TypeScript support, see [Full TypeScript support][].
+    
+    The type stripping feature is designed to be lightweight.
+    By intentionally not supporting syntaxes that require JavaScript code
+    generation, and by replacing inline types with whitespace, Node.js can run
+    TypeScript code without the need for source maps.
+--- node_typescript.md:133-158
+    * `.tsx` files are unsupported.
+    
+    As in JavaScript files, [file extensions are mandatory][] in `import` statements
+    and `import()` expressions: `import './file.ts'`, not `import './file'`. Because
+    of backward compatibility, file extensions are also mandatory in `require()`
+    calls: `require('./file.ts')`, not `require('./file')`, similar to how the
+    `.cjs` extension is mandatory in `require` calls in CommonJS files.
+    
+    The `tsconfig.json` option `allowImportingTsExtensions` will allow the
+    TypeScript compiler `tsc` to type-check files with `import` specifiers that
+    include the `.ts` extension.
+    
+    ### TypeScript features
+    
+    Since Node.js is only removing inline types, any TypeScript features that
+    involve _replacing_ TypeScript syntax with new JavaScript syntax will error.
+    
+    The most prominent features that require transformation are:
+    
+    * `Enum` declarations
+    * `namespace` with runtime code
+    * parameter properties
+    * import aliases
+    
+    `namespace`s that do not contain runtime code are supported.
+    This example will work correctly:
+--- node_typescript.md:219-235
+    ### Type stripping in dependencies
+    
+    To discourage package authors from publishing packages written in TypeScript,
+    Node.js refuses to handle TypeScript files inside folders under a `node_modules`
+    path.
+    
+    The [`--experimental-strip-private-modules`][] flag relaxes this restriction
+    for packages whose `package.json` contains `"private": true`, such as
+    workspace packages in a monorepo, which are not published to a registry.
+    The limitation to private packages should never be lifted,
+    as publishing packages with TypeScript sources
+    is highly discouraged.
+    Stripping types inside `node_modules` is intended only
+    for local development.
+    
+    ### Path aliases
+    
+
+## Python：虚拟环境是什么
+--- py_venv.html.html（去掉标签后，按关键词找的行）
+    The venv module supports creating lightweight “virtual environments”,
+    A virtual environment is created on top of an existing
+    Python installation, known as the virtual environment’s “base” Python, and by
+    point to those of the base Python used to create the environment.
+## Python：虚拟环境里的 site-packages 和 pyvenv.cfg
+--- py_site.html.html（去掉标签后，按关键词找的行）
+    For the head part, it uses sys.prefix and sys.exec_prefix; empty heads
+    lib/site-packages (on Windows) or
+    lib/pythonX.Y[t]/site-packages (on Unix and macOS). (The
+    Changed in version 3.14: site is no longer responsible for updating sys.prefix and
+    under Virtual Environments, sys.prefix and
+    the pyvenv.cfg file in sys.prefix is checked for site-specific
+    configurations. If the include-system-site-packages key exists and is set to
+    site-packages, otherwise they won’t.  If the system-level prefixes are not searched then
+## Python：sys.path 是怎么来的
+--- py_sys.html.html（去掉标签后，按关键词找的行）
+    the environment variable PYTHONPATH, plus an installation-dependent
+    of PYTHONPATH):
+## pip：推荐写法
+--- py_pip_user_guide.html（去掉标签后，按关键词找的行）
+    python -m pip &lt;pip arguments&gt;
+    python -m pip executes pip using the Python interpreter you
+    python -m pip install SomePackage            # latest version
+    python -m pip install SomePackage==1.0.4     # specific version
+
+(完)

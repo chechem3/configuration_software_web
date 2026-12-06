@@ -1,0 +1,54 @@
+node v22.22.3; python Python 3.11.15
+
+=== 1. 同一段 JavaScript 源码，放在不同扩展名的文件里，逐个用 node 执行 ===
+  node a.js       退出码 0   a.js ok
+  node b.mjs      退出码 0   b.mjs ok string
+  node c.cjs      退出码 0   c.cjs ok string
+  node d          退出码 0   no extension ok
+  node e.txt      退出码 0   e.txt ok
+  node h.json     退出码 0   
+  node i.py       退出码 1   ReferenceError: print is not defined
+  node pkg\x.js   退出码 0   pkg/x.js runs as an ES module string
+  node cjs\z.js   退出码 1   SyntaxError: Cannot use import statement outside a module
+  node -e 'console.log("eval ok")'  退出码 0 eval ok
+  python i.py   退出码 0 i.py ok   （同一份文件 node 不认，python 认）
+
+=== 2. node 直接执行 TypeScript ===
+  node t1_annot.ts      退出码 0   类型标注 ok 1
+  node t2_wrong.ts      退出码 0   类型写错照样运行: 我不是数字
+  node t3_imp_ext.ts    退出码 0   相对导入带 .ts 扩展名 ok 42
+  node t4_imp_noext.ts  退出码 1   throw new ERR_MODULE_NOT_FOUND(
+  node t5_enum.ts       退出码 1   SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript enum is not supported in strip-only mode
+  node t6_paramprop.ts  退出码 1   SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
+  node t7_angle.ts      退出码 1   SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: The angle-bracket syntax for type assertions, `<T>expr`, is not supported in type strip mode. Instead
+  node t8_as.ts         退出码 0   as 断言 ok 1
+  node t9_iface.ts      退出码 0   interface ok 2
+  node t10_generics.ts  退出码 0   泛型 ok 3
+  （t1–t10 的文件内容）
+    t1_annot.ts: const n: number = 1; console.log("类型标注 ok", n)
+    t2_wrong.ts: const n: number = "我不是数字"; console.log("类型写错照样运行:", n)
+    t3_imp_ext.ts: import { v } from "./lib.ts"; console.log("相对导入带 .ts 扩展名 ok", v)
+    t4_imp_noext.ts: import { v } from "./lib"; console.log(v)
+    t5_enum.ts: enum E { A } console.log("enum", E.A)
+    t6_paramprop.ts: class A { constructor(public x: number) {} } console.log(new A(1).x)
+    t7_angle.ts: const x = <number>1; console.log(x)
+    t8_as.ts: const x = 1 as number; console.log("as 断言 ok", x)
+    t9_iface.ts: interface P { a: number } ⏎ const q: P = { a: 2 }; console.log("interface ok", q.a)
+    t10_generics.ts: function f<T>(x: T): T { return x } console.log("泛型 ok", f(3))
+  node --no-experimental-strip-types t1_annot.ts  退出码 1 SyntaxError: Missing initializer in const declaration
+  node --experimental-transform-types t5_enum.ts  退出码 0 enum 0
+  node --help 里与类型擦除有关的行:
+    --experimental-transform-types
+    --no-experimental-strip-types
+
+=== 3. 内置模块清单 ===
+  Node v22.22.3: require('node:module').builtinModules 共 68 项（去掉下划线开头的内部模块后 54 项）
+  assert assert/strict async_hooks buffer child_process cluster console constants crypto dgram diagnostics_channel dns dns/promises domain events fs fs/promises http http2 https inspector inspector/promises module net os path path/posix path/win32 perf_hooks process punycode querystring readline readline/promises repl stream stream/consumers stream/promises stream/web string_decoder sys timers timers/promises tls trace_events tty url util util/types v8 vm wasi worker_threads zlib
+  本次对照里点名的模块在不在: http✓ https✓ net✓ http2✓ os✓ fs✓ path✓ child_process✓ worker_threads✓ cluster✓ crypto✓ zlib✓ url✓ querystring✓ dns✓ tls✓ dgram✓ events✓ stream✓ timers✓ readline✓ assert✓ util✓ test✗ sqlite✗
+    node -e require("node:sqlite")  退出码 0 node:sqlite 可加载 function
+    node -e require("node:test")  退出码 0 node:test 可加载 function
+    node -e require("node:util")  退出码 0 node:util 可加载 function
+    node:csv: ERR_UNKNOWN_BUILTIN_MODULE
+  Python: sys.stdlib_module_names 共 305 项
+  本次对照里点名的模块在不在: subprocess✓ threading✓ multiprocessing✓ socket✓ http✓ json✓ hashlib✓ zlib✓ csv✓ sqlite3✓ pathlib✓ tkinter✓ venv✓ asyncio✓ decimal✓ statistics✓ xml✓ email✓
+  说明：两边的项数不能直接比多少，Node 把 http、https 这类分开计，Python 把 tkinter、idle、test 这类也计入。

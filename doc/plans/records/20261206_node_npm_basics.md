@@ -1,8 +1,8 @@
 ---
 title: Node 与 npm 的运行机制：在本仓库上的对照与实测
 summary: 围绕本仓库 demo 回答 Node 怎么运行文件、TypeScript 能否直接跑、内置模块与 npm 对应 Python 的什么、包是怎么被找到的、node_modules 的布局、npm 与 Vite 的关系、网页怎么单独启动
-status: Idea           # Idea / Draft / Locked / Done
-class:                # S / M / L（成稿时填）
+status: Done           # Idea / Draft / Locked / Done
+class: S               # S / M / L（成稿时填）
 type: research
 language: zh
 packages: []
@@ -54,3 +54,9 @@ mr:                   # gsw-ship 开完 MR/PR 后填链接
 ## Steps
 
 ## Result
+
+2026-12-06 完成，产出 `doc/research/202612062054_Node与npm的运行机制：在本仓库上的对照与实测.md`，附件在同名目录。
+
+- 十个问题都按"实测 + Node/Python 文档"回答了，结论 8 条在文档开头。
+- 实测中和上一轮口头说法不一致的三处已在文档第 9 节更正：`node h.json` 不报错、Node 有 `node:sqlite`、本机 Python 版本。
+- 没有涉及产品代码的改动，也没有引出要落地的功能。仍然开着的点在文档"开放问题"里，都是没有量到或没有查到依据的细节。

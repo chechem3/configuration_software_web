@@ -280,7 +280,11 @@ examples/editor-demo-page.json   用编辑器从空白搭出来的演示页
 
 为什么选 Meta2d.js、还比较过哪些开源组态框架、各自的许可证有什么限制，见
 [`doc/research/202612032201_开源Web组态框架调研.md`](doc/research/202612032201_开源Web组态框架调研.md)；
-文末的「实测记录」是本 demo 的测试数据和引擎的坑。`doc/plans/` 里是对应的计划记录。
+文末的「实测记录」是本 demo 的测试数据和引擎的坑。
+
+组态平台这一期（可视化编辑器、图纸管理、手机端只读、推送频率与拥塞保护）为什么做、
+方案怎么定的、验收怎么查，见计划记录
+[`doc/plans/records/20261205_scada_platform_m1.md`](doc/plans/records/20261205_scada_platform_m1.md)。
 
 ## 许可
 

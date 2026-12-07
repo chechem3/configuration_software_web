@@ -8,22 +8,12 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <!-- 数据中断提示：页面顶部的一条状态条。出现时画布下移并重新适配窗口，不遮挡任何内容 -->
-    <div class="offline" id="offline" hidden>
-      <span class="offline-dot"></span>
-      <strong>没有收到 CAN 信号</strong>
-      <small>请确认模拟器已启动：<code>npm run simulate</code>（ws://<span id="offline-ws"></span>）· <span id="offline-retry">正在连接…</span></small>
-    </div>
-
-    <!-- 组态画布：整个页面就是这一张 1920×1080 的"图纸"，自动缩放铺满窗口 -->
+    <!-- 组态画布：整个页面就是这一张 1920×1080 的"图纸"，自动缩放铺满窗口。
+         它是页面里的静态元素，不放进 Vue 的模板：Vue 重建 DOM 时会把它从文档里摘下来，引擎的工作线程随之销毁 -->
     <le5le-meta2d id="meta2d"></le5le-meta2d>
 
-    <!-- 右下角小工具条 -->
-    <div class="tools">
-      <button id="btn-edit" title="进入组态编辑模式：可以拖动、缩放、增删图元">编辑模式</button>
-      <button id="btn-fit" title="恢复自动适配窗口">适配窗口</button>
-      <button id="btn-export" title="把当前图纸导出为 JSON">导出组态 JSON</button>
-    </div>
+    <!-- 界面层（Vue 应用的挂载点）：铺满全屏、盖在画布上方，但不拦截鼠标；工具条、断线横幅这些组件自己接收事件 -->
+    <div id="app"></div>
 
     <script>
       // 把运行期错误收集到 window.__errors，方便在控制台之外排查

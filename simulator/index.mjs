@@ -2,10 +2,12 @@
 /**
  * CAN 信号模拟器 —— 在这个 demo 里扮演"工控机"。
  *
- * 它做三件事：
+ * 它做四件事：
  *   1. 按一段预设的驾驶循环，算出车速、四轮轮速、纵/横向加速度、转速、档位、踏板、方向盘转角等信号；
- *   2. 以固定频率（默认 50 Hz）把一帧 JSON 通过 WebSocket 广播给所有订阅者：ws://<本机IP>:<端口>/can
- *   3. 在 http://<本机IP>:<端口>/ 提供一个状态页
+ *   2. 以固定频率（默认 50 Hz）把一帧 JSON 通过 WebSocket 广播给所有订阅者：ws://<本机IP>:<端口>/can。
+ *      每条连接可以用地址参数申请更低的推送频率：ws://<本机IP>:<端口>/can?hz=20（电脑 50 Hz、手机 20 Hz，各取所需）；
+ *   3. 在 http://<本机IP>:<端口>/ 提供一个状态页（每条连接的推送频率、积压字节数，以及进程内存）；
+ *   4. 提供图纸存取接口 http://<本机IP>:<端口>/drawings（见 drawings.mjs），图纸文件放在仓库根目录的 drawings/
  *
  * 它不认识任何 Web 服务：Web 端只是它的一个 WebSocket 客户端。
  * 真实项目里把 step() 换成"读 CAN 帧 + 按 DBC 解码"即可，广播部分不用动。
@@ -17,6 +19,7 @@
 import http from 'node:http';
 import os from 'node:os';
 import { WebSocketServer } from 'ws';
+import { handleDrawings } from './drawings.mjs';
 
 // ---------------------------------------------------------------- 参数
 function parseArgs(argv) {
@@ -205,7 +208,9 @@ function step(t, dt, phase, u) {
 }
 
 // ---------------------------------------------------------------- WebSocket 广播
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
+  // 图纸存取接口归 drawings.mjs 管，其余的在这里应答
+  if (await handleDrawings(req, res)) return;
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/status') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -236,18 +241,92 @@ const startedAt = Date.now();
 let phaseIdx = 0;
 let phaseT = 0;
 let simT = 0;
-let sent = 0;
-let sentWindowStart = Date.now();
+let ticks = 0;
+let rateWindowStart = Date.now();
 let measuredHz = 0;
 
+// ---------------------------------------------------------------- 每条连接的推送节奏与拥塞保护
+// 一条连接的积压（ws.bufferedAmount：已经交给 WebSocket、还没写进网络的字节数）超过 16 KB，说明对面收得比这边发得慢
+// （设备卡死、浏览器标签页被挂起、网络拥塞）。再发也只是排队占内存：丢掉这一帧，等下一个发送时刻发最新的一帧。
+// 积压一直不退、持续 30 秒，就认定对面已经不读了：断开这条连接（浏览器端会按 3s → 6s → 10s 自动重连）。
+const BACKLOG_LIMIT = 16 * 1024;
+const STALL_LIMIT_MS = 30000;
+
+/** 每条连接的推送节奏和积压情况。键是 wss.clients 里的 WebSocket，值里不放它（/status 要把值序列化出来） */
+const peers = new Map();
+let peerSeq = 0;
+
+/**
+ * 连接地址上的 ?hz=<n>：这条连接申请的推送频率（比如手机用 ?hz=20）。
+ * 不写、或不是正整数（0、负数、小数、abc）→ 服务端默认频率；超过服务端上限 → 按上限。
+ */
+function clientHz(raw) {
+  if (!/^\d+$/.test(raw ?? '')) return HZ;
+  return Math.min(Number(raw), HZ) || HZ;
+}
+
+/** 把最新的一帧推给所有连接。每条连接按自己的节奏发：到了它的发送时刻就发这一帧，中间的帧直接丢，不排队 */
+function broadcast(payload, now) {
+  for (const ws of wss.clients) {
+    if (ws.readyState !== ws.OPEN) continue;
+    const p = peers.get(ws);
+    if (!p) continue;
+    if (now - p.windowStart >= 1000) {
+      p.sentHz = r1((p.sent * 1000) / (now - p.windowStart));
+      p.sent = 0;
+      p.windowStart = now;
+    }
+    if (now < p.nextAt) continue;
+    p.nextAt += p.intervalMs;
+    if (now - p.nextAt > p.intervalMs * 4) p.nextAt = now + p.intervalMs; // 进程被卡住过：不连着补发
+
+    const backlog = ws.bufferedAmount;
+    p.backlogBytes = backlog;
+    if (backlog > BACKLOG_LIMIT) {
+      p.dropped++;
+      if (!p.dropping) {
+        p.dropping = true;
+        console.log(`[simulator] 连接 #${p.id}（${p.remote}）积压 ${(backlog / 1024).toFixed(1)} KB，超过 16 KB：开始丢帧`);
+      }
+    } else {
+      ws.send(payload);
+      p.sent++;
+    }
+    if (backlog > 0) {
+      if (!p.stalledSince) p.stalledSince = now;
+      else if (now - p.stalledSince >= STALL_LIMIT_MS) {
+        console.log(`[simulator] 连接 #${p.id}（${p.remote}）的积压 ${STALL_LIMIT_MS / 1000} 秒没有退：已断开`);
+        ws.terminate();
+      }
+    } else {
+      p.stalledSince = 0;
+    }
+  }
+}
+
 function status() {
+  const mem = process.memoryUsage();
+  const now = Date.now();
+  const mb = (n) => r1(n / 1048576);
   return {
     service: 'CAN 信号模拟器',
-    endpoint: { http: `http://<本机IP>:${PORT}/`, websocket: `ws://<本机IP>:${PORT}/can` },
+    endpoint: { http: `http://<本机IP>:${PORT}/`, websocket: `ws://<本机IP>:${PORT}/can（可用 ?hz=<n> 申请更低的推送频率）` },
     uptime_s: Math.round((Date.now() - startedAt) / 1000),
     target_hz: HZ,
     measured_hz: measuredHz,
-    clients: wss.clients.size,
+    clients: peers.size,
+    // 每条连接：申请的频率、实际发出去了多少、积压字节数；积压不退持续了多久（用来在现场确认拥塞保护生效）
+    connections: [...peers.values()].map((p) => ({
+      id: p.id,
+      remote: p.remote,
+      hz: p.hz,
+      sent_hz: p.sentHz,
+      backlog_bytes: p.backlogBytes,
+      dropped: p.dropped,
+      stalled_s: p.stalledSince ? Math.floor((now - p.stalledSince) / 1000) : 0,
+      connected_s: Math.round((now - p.connectedAt) / 1000),
+    })),
+    memory_mb: { rss: mb(mem.rss), heap_used: mb(mem.heapUsed), heap_total: mb(mem.heapTotal), external: mb(mem.external) },
     phase: PHASES[phaseIdx].name,
     phase_index: phaseIdx,
     cycle_s: CYCLE,
@@ -271,19 +350,28 @@ font:13px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-all}
 <h1><span class="lamp"></span>CAN 信号模拟器</h1>
 <p class="dim">这个进程扮演"工控机"：按驾驶循环生成车辆信号，通过 WebSocket 广播。</p>
 <dl id="stats">加载中…</dl>
+<h2>连接</h2><pre id="peers">加载中…</pre>
 <h2>当前帧</h2><pre id="frame"></pre>
 </main><script>
+function kb(n){ return (n / 1024).toFixed(1) + ' KB'; }
 async function tick(){
   try{
     const s = await (await fetch('/status')).json();
     const rows = [
       ['WebSocket 地址', s.endpoint.websocket],
       ['已运行', s.uptime_s + ' s'],
-      ['发送频率', s.measured_hz + ' Hz（目标 ' + s.target_hz + '）'],
+      ['广播频率', s.measured_hz + ' Hz（上限 ' + s.target_hz + '）'],
       ['订阅端数', s.clients],
+      ['进程内存', s.memory_mb.rss + ' MB'],
       ['当前工况', s.phase + '（第 ' + (s.phase_index + 1) + ' 段，整圈 ' + s.cycle_s + ' s）'],
     ];
     document.getElementById('stats').innerHTML = rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('');
+    document.getElementById('peers').textContent = s.connections.length ? s.connections.map(c =>
+      '#' + c.id + '  ' + c.remote + '\\n'
+      + '    推送 ' + c.sent_hz + ' Hz（申请 ' + c.hz + '）  已连 ' + c.connected_s + ' s\\n'
+      + '    积压 ' + kb(c.backlog_bytes) + '  丢帧 ' + c.dropped
+      + (c.stalled_s ? '  积压已持续 ' + c.stalled_s + ' s（30 s 断开）' : '')
+    ).join('\\n') : '还没有订阅端';
     document.getElementById('frame').textContent = JSON.stringify(s.frame, null, 1);
   }catch(e){ document.getElementById('stats').textContent = '读取状态失败：' + e; }
 }
@@ -319,27 +407,43 @@ function tick(dt, now) {
   lastFrame = step(simT, dt, phase, phaseT / phase.dur);
   lastFrame.seq = ++seq;
 
-  const payload = JSON.stringify(lastFrame);
-  for (const ws of wss.clients) {
-    if (ws.readyState === ws.OPEN) {
-      ws.send(payload);
-      sent++;
-    }
+  ticks++;
+  if (now - rateWindowStart >= 1000) {
+    measuredHz = r1((ticks * 1000) / (now - rateWindowStart));
+    ticks = 0;
+    rateWindowStart = now;
   }
-  if (now - sentWindowStart >= 1000) {
-    measuredHz = Math.round((sent / Math.max(1, wss.clients.size) / (now - sentWindowStart)) * 1000);
-    sent = 0;
-    sentWindowStart = now;
-  }
+  broadcast(JSON.stringify(lastFrame), now);
 }
 loop();
 
-wss.on('connection', (ws) => {
+wss.on('connection', (ws, req) => {
+  const now = Date.now();
+  const hz = clientHz(new URL(req.url, 'http://localhost').searchParams.get('hz'));
+  const peer = {
+    id: ++peerSeq,
+    remote: `${req.socket.remoteAddress}:${req.socket.remotePort}`,
+    hz,
+    intervalMs: 1000 / hz,
+    nextAt: now + 1000 / hz, // 过一个发送间隔再发第一帧
+    backlogBytes: 0,
+    dropping: false, // 已经因为积压超过上限在丢帧（日志只打一次）
+    dropped: 0,
+    stalledSince: 0, // 积压开始不退的时刻；0 = 没有积压
+    connectedAt: now,
+    sent: 0,
+    windowStart: now,
+    sentHz: 0,
+  };
+  peers.set(ws, peer);
   // 订阅端可能发来心跳（比如 Meta2d 的 WebSocket 数据源每 10 秒发一个 "ping"）。
   // 不要回复：订阅端发心跳只是为了保活，它会把收到的任何消息都当作数据去解析。
   ws.on('message', () => {});
-  console.log(`[simulator] 订阅端已连接，当前 ${wss.clients.size} 个`);
-  ws.on('close', () => console.log(`[simulator] 订阅端断开，当前 ${wss.clients.size} 个`));
+  console.log(`[simulator] 订阅端已连接（${peer.remote}，推送 ${hz} Hz），当前 ${peers.size} 个`);
+  ws.on('close', () => {
+    peers.delete(ws);
+    console.log(`[simulator] 订阅端断开（${peer.remote}），当前 ${peers.size} 个`);
+  });
 });
 
 server.listen(PORT, '0.0.0.0', () => {
@@ -352,6 +456,8 @@ server.listen(PORT, '0.0.0.0', () => {
   for (const ip of ips) {
     console.log(`[simulator]   局域网 ws://${ip}:${PORT}/can    状态页 http://${ip}:${PORT}/`);
   }
+  console.log('[simulator]   连接可以申请更低的推送频率：ws://<本机IP>:' + PORT + '/can?hz=20');
+  console.log(`[simulator]   图纸接口 http://<本机IP>:${PORT}/drawings（文件在仓库根目录的 drawings/）`);
 });
 
 process.on('SIGINT', () => {

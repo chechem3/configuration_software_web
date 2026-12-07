@@ -1,14 +1,14 @@
 ---
 title: 组态软件平台化一期：可视化编辑器、图纸管理与移动端适配
 summary: 把 CAN 遥测 demo 升级成小型组态平台——界面改用 Vue 3 实现：可视化编辑器、图纸保存与多端共享、手机端只读查看，数据继续用 demo 模拟器
-status: Locked         # Idea / Draft / Locked / Done
+status: Done           # Idea / Draft / Locked / Done
 class: L
 type:
 language: zh
 packages: [web, simulator]
 requirements: []
 tracker: pending
-mr:                   # gsw-ship 开完 MR/PR 后填链接
+mr: https://github.com/chechem3/configuration_software_web/pull/1   # gsw-ship 开完 MR/PR 后填链接
 ---
 
 ## Why
@@ -501,4 +501,6 @@ drawings/                新增：图纸 JSON 存放处（运行数据，不进 
 
 ## Result
 
-（待实现后填写）
+2026-12-07 完成。PR #1：https://github.com/chechem3/configuration_software_web/pull/1（`feature/pending-scada-platform-m1` → `main`，待评审合并）。
+验收检查 A1–A12 全过（开 PR 前逐个独立进程跑：`npm run build` 和 8 个验收脚本共 266 项；A12 在改动前模拟器上的对照也成立）。
+已知限制：Windows 上 `--hz 100` 实测约 67 Hz（定时器步长约 15 ms，改动前就有），A11 的"约 100 Hz"在这类机器上观察不到。

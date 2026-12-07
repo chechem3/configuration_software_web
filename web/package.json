@@ -7,14 +7,18 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build",
+    "build": "vue-tsc --noEmit && vite build",
     "start": "vite preview"
   },
   "dependencies": {
-    "@meta2d/core": "2.0.1"
+    "@meta2d/core": "2.0.1",
+    "naive-ui": "^2.45.3",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
     "typescript": "^5.7.3",
-    "vite": "^6.4.1"
+    "vite": "^6.4.1",
+    "vue-tsc": "^3.4.0"
   }
 }

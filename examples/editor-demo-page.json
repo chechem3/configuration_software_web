@@ -1,0 +1,2648 @@
+{
+  "id": "u_pxzmud_mxc5yy0z",
+  "name": "编辑器演示页",
+  "kind": "desktop",
+  "data": {
+    "x": 0,
+    "y": 164.25,
+    "scale": 0.5291666666666667,
+    "pens": [
+      {
+        "id": "backdrop",
+        "type": "backdrop",
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "rotate": 0,
+        "ex": 1920,
+        "ey": 1080,
+        "pivot": {
+          "x": 960,
+          "y": 540
+        }
+      },
+      {
+        "id": "sig:seq",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "seq",
+            "type": "float",
+            "bind": {
+              "id": "seq"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:t",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "t",
+            "type": "float",
+            "bind": {
+              "id": "t"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:v",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "v",
+            "type": "float",
+            "bind": {
+              "id": "v"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:rpm",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "rpm",
+            "type": "float",
+            "bind": {
+              "id": "rpm"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:gear",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "gear",
+            "type": "float",
+            "bind": {
+              "id": "gear"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:thr",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "thr",
+            "type": "float",
+            "bind": {
+              "id": "thr"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:brk",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "brk",
+            "type": "float",
+            "bind": {
+              "id": "brk"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:steer",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "steer",
+            "type": "float",
+            "bind": {
+              "id": "steer"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:ax",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "ax",
+            "type": "float",
+            "bind": {
+              "id": "ax"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:ay",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "ay",
+            "type": "float",
+            "bind": {
+              "id": "ay"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:yaw",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "yaw",
+            "type": "float",
+            "bind": {
+              "id": "yaw"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:wFL",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "wFL",
+            "type": "float",
+            "bind": {
+              "id": "wFL"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:wFR",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "wFR",
+            "type": "float",
+            "bind": {
+              "id": "wFR"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:wRL",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "wRL",
+            "type": "float",
+            "bind": {
+              "id": "wRL"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:wRR",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "wRR",
+            "type": "float",
+            "bind": {
+              "id": "wRR"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:sFL",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "sFL",
+            "type": "float",
+            "bind": {
+              "id": "sFL"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:sFR",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "sFR",
+            "type": "float",
+            "bind": {
+              "id": "sFR"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:sRL",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "sRL",
+            "type": "float",
+            "bind": {
+              "id": "sRL"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:sRR",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "sRR",
+            "type": "float",
+            "bind": {
+              "id": "sRR"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:tbFL",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "tbFL",
+            "type": "float",
+            "bind": {
+              "id": "tbFL"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:tbFR",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "tbFR",
+            "type": "float",
+            "bind": {
+              "id": "tbFR"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:tbRL",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "tbRL",
+            "type": "float",
+            "bind": {
+              "id": "tbRL"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:tbRR",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "tbRR",
+            "type": "float",
+            "bind": {
+              "id": "tbRR"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:abs",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "abs",
+            "type": "float",
+            "bind": {
+              "id": "abs"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:esp",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "esp",
+            "type": "float",
+            "bind": {
+              "id": "esp"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:tc",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "tc",
+            "type": "float",
+            "bind": {
+              "id": "tc"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sig:phase",
+        "type": "rectangle",
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "color": "transparent",
+        "background": "transparent",
+        "locked": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "phase",
+            "type": "string",
+            "bind": {
+              "id": "phase"
+            }
+          }
+        ],
+        "rotate": 0,
+        "ex": 1,
+        "ey": 1,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "id": "2",
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0.5
+          }
+        ]
+      },
+      {
+        "type": "rectangle",
+        "x": 40,
+        "y": 10,
+        "width": 900,
+        "height": 44,
+        "text": "编辑器演示页",
+        "color": "transparent",
+        "background": "transparent",
+        "textColor": "#e9f2ff",
+        "fontSize": 26,
+        "fontFamily": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+        "textAlign": 1,
+        "textVertical": 2,
+        "textWrap": 2,
+        "id": "71b3b713",
+        "rotate": 0,
+        "ex": 940,
+        "ey": 54,
+        "pivot": {
+          "x": 960,
+          "y": 540
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 960,
+            "y": 520
+          },
+          {
+            "id": "1",
+            "x": 1080,
+            "y": 540
+          },
+          {
+            "id": "2",
+            "x": 960,
+            "y": 560
+          },
+          {
+            "id": "3",
+            "x": 840,
+            "y": 540
+          }
+        ]
+      },
+      {
+        "type": "rectangle",
+        "x": 40,
+        "y": 52,
+        "width": 900,
+        "height": 26,
+        "text": "用可视化编辑器从空白搭出来的 · 没写一行页面代码",
+        "color": "transparent",
+        "background": "transparent",
+        "textColor": "#e9f2ff",
+        "fontSize": 14,
+        "fontFamily": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+        "textAlign": 1,
+        "textVertical": 2,
+        "textWrap": 2,
+        "id": "9b0eb7",
+        "rotate": 0,
+        "ex": 940,
+        "ey": 78,
+        "pivot": {
+          "x": 984,
+          "y": 564
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 984,
+            "y": 544
+          },
+          {
+            "id": "1",
+            "x": 1104,
+            "y": 564
+          },
+          {
+            "id": "2",
+            "x": 984,
+            "y": 584
+          },
+          {
+            "id": "3",
+            "x": 864,
+            "y": 564
+          }
+        ]
+      },
+      {
+        "type": "glassPanel",
+        "x": 40,
+        "y": 90,
+        "width": 600,
+        "height": 440,
+        "title": "车速",
+        "subtitle": "km/h",
+        "id": "dbc1ff9",
+        "rotate": 0,
+        "ex": 640,
+        "ey": 530,
+        "pivot": {
+          "x": 1008,
+          "y": 588
+        }
+      },
+      {
+        "type": "arcGauge",
+        "x": 190,
+        "y": 128,
+        "width": 300,
+        "height": 300,
+        "title": "",
+        "unit": "km/h",
+        "min": 0,
+        "max": 280,
+        "major": 40,
+        "minor": 8,
+        "decimals": 0,
+        "accent": "#38e1ff",
+        "value": null,
+        "id": "46e2887",
+        "rotate": 0,
+        "ex": 490,
+        "ey": 428,
+        "pivot": {
+          "x": 1032,
+          "y": 612
+        },
+        "properties": [
+          {
+            "key": "value",
+            "label": "v",
+            "type": "float",
+            "bind": {
+              "id": "v"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statTile",
+        "x": 90,
+        "y": 420,
+        "width": 170,
+        "height": 100,
+        "title": "车速",
+        "unit": "km/h",
+        "decimals": 0,
+        "value": null,
+        "id": "e7b9569",
+        "rotate": 0,
+        "ex": 260,
+        "ey": 520,
+        "pivot": {
+          "x": 1056,
+          "y": 636
+        },
+        "properties": [
+          {
+            "key": "value",
+            "label": "v",
+            "type": "float",
+            "bind": {
+              "id": "v"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statTile",
+        "x": 380,
+        "y": 420,
+        "width": 170,
+        "height": 100,
+        "title": "档位",
+        "unit": "",
+        "decimals": 0,
+        "value": null,
+        "id": "29d152c1",
+        "rotate": 0,
+        "ex": 550,
+        "ey": 520,
+        "pivot": {
+          "x": 960,
+          "y": 540
+        },
+        "properties": [
+          {
+            "key": "value",
+            "label": "gear",
+            "type": "float",
+            "bind": {
+              "id": "gear"
+            }
+          }
+        ]
+      },
+      {
+        "type": "glassPanel",
+        "x": 660,
+        "y": 90,
+        "width": 600,
+        "height": 440,
+        "title": "发动机",
+        "subtitle": "rpm",
+        "id": "64e68ce7",
+        "rotate": 0,
+        "ex": 1260,
+        "ey": 530,
+        "pivot": {
+          "x": 984,
+          "y": 564
+        }
+      },
+      {
+        "type": "arcGauge",
+        "x": 810,
+        "y": 128,
+        "width": 300,
+        "height": 300,
+        "title": "",
+        "unit": "rpm",
+        "min": 0,
+        "max": 8000,
+        "major": 1000,
+        "minor": 4,
+        "decimals": 0,
+        "accent": "#38e1ff",
+        "value": null,
+        "id": "4e5c669",
+        "rotate": 0,
+        "ex": 1110,
+        "ey": 428,
+        "pivot": {
+          "x": 1008,
+          "y": 588
+        },
+        "properties": [
+          {
+            "key": "value",
+            "label": "rpm",
+            "type": "float",
+            "bind": {
+              "id": "rpm"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statTile",
+        "x": 710,
+        "y": 420,
+        "width": 170,
+        "height": 100,
+        "title": "油门",
+        "unit": "%",
+        "decimals": 0,
+        "value": null,
+        "id": "28ef76bf",
+        "rotate": 0,
+        "ex": 880,
+        "ey": 520,
+        "pivot": {
+          "x": 1032,
+          "y": 612
+        },
+        "properties": [
+          {
+            "key": "value",
+            "label": "thr",
+            "type": "float",
+            "bind": {
+              "id": "thr"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statTile",
+        "x": 950,
+        "y": 420,
+        "width": 170,
+        "height": 100,
+        "title": "刹车",
+        "unit": "%",
+        "decimals": 0,
+        "value": null,
+        "id": "f4ca7fd",
+        "rotate": 0,
+        "ex": 1120,
+        "ey": 520,
+        "pivot": {
+          "x": 1056,
+          "y": 636
+        },
+        "properties": [
+          {
+            "key": "value",
+            "label": "brk",
+            "type": "float",
+            "bind": {
+              "id": "brk"
+            }
+          }
+        ]
+      },
+      {
+        "type": "glassPanel",
+        "x": 1280,
+        "y": 90,
+        "width": 600,
+        "height": 440,
+        "title": "车身姿态",
+        "subtitle": "轮速 / 滑移 / 刹车盘温度",
+        "id": "370a2a97",
+        "rotate": 0,
+        "ex": 1880,
+        "ey": 530,
+        "pivot": {
+          "x": 960,
+          "y": 540
+        }
+      },
+      {
+        "type": "carTop",
+        "x": 1390,
+        "y": 114,
+        "width": 286,
+        "height": 400,
+        "properties": [
+          {
+            "key": "steer",
+            "label": "steer",
+            "type": "float",
+            "bind": {
+              "id": "steer"
+            }
+          },
+          {
+            "key": "brk",
+            "label": "brk",
+            "type": "float",
+            "bind": {
+              "id": "brk"
+            }
+          },
+          {
+            "key": "wFL",
+            "label": "wFL",
+            "type": "float",
+            "bind": {
+              "id": "wFL"
+            }
+          },
+          {
+            "key": "wFR",
+            "label": "wFR",
+            "type": "float",
+            "bind": {
+              "id": "wFR"
+            }
+          },
+          {
+            "key": "wRL",
+            "label": "wRL",
+            "type": "float",
+            "bind": {
+              "id": "wRL"
+            }
+          },
+          {
+            "key": "wRR",
+            "label": "wRR",
+            "type": "float",
+            "bind": {
+              "id": "wRR"
+            }
+          },
+          {
+            "key": "sFL",
+            "label": "sFL",
+            "type": "float",
+            "bind": {
+              "id": "sFL"
+            }
+          },
+          {
+            "key": "sFR",
+            "label": "sFR",
+            "type": "float",
+            "bind": {
+              "id": "sFR"
+            }
+          },
+          {
+            "key": "sRL",
+            "label": "sRL",
+            "type": "float",
+            "bind": {
+              "id": "sRL"
+            }
+          },
+          {
+            "key": "sRR",
+            "label": "sRR",
+            "type": "float",
+            "bind": {
+              "id": "sRR"
+            }
+          },
+          {
+            "key": "tbFL",
+            "label": "tbFL",
+            "type": "float",
+            "bind": {
+              "id": "tbFL"
+            }
+          },
+          {
+            "key": "tbFR",
+            "label": "tbFR",
+            "type": "float",
+            "bind": {
+              "id": "tbFR"
+            }
+          },
+          {
+            "key": "tbRL",
+            "label": "tbRL",
+            "type": "float",
+            "bind": {
+              "id": "tbRL"
+            }
+          },
+          {
+            "key": "tbRR",
+            "label": "tbRR",
+            "type": "float",
+            "bind": {
+              "id": "tbRR"
+            }
+          },
+          {
+            "key": "abs",
+            "label": "abs",
+            "type": "float",
+            "bind": {
+              "id": "abs"
+            }
+          },
+          {
+            "key": "esp",
+            "label": "esp",
+            "type": "float",
+            "bind": {
+              "id": "esp"
+            }
+          },
+          {
+            "key": "tc",
+            "label": "tc",
+            "type": "float",
+            "bind": {
+              "id": "tc"
+            }
+          }
+        ],
+        "id": "7328ecb4",
+        "rotate": 0,
+        "ex": 1676,
+        "ey": 514,
+        "pivot": {
+          "x": 984,
+          "y": 564
+        }
+      },
+      {
+        "type": "circle",
+        "x": 1720,
+        "y": 170,
+        "width": 24,
+        "height": 24,
+        "color": "#3dff9a",
+        "background": "rgba(233,242,255,0.07)",
+        "lineWidth": 1.5,
+        "properties": [
+          {
+            "key": "lampOn",
+            "label": "abs",
+            "type": "integer",
+            "bind": {
+              "id": "abs"
+            }
+          }
+        ],
+        "triggers": [
+          {
+            "name": "信号为 1 时点亮",
+            "events": [
+              {
+                "conditions": [
+                  {
+                    "key": "lampOn",
+                    "operator": "==",
+                    "target": "1"
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": 1,
+                    "payload": {
+                      "value": {
+                        "background": "#3dff9a",
+                        "shadowColor": "#3dff9a",
+                        "shadowBlur": 18
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "conditions": [
+                  {
+                    "key": "lampOn",
+                    "operator": "!=",
+                    "target": "1"
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": 1,
+                    "payload": {
+                      "value": {
+                        "background": "rgba(233,242,255,0.07)",
+                        "shadowBlur": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "989e256",
+        "rotate": 0,
+        "ex": 1744,
+        "ey": 194,
+        "pivot": {
+          "x": 1008,
+          "y": 588
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 1008,
+            "y": 576
+          },
+          {
+            "id": "1",
+            "x": 1020,
+            "y": 588
+          },
+          {
+            "id": "2",
+            "x": 1008,
+            "y": 600
+          },
+          {
+            "id": "3",
+            "x": 996,
+            "y": 588
+          }
+        ]
+      },
+      {
+        "type": "rectangle",
+        "x": 1756,
+        "y": 168,
+        "width": 120,
+        "height": 28,
+        "text": "ABS 防抱死",
+        "color": "transparent",
+        "background": "transparent",
+        "textColor": "#e9f2ff",
+        "fontSize": 15,
+        "fontFamily": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+        "textAlign": 1,
+        "textVertical": 2,
+        "textWrap": 2,
+        "id": "8da6724",
+        "rotate": 0,
+        "ex": 1876,
+        "ey": 196,
+        "pivot": {
+          "x": 1032,
+          "y": 612
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 1032,
+            "y": 592
+          },
+          {
+            "id": "1",
+            "x": 1152,
+            "y": 612
+          },
+          {
+            "id": "2",
+            "x": 1032,
+            "y": 632
+          },
+          {
+            "id": "3",
+            "x": 912,
+            "y": 612
+          }
+        ]
+      },
+      {
+        "type": "circle",
+        "x": 1720,
+        "y": 240,
+        "width": 24,
+        "height": 24,
+        "color": "#3dff9a",
+        "background": "rgba(233,242,255,0.07)",
+        "lineWidth": 1.5,
+        "properties": [
+          {
+            "key": "lampOn",
+            "label": "esp",
+            "type": "integer",
+            "bind": {
+              "id": "esp"
+            }
+          }
+        ],
+        "triggers": [
+          {
+            "name": "信号为 1 时点亮",
+            "events": [
+              {
+                "conditions": [
+                  {
+                    "key": "lampOn",
+                    "operator": "==",
+                    "target": "1"
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": 1,
+                    "payload": {
+                      "value": {
+                        "background": "#3dff9a",
+                        "shadowColor": "#3dff9a",
+                        "shadowBlur": 18
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "conditions": [
+                  {
+                    "key": "lampOn",
+                    "operator": "!=",
+                    "target": "1"
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": 1,
+                    "payload": {
+                      "value": {
+                        "background": "rgba(233,242,255,0.07)",
+                        "shadowBlur": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "c720a0",
+        "rotate": 0,
+        "ex": 1744,
+        "ey": 264,
+        "pivot": {
+          "x": 1056,
+          "y": 636
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 1056,
+            "y": 624
+          },
+          {
+            "id": "1",
+            "x": 1068,
+            "y": 636
+          },
+          {
+            "id": "2",
+            "x": 1056,
+            "y": 648
+          },
+          {
+            "id": "3",
+            "x": 1044,
+            "y": 636
+          }
+        ]
+      },
+      {
+        "type": "rectangle",
+        "x": 1756,
+        "y": 238,
+        "width": 120,
+        "height": 28,
+        "text": "ESP 车身稳定",
+        "color": "transparent",
+        "background": "transparent",
+        "textColor": "#e9f2ff",
+        "fontSize": 15,
+        "fontFamily": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+        "textAlign": 1,
+        "textVertical": 2,
+        "textWrap": 2,
+        "id": "5c75c2d9",
+        "rotate": 0,
+        "ex": 1876,
+        "ey": 266,
+        "pivot": {
+          "x": 960,
+          "y": 540
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 960,
+            "y": 520
+          },
+          {
+            "id": "1",
+            "x": 1080,
+            "y": 540
+          },
+          {
+            "id": "2",
+            "x": 960,
+            "y": 560
+          },
+          {
+            "id": "3",
+            "x": 840,
+            "y": 540
+          }
+        ]
+      },
+      {
+        "type": "circle",
+        "x": 1720,
+        "y": 310,
+        "width": 24,
+        "height": 24,
+        "color": "#3dff9a",
+        "background": "rgba(233,242,255,0.07)",
+        "lineWidth": 1.5,
+        "properties": [
+          {
+            "key": "lampOn",
+            "label": "tc",
+            "type": "integer",
+            "bind": {
+              "id": "tc"
+            }
+          }
+        ],
+        "triggers": [
+          {
+            "name": "信号为 1 时点亮",
+            "events": [
+              {
+                "conditions": [
+                  {
+                    "key": "lampOn",
+                    "operator": "==",
+                    "target": "1"
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": 1,
+                    "payload": {
+                      "value": {
+                        "background": "#3dff9a",
+                        "shadowColor": "#3dff9a",
+                        "shadowBlur": 18
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "conditions": [
+                  {
+                    "key": "lampOn",
+                    "operator": "!=",
+                    "target": "1"
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": 1,
+                    "payload": {
+                      "value": {
+                        "background": "rgba(233,242,255,0.07)",
+                        "shadowBlur": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "9b6a05",
+        "rotate": 0,
+        "ex": 1744,
+        "ey": 334,
+        "pivot": {
+          "x": 984,
+          "y": 564
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 984,
+            "y": 552
+          },
+          {
+            "id": "1",
+            "x": 996,
+            "y": 564
+          },
+          {
+            "id": "2",
+            "x": 984,
+            "y": 576
+          },
+          {
+            "id": "3",
+            "x": 972,
+            "y": 564
+          }
+        ]
+      },
+      {
+        "type": "rectangle",
+        "x": 1756,
+        "y": 308,
+        "width": 120,
+        "height": 28,
+        "text": "TC 牵引力控制",
+        "color": "transparent",
+        "background": "transparent",
+        "textColor": "#e9f2ff",
+        "fontSize": 15,
+        "fontFamily": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+        "textAlign": 1,
+        "textVertical": 2,
+        "textWrap": 2,
+        "id": "4a13f950",
+        "rotate": 0,
+        "ex": 1876,
+        "ey": 336,
+        "pivot": {
+          "x": 1008,
+          "y": 588
+        },
+        "anchors": [
+          {
+            "id": "0",
+            "x": 1008,
+            "y": 568
+          },
+          {
+            "id": "1",
+            "x": 1128,
+            "y": 588
+          },
+          {
+            "id": "2",
+            "x": 1008,
+            "y": 608
+          },
+          {
+            "id": "3",
+            "x": 888,
+            "y": 588
+          }
+        ]
+      },
+      {
+        "type": "glassPanel",
+        "x": 40,
+        "y": 550,
+        "width": 600,
+        "height": 500,
+        "title": "踏板与加速度",
+        "subtitle": "% · g",
+        "id": "538aa5fe",
+        "rotate": 0,
+        "ex": 640,
+        "ey": 1050,
+        "pivot": {
+          "x": 1032,
+          "y": 612
+        }
+      },
+      {
+        "type": "pedalBars",
+        "x": 50,
+        "y": 610,
+        "width": 310,
+        "height": 400,
+        "thr": 0,
+        "brk": 0,
+        "properties": [
+          {
+            "key": "thr",
+            "label": "thr",
+            "type": "float",
+            "bind": {
+              "id": "thr"
+            }
+          },
+          {
+            "key": "brk",
+            "label": "brk",
+            "type": "float",
+            "bind": {
+              "id": "brk"
+            }
+          }
+        ],
+        "id": "e57a291",
+        "rotate": 0,
+        "ex": 360,
+        "ey": 1010,
+        "pivot": {
+          "x": 1056,
+          "y": 636
+        }
+      },
+      {
+        "type": "statTile",
+        "x": 380,
+        "y": 610,
+        "width": 170,
+        "height": 110,
+        "title": "纵向加速度",
+        "unit": "g",
+        "decimals": 2,
+        "value": null,
+        "id": "6d2970f3",
+        "rotate": 0,
+        "ex": 550,
+        "ey": 720,
+        "pivot": {
+          "x": 960,
+          "y": 540
+        },
+        "signed": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "ax",
+            "type": "float",
+            "bind": {
+              "id": "ax"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statTile",
+        "x": 380,
+        "y": 745,
+        "width": 170,
+        "height": 110,
+        "title": "横向加速度",
+        "unit": "g",
+        "decimals": 2,
+        "value": null,
+        "id": "14647737",
+        "rotate": 0,
+        "ex": 550,
+        "ey": 855,
+        "pivot": {
+          "x": 984,
+          "y": 564
+        },
+        "signed": true,
+        "properties": [
+          {
+            "key": "value",
+            "label": "ay",
+            "type": "float",
+            "bind": {
+              "id": "ay"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statTile",
+        "x": 380,
+        "y": 880,
+        "width": 170,
+        "height": 110,
+        "title": "横摆角速度",
+        "unit": "°/s",
+        "decimals": 1,
+        "value": null,
+        "id": "904895",
+        "rotate": 0,
+        "ex": 550,
+        "ey": 990,
+        "pivot": {
+          "x": 1008,
+          "y": 588
+        },
+        "properties": [
+          {
+            "key": "value",
+            "label": "yaw",
+            "type": "float",
+            "bind": {
+              "id": "yaw"
+            }
+          }
+        ]
+      },
+      {
+        "type": "glassPanel",
+        "x": 660,
+        "y": 550,
+        "width": 1220,
+        "height": 500,
+        "title": "车速走势",
+        "subtitle": "最近 10 秒 · km/h",
+        "id": "43791460",
+        "rotate": 0,
+        "ex": 1880,
+        "ey": 1050,
+        "pivot": {
+          "x": 1032,
+          "y": 612
+        }
+      },
+      {
+        "type": "traceChart",
+        "x": 670,
+        "y": 560,
+        "width": 1200,
+        "height": 480,
+        "series": [
+          []
+        ],
+        "colors": [
+          "#38e1ff"
+        ],
+        "names": [
+          "车速"
+        ],
+        "yMin": 0,
+        "yMax": 200,
+        "gridY": 4,
+        "windowSec": 10,
+        "fillFirst": true,
+        "history": [
+          "v"
+        ],
+        "id": "ee0384",
+        "rotate": 0,
+        "ex": 1870,
+        "ey": 1040,
+        "pivot": {
+          "x": 1056,
+          "y": 636
+        }
+      }
+    ],
+    "name": "新图纸",
+    "width": 1920,
+    "height": 1080,
+    "datasources": [
+      {
+        "id": "can",
+        "name": "CAN 实时数据",
+        "type": "WebSocket",
+        "connectConfig": {
+          "url": "ws://127.0.0.1:8765/can",
+          "protocols": [],
+          "ping": {
+            "topic": "",
+            "interval": 10000,
+            "text": "ping"
+          },
+          "maxReconnects": 1
+        },
+        "dataPoints": [
+          {
+            "key": "seq",
+            "name": "帧序号",
+            "type": "float"
+          },
+          {
+            "key": "t",
+            "name": "模拟时间",
+            "type": "float"
+          },
+          {
+            "key": "v",
+            "name": "车速",
+            "type": "float"
+          },
+          {
+            "key": "rpm",
+            "name": "发动机转速",
+            "type": "float"
+          },
+          {
+            "key": "gear",
+            "name": "档位",
+            "type": "float"
+          },
+          {
+            "key": "thr",
+            "name": "油门踏板",
+            "type": "float"
+          },
+          {
+            "key": "brk",
+            "name": "刹车踏板",
+            "type": "float"
+          },
+          {
+            "key": "steer",
+            "name": "方向盘转角",
+            "type": "float"
+          },
+          {
+            "key": "ax",
+            "name": "纵向加速度",
+            "type": "float"
+          },
+          {
+            "key": "ay",
+            "name": "横向加速度",
+            "type": "float"
+          },
+          {
+            "key": "yaw",
+            "name": "横摆角速度",
+            "type": "float"
+          },
+          {
+            "key": "wFL",
+            "name": "左前轮速",
+            "type": "float"
+          },
+          {
+            "key": "wFR",
+            "name": "右前轮速",
+            "type": "float"
+          },
+          {
+            "key": "wRL",
+            "name": "左后轮速",
+            "type": "float"
+          },
+          {
+            "key": "wRR",
+            "name": "右后轮速",
+            "type": "float"
+          },
+          {
+            "key": "sFL",
+            "name": "左前滑移率",
+            "type": "float"
+          },
+          {
+            "key": "sFR",
+            "name": "右前滑移率",
+            "type": "float"
+          },
+          {
+            "key": "sRL",
+            "name": "左后滑移率",
+            "type": "float"
+          },
+          {
+            "key": "sRR",
+            "name": "右后滑移率",
+            "type": "float"
+          },
+          {
+            "key": "tbFL",
+            "name": "左前刹车盘温度",
+            "type": "float"
+          },
+          {
+            "key": "tbFR",
+            "name": "右前刹车盘温度",
+            "type": "float"
+          },
+          {
+            "key": "tbRL",
+            "name": "左后刹车盘温度",
+            "type": "float"
+          },
+          {
+            "key": "tbRR",
+            "name": "右后刹车盘温度",
+            "type": "float"
+          },
+          {
+            "key": "abs",
+            "name": "ABS 工作",
+            "type": "float"
+          },
+          {
+            "key": "esp",
+            "name": "ESP 工作",
+            "type": "float"
+          },
+          {
+            "key": "tc",
+            "name": "牵引力控制工作",
+            "type": "float"
+          },
+          {
+            "key": "phase",
+            "name": "当前工况",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "iconfonts": [],
+    "theme": "dark",
+    "background": "#1e2430",
+    "color": "#bdc7db",
+    "textColor": "#bdc7db",
+    "rule": {
+      "color": "#222E47",
+      "background": "#121924",
+      "textColor": "#6E7B91"
+    },
+    "version": "2.0.1"
+  },
+  "updatedAt": "2026-12-06T18:18:24.373Z"
+}
